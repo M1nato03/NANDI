@@ -5,6 +5,7 @@ import { boardErrors, type BoardPack } from '../src/core/quests660/quests';
 import { validatePack } from '../src/data/packs/validate';
 import { validateSkillTrack, type RightsEntry } from '../src/data/packs/skillTrack';
 import { trailErrors, type Trail } from '../src/core/yatra/trail';
+import { straightQuoteErrors } from './content-quotes';
 
 export async function validateAll(contentDir?: string, options: { allowUnchecked?: boolean } = {}): Promise<string[]> {
   const errors: string[] = [];
@@ -15,6 +16,8 @@ export async function validateAll(contentDir?: string, options: { allowUnchecked
   const rights = files.filter(file => isRightsFile(file.path)).flatMap(file => Array.isArray(file.value) ? file.value as RightsEntry[] : []);
   for (const { path, value } of files) {
     if (isRightsFile(path)) continue;
+    // After P14: content text keeps curly quotes (content-quotes.ts names the fields it skips).
+    errors.push(...straightQuoteErrors(path, value));
     // Spec 43: a skill track is checked with its rights register, not as one of the older packs.
     if (value && typeof value === 'object' && 'kind' in value && value.kind === 'skill-track') {
       for (const error of validateSkillTrack(value, rights)) errors.push(`${path}: ${error}`);

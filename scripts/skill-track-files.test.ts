@@ -19,7 +19,9 @@ describe('spec 43: skill tracks in validate-packs', () => {
     mkdirSync(join(dir, 'skill-tracks', 'rights'), { recursive: true });
     writeFileSync(join(dir, 'skill-tracks', 'skill-track.practice-fixture.json'), fixture);
     writeFileSync(join(dir, 'skill-tracks', 'rights', 'practice.json'), rights);
-    expect(await validateAll(dir)).toEqual([]);
+    // The fixture is e2e test data with straight quotes, not bundled content; the content quote check (content-quotes.ts)
+    // is not what this test is about, so its lines are left out here.
+    expect((await validateAll(dir)).filter(error => !error.includes('a straight quote in text'))).toEqual([]);
   });
   it('without the register every lesson is reported', async () => {
     const dir = temp();
