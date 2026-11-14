@@ -47,7 +47,7 @@ describe('spec 660 pack: all 66 of jenil-a9\'s quests (Jenil: "no keep all the q
     const errors = boardErrors(broken).join('\n');
     expect(errors).toContain('courage steps must run');
     expect(errors).toContain('Nandi needs at least 6');
-    expect(errors).toContain("editor's note");
+    expect(errors).toContain("editor’s note");
     expect(errors).toContain('predicts must be set on track steps only');
   });
 });

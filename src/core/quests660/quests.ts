@@ -45,7 +45,7 @@ export function boardErrors(pack: BoardPack): string[] {
     if (!quest.where?.length || quest.where.some(where => !QUEST_WHERE.includes(where))) errors.push(`${at}: where must list home, travel or outside`);
     if (!quest.text?.en?.trim() || !quest.text?.hinglish?.trim()) errors.push(`${at}: needs English and Hinglish`);
     if ((quest.text?.en ?? '').length > 160) errors.push(`${at}: English over 160 characters`);
-    if (/\(595|wraps |demo quest/.test(quest.text?.en ?? '')) errors.push(`${at}: an editor's note is left in the text`);
+    if (/\(595|wraps |demo quest/.test(quest.text?.en ?? '')) errors.push(`${at}: an editor’s note is left in the text`);
     // Predictions are for the Courage and Speak steps only (a9 §0: P = no for every friend quest).
     if (quest.predicts !== (quest.track !== undefined)) errors.push(`${at}: predicts must be set on track steps only`);
     if (quest.track) steps.set(quest.track, [...steps.get(quest.track) ?? [], quest.step ?? 0]);

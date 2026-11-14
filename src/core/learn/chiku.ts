@@ -29,7 +29,7 @@ export function chikuProblems(scene: ChikuScene, misconceptionIds: readonly stri
   if (scene.cards.filter(card => card.correct).length !== 1) problems.push('needs exactly one right card');
   for (const card of scene.cards) {
     if (!filled(card.text)) problems.push('a card has no text');
-    if (!card.correct && (!card.misconceptionId || !misconceptionIds.includes(card.misconceptionId))) problems.push(`card "${card.text}" must name one of the idea's misconceptions`);
+    if (!card.correct && (!card.misconceptionId || !misconceptionIds.includes(card.misconceptionId))) problems.push(`card "${card.text}" must name one of the idea’s misconceptions`);
   }
   if (!filled(scene.newDay?.caption) || !filled(scene.newDay?.question)) problems.push('newDay needs a caption and a question');
   if (!(CHIKU_PROPS as readonly string[]).includes(scene.newDay?.prop)) problems.push(`prop "${scene.newDay?.prop}" is not in the library`);
@@ -41,7 +41,7 @@ export function chikuProblems(scene: ChikuScene, misconceptionIds: readonly stri
   for (const guess of scene.guesses) if (!filled(guess.why)) problems.push('a guess has no reason');
   if (!filled(scene.truth?.caption)) problems.push('truth needs a caption');
   const right = scene.cards.findIndex(card => card.correct);
-  if (right >= 0 && scene.guesses[right] && scene.guesses[right]!.answer !== scene.truth.answer) problems.push("the right card's guess must match what happened");
+  if (right >= 0 && scene.guesses[right] && scene.guesses[right]!.answer !== scene.truth.answer) problems.push("the right card’s guess must match what happened");
   return problems;
 }
 

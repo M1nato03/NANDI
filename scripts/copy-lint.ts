@@ -107,6 +107,26 @@ async function scan(path: string): Promise<number> {
   return hits;
 }
 
+/**
+ * P6 (a9 14 Nov): strings in src/core and src/data reach the screen too (next-move lines, ring lines, Chiku and Matka
+ * lines, crew lines, a Calm sound note), so their apostrophes are curly as well. Only the apostrophe check runs here;
+ * the copy-word and loss-word checks stay with src/ui and content.
+ */
+async function scanCore(path: string): Promise<number> {
+  let hits = 0;
+  for (const entry of await readdir(path, { withFileTypes: true })) {
+    const child = join(path, entry.name);
+    if (entry.isDirectory()) hits += await scanCore(child);
+    else if (entry.isFile() && /\.tsx?$/.test(child) && !/\.test\./.test(child)) {
+      for (const fragment of visibleFragments(child, await readFile(child, 'utf8'))) {
+        const text = fragment.text.startsWith('\u0000') ? fragment.text.slice(1) : fragment.text;
+        for (const hit of findStraightApostrophes(text)) { console.log(`${child}:${fragment.line + hit.line - 1}:${hit.phrase}`); hits++; }
+      }
+    }
+  }
+  return hits;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
-  if (await scan('src/ui') + await scan('content')) process.exitCode = 1;
+  if (await scan('src/ui') + await scan('content') + await scanCore('src/core') + await scanCore('src/data')) process.exitCode = 1;
 }

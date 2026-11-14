@@ -50,7 +50,7 @@ describe('spec 16 fresh-practice rules', () => {
       [{ left: 'a', right: 'b' }, { left: 'c', right: 'd' }, { left: 'e', right: 'f' }])); })).toContain('i1: pair a-b shares "shop"');
   });
   it('R4: fill-the-step never asks for the idea\'s own name', () => {
-    expect(errors(c => { c.items[0].type = 'fill-the-step'; c.items[0].options[0].text = 'Inflation'; })).toContain("i1: fill-the-step answer repeats the idea's title");
+    expect(errors(c => { c.items[0].type = 'fill-the-step'; c.items[0].options[0].text = 'Inflation'; })).toContain("i1: fill-the-step answer repeats the idea’s title");
   });
   it('R5: the right answer is not the longest in most questions', () => {
     expect(errors(c => { for (const entry of c.items) entry.options[0].text = 'Your money buys a little bit less than it did a year ago'; for (const s of c.steps) { s.hook.options[0].text = 'Much less than it bought before now'; s.guided[0].options[0].text = 'Bread costs more than it did last year'; } }))

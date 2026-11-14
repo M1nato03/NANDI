@@ -16,11 +16,11 @@ describe('spec 30 Chiku scenes', () => {
     const broken = (change: (scene: ChikuScene) => void) => { const scene = structuredClone(KUNAL_SCENE); change(scene); return chikuProblems(scene, ids); };
     expect(broken(scene => { scene.newDay.prop = 'rocket' as never; })).toContain('prop "rocket" is not in the library');
     expect(broken(scene => { scene.truth.act = 'dance' as never; })).toContain('act "dance" is not in the set');
-    expect(broken(scene => { scene.cards[1]!.misconceptionId = 'made-up'; })).toContain('card "Wanting to revise" must name one of the idea\'s misconceptions');
+    expect(broken(scene => { scene.cards[1]!.misconceptionId = 'made-up'; })).toContain('card "Wanting to revise" must name one of the idea’s misconceptions');
     expect(broken(scene => { scene.cards[2]!.correct = true; })).toContain('needs exactly one right card');
     expect(broken(scene => { scene.cards.pop(); })).toContain('needs exactly 3 cards');
     expect(broken(scene => { scene.truth.caption = ' '; })).toContain('truth needs a caption');
-    expect(broken(scene => { scene.guesses[0]!.answer = 'yes'; })).toContain("the right card's guess must match what happened");
+    expect(broken(scene => { scene.guesses[0]!.answer = 'yes'; })).toContain("the right card’s guess must match what happened");
     expect(CHIKU_PROPS).toHaveLength(24);
     expect(CHIKU_ACTS).toHaveLength(10);
   });
@@ -41,7 +41,7 @@ describe('spec 30 Chiku scenes', () => {
     expect(chikuOpen(concept, taught, new Set(), true)).toBe(false);
     expect(chikuOpen({ ...concept, chiku: undefined }, taught, new Set(), false)).toBe(false);
   });
-  it("the right card's place rotates with the idea and day", () => {
+  it("the right card’s place rotates with the idea and day", () => {
     const places = new Set(Array.from({ length: 30 }, (_, day) => chikuOrder(`habits:2026-11-${String(day + 1).padStart(2, '0')}`).indexOf(0)));
     expect(places).toEqual(new Set([0, 1, 2]));
     for (let day = 0; day < 30; day++) expect([...chikuOrder(`x:${day}`)].sort()).toEqual([0, 1, 2]);

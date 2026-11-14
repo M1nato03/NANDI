@@ -71,9 +71,9 @@ export function freshPracticeErrors(pack: Pack): string[] {
         }
         // R2: no number or named person carried over from this step's lesson.
         const reusedNumbers = [...numbers(text)].filter(number => lessonNumbers.has(number));
-        if (reusedNumbers.length) errors.push(`${item.id}: reuses ${reusedNumbers.join(', ')} from its step's lesson`);
+        if (reusedNumbers.length) errors.push(`${item.id}: reuses ${reusedNumbers.join(', ')} from its step’s lesson`);
         const reusedNames = [...names(item.stem)].filter(name => lessonNames.has(name));
-        if (reusedNames.length) errors.push(`${item.id}: reuses ${reusedNames.join(', ')} from its step's lesson`);
+        if (reusedNames.length) errors.push(`${item.id}: reuses ${reusedNames.join(', ')} from its step’s lesson`);
         // R3: a match item has 3-4 pairs, and no pair's two sides share a word.
         if (item.type === 'match') {
           const byId = new Map(item.options.map(option => [option.id, option.text]));
@@ -88,7 +88,7 @@ export function freshPracticeErrors(pack: Pack): string[] {
         // R4: a fill-the-step never asks for the idea's own name.
         if (item.type === 'fill-the-step') {
           const right = item.options.find(option => option.correct);
-          if (right && shares(contentWords(right.text), titleWords).length) errors.push(`${item.id}: fill-the-step answer repeats the idea's title`);
+          if (right && shares(contentWords(right.text), titleWords).length) errors.push(`${item.id}: fill-the-step answer repeats the idea’s title`);
         }
         if (item.type !== 'order' && item.type !== 'match' && item.type !== 'estimate') questions.push({ where: item.id, options: item.options });
       }
