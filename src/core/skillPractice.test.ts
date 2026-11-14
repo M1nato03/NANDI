@@ -11,7 +11,14 @@ describe('spec 43: normalize', () => {
     expect(normalize('  Could   you SEND the notes?  ')).toBe('could you send the notes');
     expect(normalize('"6 p.m."')).toBe('6 p.m');
     expect(normalize('Room 12')).not.toBe(normalize('Room 21'));
-    expect(normalize('can’t')).toBe('can’t');
+    expect(normalize('can’t')).toBe("can't");
+  });
+  it('P14: curly and straight quotes inside an answer match either way', () => {
+    const check = (accepted: string, typed: string) => checkAnswer({ kind: 'phrase', accepted: [accepted], feedback: { right: 'r', wrong: 'w' } }, typed).result;
+    expect(check("I can't make Friday", 'I can’t make Friday')).toBe('right');
+    expect(check('I can’t make Friday', "I can't make Friday")).toBe('right');
+    expect(check('Say “not yet” first', 'Say "not yet" first')).toBe('right');
+    expect(check("I can't make Friday", 'I cant make Friday')).toBe('wrong');
   });
   it('treats a composed and a decomposed letter as the same (NFC first)', () => {
     const composed = 'café', decomposed = 'café';

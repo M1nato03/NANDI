@@ -23,9 +23,11 @@ export type Answer = string | string[];
 /**
  * The same text in a kinder form for comparing: Unicode NFC first (so a composed and a decomposed "é" match), then
  * runs of space folded, case folded, and punctuation trimmed from the two ends only. Nothing inside changes meaning.
+ * P14 (post-16, a9): curly quotes fold to straight ones inside too, so “can’t” typed on a phone keyboard matches a stored
+ * “can't”, and the other way round, whichever form the content uses.
  */
 export function normalize(value: string): string {
-  return value.normalize('NFC').replace(/\s+/g, ' ').trim().toLocaleLowerCase('en-IN')
+  return value.normalize('NFC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLocaleLowerCase('en-IN')
     .replace(/^[\s.,;:!?'"‘’“”()-]+|[\s.,;:!?'"‘’“”()-]+$/g, '');
 }
 
