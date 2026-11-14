@@ -188,7 +188,7 @@ test('E12 at 200% text: the moves stay in view on Jan and Mar (only the middle s
   await expect(page.locator('.book-game-play[data-month="feb"]')).toBeVisible();
   await movesInView(page);
   // Feb's four charges scroll inside the capped footer at 200% on both phone sizes, so the fade checks above ran.
-  await expect(page.locator('.book-game-picks > .book-game-subs')).toHaveAttribute('data-more', '');
+  await expect(page.locator('.book-game-picks > .book-game-subs')).toHaveClass(/\bfade-below\b/);
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Start Mar' }).click();
   await expect(page.locator('.book-game-play[data-month="mar"]')).toBeVisible();

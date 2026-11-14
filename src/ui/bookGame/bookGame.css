@@ -123,6 +123,6 @@
   .book-game-picks > * { flex: none; }
   .book-game-picks > .book-game-chips, .book-game-picks > .book-game-subs { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 4px; }
 }
-/* b2 12 Nov: a picks list with more below (set from JS as data-more) fades its last visible ~40 px. Static, so it
-   paints under reduced motion and on WebViews without scroll-driven animations. */
-.book-game-picks > [data-more] { -webkit-mask-image: linear-gradient(#000 calc(100% - 40px), transparent); mask-image: linear-gradient(#000 calc(100% - 40px), transparent); }
+/* b2 12 Nov: a picks list with more below (set from JS) fades its last visible ~40 px. Static, so it paints under
+   reduced motion and on WebViews without scroll-driven animations. P26: the shared .fade-below, at 40 px here. */
+.book-game-picks > * { --fade-below: 40px; }
