@@ -90,7 +90,9 @@
 .useful-week p, .useful-week button { font-size: 1rem; }
 .useful-dots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0 0 12px; padding: 0; list-style: none; }
 .useful-dots li { display: grid; justify-items: center; gap: 4px; color: var(--ink-2); font-size: .8125rem; }
-.useful-dot { width: 1.125rem; height: 1.125rem; border: 2px solid var(--ink-3); border-radius: 50%; }
+/* P16 (post-16, a9): at 200% text a circle is wider than its seventh of the row and the seven touched; the circle now
+   gives way to its column, so at least 10px stays between two (3px a side plus the 4px gap). At 100% nothing changes. */
+.useful-dot { width: min(1.125rem, calc(100% - 6px)); aspect-ratio: 1; border: 2px solid var(--ink-3); border-radius: 50%; }
 .useful-dots li.useful .useful-dot { border-color: var(--teal); background: var(--teal); }
 .useful-dots li.future { color: var(--ink-3); }
 .useful-dots li.future .useful-dot { border-style: dashed; opacity: .55; }

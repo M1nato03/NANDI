@@ -156,3 +156,18 @@ test('at 200% text the page never widens, the tab bar stays whole on screen, and
     if (route === 'courtyard') expect(at.card, 'the card above the tab bar').toBeLessThanOrEqual(at.top + 0.5);
   }
 });
+
+// P16 (post-16, a9): You › This week at 200%: the seven day circles keep a gap (they touched before).
+test('You › This week: the seven day circles keep a gap at 200% text', async ({ page }) => {
+  await page.goto('/?e2e#you');
+  const dots = page.locator('.useful-dots .useful-dot');
+  await expect(dots).toHaveCount(7);
+  await textAt200(page);
+  await expect(async () => {
+    const boxes = await dots.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect()).map(rect => ({ left: rect.left, right: rect.right, width: rect.width, height: rect.height })));
+    for (const [index, box] of boxes.entries()) {
+      expect(Math.abs(box.width - box.height), 'a circle stays round').toBeLessThan(0.5);
+      if (index) expect(box.left - boxes[index - 1]!.right, `the gap before circle ${index + 1}`).toBeGreaterThanOrEqual(6);
+    }
+  }).toPass({ timeout: 5_000 });
+});
