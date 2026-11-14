@@ -235,7 +235,10 @@ test('E12 at 200% text (b2 14 Nov): every way stays on screen without scrolling;
   const middle = page.locator('.pause-act .pause-middle');
   await expect(middle).toHaveCSS('overflow-y', 'auto');
   if (await middle.evaluate(node => node.scrollHeight > node.clientHeight + 1)) {
+    // P26: while the middle has more below, its edge fades (the shared fade-below); scrolled to its end, the fade goes.
+    await expect(middle).toHaveClass(/\bfade-below\b/);
     await middle.evaluate(node => { node.scrollTop = node.scrollHeight; });
+    await expect(middle).not.toHaveClass(/\bfade-below\b/);
     expect(await middle.evaluate(node => node.scrollTop + node.clientHeight >= node.scrollHeight - 1)).toBe(true);
     expect(await page.locator('.pause-slip').evaluate(node => node.getBoundingClientRect().bottom)).toBeLessThanOrEqual(height);
   } else {
@@ -247,7 +250,10 @@ test('E12 at 200% text (b2 14 Nov): every way stays on screen without scrolling;
   await expect.poll(() => middle.evaluate(node => node.scrollHeight > node.clientHeight + 1)).toBe(true);
   for (const name of ['I did it', 'Open Instagram anyway', 'Not now']) await expect(card(page).getByRole('button', { name })).toBeInViewport({ ratio: 1 });
   expect(await page.locator('.pause-slip').evaluate(node => node.getBoundingClientRect().bottom)).toBeLessThanOrEqual(640);
+  await middle.evaluate(node => { node.scrollTop = 0; });
+  await expect(middle).toHaveClass(/\bfade-below\b/);
   await middle.evaluate(node => { node.scrollTop = node.scrollHeight; });
+  await expect(middle).not.toHaveClass(/\bfade-below\b/);
   expect(await middle.evaluate(node => node.scrollTop + node.clientHeight >= node.scrollHeight - 1)).toBe(true);
   const slip = await page.locator('.pause-slip').evaluate(node => { const r = node.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; });
   expect(slip.top).toBeGreaterThanOrEqual(0);

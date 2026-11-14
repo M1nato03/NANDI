@@ -108,6 +108,11 @@ select, input:not([type='checkbox']):not([type='radio']) { background: var(--sur
 /* a9 14 Nov: at large text the night card is taller than the phone; the overlay scrolls (the day card's three rules,
    pause.css), so every way out can be reached and the top is never centred out of reach. */
 .night-pause-overlay { overflow-y: auto; overscroll-behavior: contain; align-items: safe center; }
+/* P26 (b2 14 Nov): one quiet cue for every E12 middle that scrolls (useMoreBelow): while it has more below, its last
+   --fade-below of height fades out. A mask, so it fits any area colour; static, so it paints under reduced motion. */
+.fade-below { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade-below, 48px)), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade-below, 48px)), transparent); }
+/* a9 14 Nov: a control focused inside a faded middle (the Pause card's picks at 200%) scrolls clear of the fade. */
+.fade-below { scroll-padding-bottom: var(--fade-below, 48px); }
 .night-pause-card { width: min(100%, 520px); display: grid; gap: 20px; padding: 28px; }
 .night-pause-card h1 { margin: 0; }
 .night-pause-card [role="timer"] { font-size: 1.4rem; }

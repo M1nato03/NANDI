@@ -7,6 +7,8 @@ import { useCallback, useRef, useState } from 'react';
  * b2 (6 Nov): the chevron is a real button. reveal(selector) scrolls the node so the first match sits at its top
  * (smooth, or at once when the phone or NANDI's own setting reduces motion) and moves focus there, since the cue goes away once nothing is below.
  * `page` (large text, b2 7 Nov): the page scrolls instead of the node; "more" is whatever sits under the pinned action row.
+ * P26 (b2 14 Nov): shared by every E12 screen whose middle scrolls (Learn's question, the Pause card); the screen adds
+ * the shared `fade-below` class (redesign.css) while `more` is true. A fade only: no new control.
  */
 export function useMoreBelow(page = false): [(node: HTMLElement | null) => void, boolean, (selector: string) => void] {
   const [more, setMore] = useState(false);

@@ -3,7 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { gradeItem, masteryMapState, matchPairKeys, orderOptions, type Confidence, type Drop, type ItemAnswer } from '../../core/learn/engine';
 import { revealSheet } from './revealSheet';
 import { useFitViewport } from './useFitViewport';
-import { useMoreBelow } from './useMoreBelow';
+import { useMoreBelow } from '../shell/useMoreBelow';
 import { useQuestionMode } from './questionMode';
 import { RULES } from '../../core/rules.config';
 import { dayKey, isAfterBedtime } from '../../core/time';

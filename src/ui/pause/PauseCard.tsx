@@ -10,6 +10,7 @@ import { clearNightPause, openPausedApp } from '../../platform/nightPause';
 import { Mor } from '../cast/Cast';
 import { go } from '../shell/router';
 import { useModalFocus } from '../shell/useModalFocus';
+import { useMoreBelow } from '../shell/useMoreBelow';
 import './pause.css';
 
 type Stage = { kind: 'card' } | { kind: 'pick' } | { kind: 'act'; act: string; endsAt: number } | { kind: 'done'; act: string | null; paid: boolean } | { kind: 'anyway'; minutes: number; why: PauseReason | null };
@@ -37,6 +38,9 @@ export function PauseCard({ packageName, close, demo, demoAct }: { packageName: 
   const [left, setLeft] = useState<number>(RULES.pause.actSeconds);
   const [message, setMessage] = useState('');
   const acting = useRef(false);
+  // P26: at large text the middle (the plan, the clock) can scroll; its bottom edge fades while more is below.
+  const [middleRef, moreBelow] = useMoreBelow();
+  const middle = `pause-middle${moreBelow ? ' fade-below' : ''}`;
 
   // The clock is a guide only: it counts down to 0:00 and stays there; "I did it" is there the whole time.
   useEffect(() => {
@@ -100,7 +104,7 @@ export function PauseCard({ packageName, close, demo, demoAct }: { packageName: 
     <section className={`card pause-card pause-slip paper paper-tape pause-${stage.kind}`}>
       <span className="pause-friend" aria-hidden="true"><Mor pose="idle" size={40} /></span>
       {stage.kind === 'card' && <>
-        <div className="pause-middle">
+        <div ref={middleRef} className={middle}>
           <p className="eyebrow">{label}</p>
           <p className="pause-plan-label">Your plan:</p>
           <h1 className="pause-line">{pauseLine(label, act)}</h1>
@@ -113,7 +117,7 @@ export function PauseCard({ packageName, close, demo, demoAct }: { packageName: 
       </>}
       {stage.kind === 'pick' && <>
         {/* An older setup has no 2-minute thing: the picks come here, after Start, so the card itself stays at three ways. */}
-        <div className="pause-middle">
+        <div ref={middleRef} className={middle}>
           <p className="eyebrow">Your 2&nbsp;minutes</p>
           <h1 className="pause-line">Pick a 2-minute thing</h1>
           <div className="pause-picks" role="group" aria-label="Pick a 2-minute thing">{PAUSE_ACTS.slice(0, 4).map(pick => <button type="button" key={pick} className="secondary" onClick={() => start(pick)}>{pick[0]!.toUpperCase() + pick.slice(1)}</button>)}</div>
@@ -121,7 +125,7 @@ export function PauseCard({ packageName, close, demo, demoAct }: { packageName: 
         <div className="pause-foot"><button type="button" className="ink-link pause-link" onClick={() => void notNow()}>Not now</button></div>
       </>}
       {stage.kind === 'act' && <>
-        <div className="pause-middle">
+        <div ref={middleRef} className={middle}>
           <p className="eyebrow">Your 2&nbsp;minutes</p>
           <h1 className="pause-line">{stage.act[0]!.toUpperCase() + stage.act.slice(1)}</h1>
           <p className="pause-clock" role="timer" aria-live="off">{clock}</p>
