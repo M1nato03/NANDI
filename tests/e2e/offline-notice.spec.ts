@@ -127,3 +127,41 @@ test('at 200% text the notice wraps whole: both lines inside its own box, nothin
   });
   expect(fit).toEqual({ inside: true, cut: false });
 });
+
+// P29b (b2/a9 14 Nov): under reduced motion theme.css gives every element a 0.01 ms transition on all properties, so a
+// flip to `visibility: hidden` on something already painted ran a visibility transition and showed it for a frame.
+// The brand steps aside the moment the notice lands, and the notice hides the moment a sheet or an economy toast opens.
+test('under reduced motion the brand steps aside at once when the notice lands', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    const store = window as Window & { brandAtNotice?: { visibility: string; running: string[] } };
+    new MutationObserver((_, observer) => {
+      const brand = document.querySelector<HTMLElement>('.topbar .brand-slot > .brand');
+      if (!brand || !document.querySelector('.offline-ready-toast')) return;
+      observer.disconnect();
+      store.brandAtNotice = { visibility: getComputedStyle(brand).visibility, running: brand.getAnimations({ subtree: true }).map(animation => (animation as CSSTransition).transitionProperty ?? animation.constructor.name) };
+    }).observe(document, { childList: true, subtree: true });
+  });
+  await page.goto('/');
+  await expect(notice(page)).toBeVisible({ timeout: 30_000 });
+  expect(await page.evaluate(() => (window as Window & { brandAtNotice?: unknown }).brandAtNotice)).toEqual({ visibility: 'hidden', running: [] });
+});
+
+test('under reduced motion the notice hides at once under a sheet or an economy toast', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(notice(page)).toBeVisible({ timeout: 30_000 });
+  const seen = await page.evaluate(() => {
+    const toast = document.querySelector<HTMLElement>('.offline-ready-toast')!;
+    return [['div', 'aria-modal'], ['div', 'sheet-backdrop'], ['div', 'economy-toast']].map(([tag, kind]) => {
+      const shownBefore = getComputedStyle(toast).visibility;
+      const cover = document.createElement(tag!);
+      if (kind === 'aria-modal') cover.setAttribute('aria-modal', 'true'); else cover.className = kind!;
+      document.body.append(cover);
+      const result = { kind, shownBefore, visibility: getComputedStyle(toast).visibility, running: toast.getAnimations({ subtree: true }).map(animation => (animation as CSSTransition).transitionProperty ?? animation.constructor.name) };
+      cover.remove();
+      return result;
+    });
+  });
+  expect(seen).toEqual(['aria-modal', 'sheet-backdrop', 'economy-toast'].map(kind => ({ kind, shownBefore: 'visible', visibility: 'hidden', running: [] })));
+});

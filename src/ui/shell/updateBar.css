@@ -35,3 +35,7 @@ body:has(.economy-toast) .topbar .brand-slot > .brand,
 body:has([aria-modal="true"], .sheet-backdrop) .topbar .brand-slot > .brand,
 body:has(.economy-toast) .topbar > .today-rings-slot,
 body:has([aria-modal="true"], .sheet-backdrop) .topbar > .today-rings-slot { visibility: visible; }
+/* P29b (b2/a9 14 Nov): under reduced motion theme.css gives every element a 0.01 ms transition on all properties, so these
+   flips to hidden ran a visibility transition and the brand showed under the notice (or the notice over a sheet) for a
+   frame. The brand, the notice and their insides never transition; neither has a transition of its own at normal motion. */
+.topbar .brand-slot > .brand, .topbar .brand-slot > .brand *, .offline-ready-toast, .offline-ready-toast * { transition-property: none; }
