@@ -333,3 +333,22 @@ for (const theme of ['light', 'dark'] as const) for (const size of [100, 200] as
     await page.context().close();
   });
 }
+
+// P20 (a9): a friend's card counts in its own unit, the same words as the line under it. Sleep (Kachhua) and Plan (Mor)
+// at stage 4, light, 100% and 200%.
+for (const size of [100, 200] as const) {
+  test(`P20 friend cards, Sleep and Plan, light, ${size}%`, async ({ browser }) => {
+    const page = await phone(browser, 'light');
+    await put(page, 'ledger', corners(4));
+    for (const [area, friend, count] of [['sleep', 'Kachhua', '30 on-time nights · stage 4 of 5'], ['plan', 'Mor', '30 days with a task done · stage 4 of 5']] as const) {
+      await open(page, `courtyard/view/${area}`, 'main h1');
+      const card = page.getByRole('region', { name: `${friend} card` });
+      await expect(card).toContainText(count);
+      if (size === 200) await textAt200(page);
+      await card.scrollIntoViewIfNeeded();
+      await settle(page);
+      await snap(page, `p20-${area}-card-${size}`);
+    }
+    await page.context().close();
+  });
+}
