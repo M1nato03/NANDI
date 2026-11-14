@@ -11,6 +11,7 @@
 /* Spec 575: a zone's stretch of a layer, blended into the next by a fixed mask. */
 .trek-zone { position: absolute; top: 0; bottom: 0; overflow: hidden; }
 .trek-ground { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; }
+.trek-ground.trek-ground-under { z-index: 4; } /* P3: below the front hills (5), above the far and mid ridges */
 .trek-ground-grass { fill: #4d775622; }
 .trek-kit { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .trek-kit span { position: absolute; display: block; line-height: 0; transform: translateX(-50%); }

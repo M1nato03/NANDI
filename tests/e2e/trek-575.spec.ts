@@ -69,6 +69,21 @@ test('the ridge layers move on whole device pixels', async ({ page }) => {
   }
 });
 
+// P3 (a9, 575 review 4): Home's scene is taller than the ground, so under the front hills the ground's colours reach the
+// scene's bottom edge; a dip in the hills never shows the pale sky (the "pale wedge" in a stream's end fade).
+test("on Home the ground's colours reach the scene's bottom, under the front hills", async ({ page }) => {
+  await openYatra(page);
+  const boxes = await page.evaluate(() => {
+    const scene = document.querySelector('.trek-strip .trek-scene')!.getBoundingClientRect();
+    const under = document.querySelector('.trek-strip .trek-ground-under');
+    const front = document.querySelector<HTMLElement>('.trek-strip .trek-ridge-front');
+    return { scene: scene.bottom, under: under?.getBoundingClientRect().bottom ?? null, z: under ? Number(getComputedStyle(under).zIndex) : null, frontZ: front ? Number(getComputedStyle(front).zIndex) : null };
+  });
+  expect(boxes.under).not.toBeNull();
+  expect(boxes.under!).toBeGreaterThanOrEqual(boxes.scene);
+  expect(boxes.z!).toBeLessThan(boxes.frontZ!);
+});
+
 test('finishing trail 1 shows "Next: …" once, then trail 2 from its first place', async ({ page }) => {
   await page.evaluate(trails => sessionStorage.setItem('nandi.e2eTrails', JSON.stringify(trails)), [trail('one', 'Trail One', 6), trail('two', 'Trail Two', 7)]);
   await seed(page, days(5));

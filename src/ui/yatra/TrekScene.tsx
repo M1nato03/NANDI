@@ -227,7 +227,12 @@ function Ground({ width, lift, spans }: { width: number; lift: (x: number) => nu
     { at: i === spans.length - 1 ? 1 : (span.to - BLEND / 2) / width, colour: ZONE_FRONT[span.zone] },
   ]);
   const top = (x: number) => y(x, 28, 3);
-  return <svg className="trek-ground" width={width} height="276" aria-hidden="true">
+  return <>
+    {/* P3 (a9, 575 review 4): Home's scene is 300 px tall and the ground 276, so the bottom strip is the front hills
+        alone; where a hill dips below the ground's edge the pale sky showed (the "pale wedge" in the stream's end fade).
+        Under the front hills, the ground's own colours fill that strip; only those dips change. */}
+    <svg className="trek-ground trek-ground-under" width={width} height="100%" aria-hidden="true"><rect x="0" y="270" width={width} height="60" fill="url(#trek-ground-zones)" /></svg>
+    <svg className="trek-ground" width={width} height="276" aria-hidden="true">
     <defs><linearGradient id="trek-ground-zones" gradientUnits="userSpaceOnUse" x1="0" x2={width} y1="0" y2="0">
       {stops.map((stop, i) => <stop key={i} offset={Math.min(1, Math.max(0, stop.at))} stopColor={stop.colour} />)}
     </linearGradient></defs>
@@ -238,7 +243,7 @@ function Ground({ width, lift, spans }: { width: number; lift: (x: number) => nu
     <path d={`M${xs.map(x => `${x} ${(top(x) + 17).toFixed(1)}`).join('L')}`} fill="none" stroke="#ffffff" strokeOpacity=".08" strokeWidth="2" strokeDasharray="9 23 4 14" strokeLinecap="round" />
     <path className="trek-ground-grass" d={`M${edge(64, 6)}L${back.map(x => `${x} ${y(x, 37, 0).toFixed(1)}`).join('L')}Z`} />
     <path className="trek-road" d={`M${edge(54, 10)}L${back.map(x => `${x} ${y(x, 30, 8).toFixed(1)}`).join('L')}Z`} />
-  </svg>;
+  </svg></>;
 }
 /** a9 review 2: water runs along the bottom only on a leg that has a river, a stream, a ford or a lake. */
 const WATER = new Set(['river', 'stream', 'ford', 'lake']);
