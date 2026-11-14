@@ -24,6 +24,11 @@
    clock) scrolls, and the ways stay in view at the bottom of the slip. Done and "Open anyway" keep the overlay's scroll. */
 .pause-slip:not(.pause-done):not(.pause-anyway) { max-height: calc(100dvh - 40px); grid-template-rows: minmax(0, 1fr); }
 .pause-middle { min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 12px; align-content: start; }
+/* b2/a9 14 Nov: the picks sit in the scrolling middle, and a scroll container clips on both axes, so a focused pick lost
+   its ring (3 px at 2 px off) at the sides and, at the end, its bottom. 6 px of room on every side, taken back by an
+   equal negative margin, so nothing moves; only the picks screen needs it (the card and the 2 minutes have no control
+   in their middle). */
+.pause-pick .pause-middle { padding: 6px; margin: -6px; }
 .pause-foot { display: grid; gap: 12px; }
 .pause-clock { margin: 0; font: 800 3.5rem 'Bricolage Grotesque', sans-serif; font-variant-numeric: tabular-nums; text-align: center; }
 .pause-earned { margin: 0; color: var(--accent); font-weight: 700; }

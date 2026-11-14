@@ -65,18 +65,24 @@ for (const size of [100, 200] as const) {
     await card.getByRole('button', { name: /^Start the 2/ }).click();
     const picks = card.getByRole('group', { name: 'Pick a 2-minute thing' }).getByRole('button');
     await expect(picks).toHaveCount(4);
-    // Keyboard focus to the last pick (Tab from the first), as a person moving through the list would.
+    // Keyboard focus moving through the picks (Tab from the first): the first, a middle and the last one, each ring whole.
     await picks.first().focus();
-    for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
-    await expect(picks.last()).toBeFocused();
-    await settle(page);
-    const at = await page.locator('.pause-pick .pause-middle').evaluate(node => {
-      const focused = document.activeElement!.getBoundingClientRect(), box = node.getBoundingClientRect();
-      return { pickBottom: Math.round(focused.bottom), middleBottom: Math.round(box.bottom), faded: node.classList.contains('fade-below') };
-    });
-    console.log(`fade-below picks ${size}%: ${JSON.stringify(at)}`);
-    if (at.faded) expect(at.pickBottom, 'the focused pick is above the faded edge').toBeLessThanOrEqual(at.middleBottom - 48 + 1);
-    await snap(page, `pause-picks-last-focused-${size}`, '.pause-overlay');
+    for (const index of [0, 2, 3]) {
+      while (!(await picks.nth(index).evaluate(node => node === document.activeElement))) await page.keyboard.press('Tab');
+      await expect(picks.nth(index)).toBeFocused();
+      await settle(page);
+      const at = await page.locator('.pause-pick .pause-middle').evaluate(node => {
+        const ring = 5; // the focus outline: 3 px, 2 px off the button (redesign.css)
+        const focused = document.activeElement!.getBoundingClientRect(), box = node.getBoundingClientRect();
+        return { left: Math.round(focused.left - ring - box.left), right: Math.round(box.right - focused.right - ring), bottom: Math.round(box.bottom - focused.bottom - ring), faded: node.classList.contains('fade-below') };
+      });
+      console.log(`fade-below picks ${size}% #${index}: ${JSON.stringify(at)}`);
+      // The ring fits inside the scroll area on the sides, and at the bottom when it is the last row in view.
+      expect(at.left).toBeGreaterThanOrEqual(0);
+      expect(at.right).toBeGreaterThanOrEqual(0);
+      if (index === 3) expect(at.bottom).toBeGreaterThanOrEqual(0);
+      await snap(page, `pause-picks-focused-${index}-${size}`, '.pause-overlay');
+    }
   });
 
   test(`a Learn question with the longest scenario stem, ${size}%`, async ({ page }) => {

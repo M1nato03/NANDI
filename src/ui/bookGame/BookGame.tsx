@@ -123,6 +123,7 @@ function usePeekingPicks(section: React.RefObject<HTMLElement | null>, key: unkn
     const more = () => {
       if (!watched) return;
       const hasMore = watched.scrollHeight > watched.clientHeight + 1 && watched.scrollTop + watched.clientHeight < watched.scrollHeight - 2;
+      // Set by hand on a node React renders: safe only while both lists keep a fixed className (a re-render would drop it).
       watched.classList.toggle('fade-below', hasMore);
     };
     const fit = () => {
