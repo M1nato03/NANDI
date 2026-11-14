@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupStops, headBoxes, LEG_W, trailKit } from './TrekScene';
+import { FOREST_STAND, groupStops, headBoxes, isConifer, LEG_W, trailKit } from './TrekScene';
 import { TALL_KIT } from './trekKit';
 import { liftAt, placeLifts } from '../../core/yatra/path';
 import { shipped } from '../../data/yatra/trails';
@@ -22,6 +22,8 @@ describe('spec 575: the back row never sits on a head', () => {
       if (leg.terrain?.zone !== 'kullu-forest' && leg.terrain?.zone !== 'rhodo-forest') return;
       const from = 340 + i * LEG_W;
       expect(kit.filter(piece => piece.tall && piece.x >= from && piece.x < from + LEG_W && TALL_KIT.has(piece.kind)).length, leg.id).toBeGreaterThan(0);
+      // P2 (a9, 575 review 3/4): a Kullu forest leg reads as a forest: a stand of at least three conifers, not one pine.
+      if (leg.terrain?.zone === 'kullu-forest') expect(kit.filter(piece => isConifer(piece) && piece.x >= from && piece.x < from + LEG_W).length, leg.id).toBeGreaterThanOrEqual(FOREST_STAND);
     });
   });
 });

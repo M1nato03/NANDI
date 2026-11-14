@@ -179,19 +179,40 @@ export type PlacedKit = Scattered & { tall: boolean; box: Box };
  * The trail's kit, placed: clear of the camps and the landmark spots, and (a9 review 3, b2 ruling 3) no back-row piece
  * over any friend's head at any stop. Fixed per trail, so nothing pops in or out as the group walks.
  */
+/** P2 (a9, 575 review 3/4): a forest leg keeps a small stand of conifers in its back row, never one lone tree. */
+export const FOREST_STAND = 3;
+const CONIFERS: ReadonlySet<string> = new Set(['pine', 'deodar', 'fir']);
+export const isConifer = (piece: { kind: string; tall: boolean }) => piece.tall && CONIFERS.has(piece.kind);
 export function trailKit(trail: Trail, lift: (x: number) => number): PlacedKit[] {
   const heads = groupStops(trail.legs.length).flatMap(gx => headBoxes(gx, lift));
-  return trail.legs.flatMap((leg, i) => scatterLeg(leg, placeX(i), LEG_W, [[placeX(i) - CAMP_CLEAR, placeX(i) + 40], [placeX(i) + GATE_AT * LEG_W - 60, placeX(i) + GATE_AT * LEG_W + 60], [placeX(i + 1) - CAMP_CLEAR, placeX(i + 1) + 40]]))
-    .map(piece => {
-      const tall = TALL_KIT.has(piece.kind);
-      const scale = tall ? piece.scale * BACK_SCALE : piece.scale;
-      const { w, h } = kitPiece(piece.kind, piece.seed);
-      // A back-row piece stands on the higher ground behind the trail (the most lift within 150 px), so on a climb its
-      // crown stays above the friends' heads instead of dropping onto them.
-      const bottom = tall ? BACK_BOTTOM + Math.max(lift(piece.x - 150), lift(piece.x), lift(piece.x + 150)) : FRONT_BOTTOM + lift(piece.x);
-      return { ...piece, scale, tall, box: { left: piece.x - w * scale / 2, right: piece.x + w * scale / 2, bottom, top: bottom + h * scale } };
-    })
-    .filter(piece => !piece.tall || !heads.some(head => overlaps(piece.box, head)));
+  const clearOf = (i: number): [number, number][] => [[placeX(i) - CAMP_CLEAR, placeX(i) + 40], [placeX(i) + GATE_AT * LEG_W - 60, placeX(i) + GATE_AT * LEG_W + 60], [placeX(i + 1) - CAMP_CLEAR, placeX(i + 1) + 40]];
+  const place = (piece: Scattered): PlacedKit => {
+    const tall = TALL_KIT.has(piece.kind);
+    const scale = tall ? piece.scale * BACK_SCALE : piece.scale;
+    const { w, h } = kitPiece(piece.kind, piece.seed);
+    // A back-row piece stands on the higher ground behind the trail (the most lift within 150 px), so on a climb its
+    // crown stays above the friends' heads instead of dropping onto them.
+    const bottom = tall ? BACK_BOTTOM + Math.max(lift(piece.x - 150), lift(piece.x), lift(piece.x + 150)) : FRONT_BOTTOM + lift(piece.x);
+    return { ...piece, scale, tall, box: { left: piece.x - w * scale / 2, right: piece.x + w * scale / 2, bottom, top: bottom + h * scale } };
+  };
+  const clearOfHeads = (piece: PlacedKit) => !piece.tall || !heads.some(head => overlaps(piece.box, head));
+  return trail.legs.flatMap((leg, i) => {
+    const pieces = scatterLeg(leg, placeX(i), LEG_W, clearOf(i)).map(place).filter(clearOfHeads);
+    if (leg.terrain?.zone !== 'kullu-forest') return pieces;
+    // P2: a Kullu forest leg whose scatter left fewer than FOREST_STAND conifers gets small ones beside the first, one
+    // step left, then right, then further out, as a stand of trees (only where the scatter itself may stand: clear of the
+    // camps and the landmark gate, and of every head at every stop).
+    const from = placeX(i), to = placeX(i) + (leg.terrain?.toZone ? LEG_W / 2 : LEG_W);
+    const anchor = pieces.find(isConifer)?.x ?? (from + to) / 2;
+    const kinds = ['pine', 'fir', 'deodar'] as const;
+    for (let step = 1; step <= 6 && pieces.filter(isConifer).length < FOREST_STAND; step++) {
+      const x = anchor + (step % 2 ? -1 : 1) * Math.ceil(step / 2) * 28;
+      if (x < from || x >= to || clearOf(i).some(([a, b]) => x > a && x < b) || pieces.some(piece => piece.tall && Math.abs(piece.x - x) < 20)) continue;
+      const added = place({ x, kind: kinds[step % 3]!, scale: step % 2 ? 0.9 : 0.7, seed: `${leg.landmark.id}:stand:${step}` });
+      if (clearOfHeads(added)) pieces.push(added);
+    }
+    return pieces;
+  });
 }
 
 /** The ground under the path (option A, §10: the path is drawn): a hill fill under a raised stretch, the grass and the road, all on one lift. */
