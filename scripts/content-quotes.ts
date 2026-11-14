@@ -4,7 +4,10 @@
  * (v[].s and v[].i, a transliteration where ' marks a dropped vowel); a skill track's typed-answer fields (accepted,
  * nearMisses, tests, parts), which a learner's typing is matched against; and id, ref, url, key, kind and type values.
  */
-const SKIP_KEY = /(^id$|Id$|^ids$|^ref|Ref$|^refs$|url|href|^src$|slug|^key$|^kind$|^type$)/i;
+// a9 14 Nov: whole names match in any case; the camelCase endings (conceptId, imageUrl) match case-sensitively, so
+// a text key such as avoid or mid is still checked.
+const SKIP_NAME = /^(?:id|ids|ref|refs|src|slug|key|kind|type|url|href)$/i;
+const SKIP_ENDING = /(?:Id|Ids|Ref|Refs|Url|Href)$/;
 const TRACK_ANSWER_KEYS = new Set(['accepted', 'nearMisses', 'tests', 'parts']);
 
 export function straightQuoteErrors(path: string, value: unknown): string[] {
@@ -15,7 +18,7 @@ export function straightQuoteErrors(path: string, value: unknown): string[] {
     const names = keys.filter((key): key is string => typeof key === 'string');
     if (names.includes('factCheck')) return true;
     const last = names.at(-1);
-    if (last !== undefined && SKIP_KEY.test(last)) return true;
+    if (last !== undefined && (SKIP_NAME.test(last) || SKIP_ENDING.test(last))) return true;
     if (track && names.some(name => TRACK_ANSWER_KEYS.has(name))) return true;
     return gita && keys.length >= 3 && keys.at(-3) === 'v' && (keys.at(-1) === 's' || keys.at(-1) === 'i');
   };

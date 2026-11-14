@@ -17,6 +17,14 @@ it('after P14: a straight quote in content text is flagged; the skipped fields p
   expect(straightQuoteErrors('content/lessons/lessons.gita-restless-mind.json', gita)).toEqual([]);
 });
 
+it('a9: a text key that ends in "id" (avoid, mid) is checked; a camelCase id key (conceptId) is not', () => {
+  const at = (key: string) => straightQuoteErrors('content/topics/topic.x.json', { kind: 'topic', body: { [key]: "Don't rush." } });
+  expect(at('avoid')).toHaveLength(1);
+  expect(at('mid')).toHaveLength(1);
+  expect(at('conceptId')).toEqual([]);
+  expect(at('id')).toEqual([]);
+});
+
 it('the bundled content has no straight quote left in its text', async () => {
   const { loadPackFiles } = await import('./pack-files');
   const files = await loadPackFiles();
