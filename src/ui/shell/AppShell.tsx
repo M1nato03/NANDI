@@ -80,8 +80,18 @@ const Mind = lazy(() => import('../screens/Mind').then(module => ({ default: mod
 const Ground = lazy(() => import('../screens/Ground').then(module => ({ default: module.Ground })));
 const You = lazy(() => import('../screens/You').then(module => ({ default: module.You })));
 // Spec 571 stage 2: the Yatra tab is the trek strip above Mor's plan; the Courtyard tab is home.
-const YatraTab = lazy(() => import('../yatra/YatraTab').then(module => ({ default: module.YatraTab })));
-const CourtyardHome = lazy(() => import('../courtyard/CourtyardHome').then(module => ({ default: module.CourtyardHome })));
+const loadYatraTab = () => import('../yatra/YatraTab');
+const loadCourtyardHome = () => import('../courtyard/CourtyardHome');
+const YatraTab = lazy(() => loadYatraTab().then(module => ({ default: module.YatraTab })));
+const CourtyardHome = lazy(() => loadCourtyardHome().then(module => ({ default: module.CourtyardHome })));
+/**
+ * P18 follow-up (a9): the opening home screen's code starts loading with the first reads, not after the night check
+ * lets the screen show (the night deck, Now, is in the main bundle). The lazy screen then finds the module loaded.
+ */
+function preloadOpening(key: string): void {
+  const load = key.startsWith('you/courtyard') ? loadCourtyardHome : key === 'yatra' || key === 'plan' || key.startsWith('plan/quest/') ? loadYatraTab : null;
+  void load?.().catch(() => undefined);
+}
 const CourtyardScreen = lazy(() => import('../courtyard/Courtyard').then(module => ({ default: module.CourtyardScreen })));
 const Calm = lazy(() => import('../yatra/Calm').then(module => ({ default: module.Calm })));
 const Journal = lazy(() => import('../yatra/Yatra').then(module => ({ default: module.Journal })));
@@ -113,6 +123,7 @@ export function AppShell() {
   // deck. A slow first read (more than ~400 ms) shows the screen anyway; the deck then opens as before.
   const [openingShown, setOpeningShown] = useState(false);
   useEffect(() => { const timer = window.setTimeout(() => setOpeningShown(true), 400); return () => window.clearTimeout(timer); }, []);
+  useEffect(() => preloadOpening(screenKey(route())), []);
   const wasNight = useRef<boolean | null>(null);
   const appearance = useAppearance();
   // A restore clears and refills every table; remount the always-visible live views so none keep stale rows.
