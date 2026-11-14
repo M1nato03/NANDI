@@ -16,6 +16,7 @@ type NightPausePlugin = {
   focusEvents(options: { from: number; to: number }): Promise<{ available: boolean; events?: { type: string; at: number; pkg?: string }[] }>;
   clearPending(): Promise<void>;
   openApp(options: { packageName: string; snoozeMs: number; uri?: string; target?: string }): Promise<{ opened?: string }>;
+  appVersion(options: { packageName: string }): Promise<{ installed?: boolean; versionName?: string }>;
   windowEvents(options: { from: number; to: number; packages: string }): Promise<{ available: boolean; logStart?: number; events?: UsageEvent[]; lockSafe?: boolean }>;
   lockEvents(options: { since: number }): Promise<{ available: boolean; events?: LockEvent[] }>;
   installedApps(options: { packages: string }): Promise<{ installed: string[] }>;
@@ -30,7 +31,7 @@ const native = registerPlugin<NightPausePlugin>('NightPause');
 // b2 15 Nov: only the Playwright build (VITE_E2E=1) has the stand-in, as platform/updater.ts; production bundles drop it,
 // its key and all, so nothing in sessionStorage can steer the phone or the card.
 const E2E_PAUSE = import.meta.env.VITE_E2E === '1' ? 'nandi.e2ePause' : '';
-type FakePause = Partial<Status> & { did?: string[]; usage?: GuardEvent[]; inboxLinks?: Record<string, InboxLink> };
+type FakePause = Partial<Status> & { did?: string[]; usage?: GuardEvent[]; inboxLinks?: Record<string, InboxLink>; appVersions?: Record<string, AppVersion> };
 function fake(): FakePause | null {
   if (!E2E_PAUSE) return null;
   try { const raw = sessionStorage.getItem(E2E_PAUSE); return raw ? JSON.parse(raw) as FakePause : null; } catch { return null; }
@@ -70,6 +71,27 @@ export async function openPausedApp(packageName: string, snoozeMs: number, inbox
 }
 /** Spec 661: the checked inbox links (the e2e stand-in may seed its own, as the map ships empty until the phone check). */
 export const pauseInboxLinks = (): Readonly<Record<string, InboxLink>> => fake()?.inboxLinks ?? INBOX_LINKS;
+export type AppVersion = { installed: boolean; versionName: string };
+/** Spec 661, the owner's inbox check: whether an app is installed and its version name (null where the phone can't say, as on the web). */
+export async function readAppVersion(packageName: string): Promise<AppVersion | null> {
+  const test = fake();
+  if (test) return test.appVersions?.[packageName] ?? { installed: false, versionName: '' };
+  if (!Capacitor.isNativePlatform()) return null;
+  const result = await native.appVersion({ packageName });
+  return { installed: result.installed === true, versionName: typeof result.versionName === 'string' ? result.versionName : '' };
+}
+/**
+ * Spec 661, the owner's inbox check: opens one candidate link exactly as the card would, with a minute of quiet so no
+ * Pause card covers where it lands. 'inbox': the phone opened the link; 'app': it fell back to the app; 'failed'.
+ */
+export async function tryInboxLink(packageName: string, link: InboxLink): Promise<'inbox' | 'app' | 'failed'> {
+  if (fake()) { fakeDid({}, `try:${packageName}:${link.uri}${link.target ? `>${link.target}` : ''}`); return 'inbox'; }
+  if (!Capacitor.isNativePlatform()) return 'failed';
+  try {
+    const result = await native.openApp({ packageName, snoozeMs: 60_000, uri: link.uri, ...(link.target ? { target: link.target } : {}) });
+    return result?.opened === 'inbox' ? 'inbox' : 'app';
+  } catch { return 'failed'; }
+}
 /** Spec 39: every app this phone can open, for "Add another app" (null on the web). */
 export async function readLauncherApps(): Promise<{ packageName: string; label: string }[] | null> {
   if (!Capacitor.isNativePlatform()) return null;

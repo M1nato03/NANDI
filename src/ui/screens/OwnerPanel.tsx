@@ -8,6 +8,7 @@ import { deriveEconomy } from '../../core/economy/deriveEconomy';
 import { dayKey } from '../../core/time';
 import { lessonMetrics } from '../../core/learn/steps';
 import { catalogFor, topics } from '../learn/flow';
+import { InboxLinksCheck } from './InboxLinksCheck';
 import { PhoneMinutesAudit } from './PhoneMinutesAudit';
 import { TextSizeProbe } from './TextSizeProbe';
 import './owner.css';
@@ -44,13 +45,22 @@ export function OwnerPanel() {
   return <OwnerUnlocked />;
 }
 
-/** The audit is a view inside the unlocked panel, never a route of its own, so the PIN always stands in front of it. */
+/**
+ * The audit and the inbox check are views inside the unlocked panel, never routes of their own, so the PIN always stands
+ * in front of them. Spec 661: the inbox check is remembered for this session, as its Try leaves NANDI and comes back.
+ */
+type OwnerView = 'numbers' | 'audit' | 'inbox';
+const VIEW_KEY = 'nandi.owner.view';
+const keptView = (): OwnerView => { try { return sessionStorage.getItem(VIEW_KEY) === 'inbox' ? 'inbox' : 'numbers'; } catch { return 'numbers'; } };
 function OwnerUnlocked() {
-  const [audit, setAudit] = useState(false);
-  return audit ? <PhoneMinutesAudit onBack={() => setAudit(false)} /> : <OwnerNumbers onAudit={() => setAudit(true)} />;
+  const [view, setView] = useState<OwnerView>(keptView);
+  const show = (next: OwnerView) => { try { sessionStorage.setItem(VIEW_KEY, next); } catch { /* the panel opens on its numbers */ } setView(next); };
+  if (view === 'audit') return <PhoneMinutesAudit onBack={() => show('numbers')} />;
+  if (view === 'inbox') return <InboxLinksCheck onBack={() => show('numbers')} />;
+  return <OwnerNumbers onAudit={() => show('audit')} onInbox={() => show('inbox')} />;
 }
 
-function OwnerNumbers({ onAudit }: { onAudit: () => void }) {
+function OwnerNumbers({ onAudit, onInbox }: { onAudit: () => void; onInbox: () => void }) {
   const source = useLiveQuery(async () => ({ ledger: await db.ledger.toArray(), settings: await db.settings.toArray() }), []);
   if (!source) return <section className="screen"><p>Loading…</p></section>;
   const now = Date.now(); // eslint-disable-line react-hooks/purity
@@ -86,6 +96,7 @@ function OwnerNumbers({ onAudit }: { onAudit: () => void }) {
     <p className="eyebrow">Owner</p><h1>How NANDI is doing</h1>
     <p className="small">Worked out on this phone from your own data. Nothing leaves the device.</p>
     <button type="button" className="secondary" onClick={onAudit}>Phone minutes audit</button>
+    <button type="button" className="secondary" onClick={onInbox}>Inbox links check</button>
     <div className="owner-tiles">{tiles.map(([label, value]) => <div className="card owner-tile" key={label}><span className="small">{label}</span><strong>{value}</strong></div>)}</div>
     <TextSizeProbe />
     <section className="card owner-chart" aria-label="Activity, last 30&nbsp;days"><h2>Activity, last 30&nbsp;days</h2>

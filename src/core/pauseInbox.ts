@@ -33,3 +33,25 @@ export const INBOX_CANDIDATES: readonly InboxCandidate[] = [
   { app: 'Facebook (Messenger)', packageName: 'com.facebook.katana', tries: [{ uri: 'fb-messenger://', target: 'com.facebook.orca' }, { uri: 'https://www.messenger.com/', target: 'com.facebook.orca' }] },
   { app: 'Threads', packageName: 'com.instagram.barcelona', tries: [{ uri: 'barcelona://direct_inbox' }, { uri: 'https://www.threads.com/direct' }] },
 ];
+
+/** The owner's marks for one tried link: where the app landed, and what the phone itself did. */
+export const INBOX_MARKS = ['Opens the inbox', 'Opens the feed', 'Nothing or error'] as const;
+export type InboxMark = typeof INBOX_MARKS[number];
+export type InboxTry = { phone: 'inbox' | 'app' | 'failed'; mark?: InboxMark };
+export const inboxTryKey = (packageName: string, link: InboxLink) => `${packageName}|${link.uri}`;
+const PHONE_SAID: Record<InboxTry['phone'], string> = { inbox: 'the phone opened the link', app: 'the phone fell back to the app', failed: 'the phone couldn’t open it' };
+const version = (found: { installed: boolean; versionName: string } | null | undefined) => !found ? 'unknown' : found.installed ? found.versionName || 'installed' : 'not installed';
+
+/** Spec 661 §5: the copyable record of the check (app, version, Android version, date, result). Nothing else is kept. */
+export function inboxCheckBlock(input: { day: string; android: string; model: string; nandi: string; versions: Readonly<Record<string, { installed: boolean; versionName: string } | null>>; tries: Readonly<Record<string, InboxTry>> }): string {
+  const lines = [`NANDI inbox links check, ${input.day}`, `Android ${input.android || 'unknown'}${input.model ? ` (${input.model})` : ''}, NANDI ${input.nandi}`];
+  for (const candidate of INBOX_CANDIDATES) {
+    const targets = [...new Set(candidate.tries.flatMap(link => link.target ? [link.target] : []))];
+    lines.push(`${candidate.app}: ${candidate.packageName} ${version(input.versions[candidate.packageName])}${targets.map(target => `; ${target} ${version(input.versions[target])}`).join('')}`);
+    for (const link of candidate.tries) {
+      const tried = input.tries[inboxTryKey(candidate.packageName, link)];
+      lines.push(`- ${link.uri}${link.target ? ` in ${link.target}` : ''}: ${!tried ? 'not tried' : `${tried.mark ?? 'not marked'} (${PHONE_SAID[tried.phone]})`}`);
+    }
+  }
+  return lines.join('\n');
+}

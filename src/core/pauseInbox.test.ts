@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import manifest from '../../android/app/src/main/AndroidManifest.xml?raw';
-import { INBOX_CANDIDATES, INBOX_LINKS, inboxFor, type InboxLink } from './pauseInbox';
+import { INBOX_CANDIDATES, INBOX_LINKS, inboxCheckBlock, inboxFor, inboxTryKey, type InboxLink } from './pauseInbox';
 import { PAUSE_REASONS } from './pauseReasons';
 
 // A seeded map stands in for the checked one (INBOX_LINKS ships empty until Jenil's phone check).
@@ -41,5 +41,34 @@ describe('spec 661: "Reply to someone" opens the inbox', () => {
   it('every app the check tries is visible to NANDI (<queries>)', () => {
     expect(queried.size).toBeGreaterThan(5);
     for (const candidate of INBOX_CANDIDATES) expect(queried.has(candidate.packageName), candidate.packageName).toBe(true);
+  });
+});
+
+describe('spec 661 §5: the owner check’s copyable record', () => {
+  it('names the date, Android, NANDI, each app with its version (and Messenger’s), and each link’s mark with what the phone did', () => {
+    const block = inboxCheckBlock({
+      day: '2026-11-18', android: '14', model: 'Pixel 7', nandi: '0.1.0 abc1234',
+      versions: { 'com.instagram.android': { installed: true, versionName: '312.0.0.33.111' }, 'com.twitter.android': { installed: false, versionName: '' }, 'com.facebook.katana': { installed: true, versionName: '450.0' }, 'com.facebook.orca': { installed: false, versionName: '' } },
+      tries: {
+        [inboxTryKey('com.instagram.android', { uri: 'instagram://direct-inbox' })]: { phone: 'inbox', mark: 'Opens the inbox' },
+        [inboxTryKey('com.facebook.katana', { uri: 'fb-messenger://', target: 'com.facebook.orca' })]: { phone: 'app' },
+      },
+    });
+    expect(block.split('\n')).toEqual([
+      'NANDI inbox links check, 2026-11-18',
+      'Android 14 (Pixel 7), NANDI 0.1.0 abc1234',
+      'Instagram: com.instagram.android 312.0.0.33.111',
+      '- instagram://direct-inbox: Opens the inbox (the phone opened the link)',
+      '- https://www.instagram.com/direct/inbox/: not tried',
+      'X: com.twitter.android not installed',
+      '- twitter://messages: not tried',
+      '- https://x.com/messages: not tried',
+      'Facebook (Messenger): com.facebook.katana 450.0; com.facebook.orca not installed',
+      '- fb-messenger:// in com.facebook.orca: not marked (the phone fell back to the app)',
+      '- https://www.messenger.com/ in com.facebook.orca: not tried',
+      'Threads: com.instagram.barcelona unknown',
+      '- barcelona://direct_inbox: not tried',
+      '- https://www.threads.com/direct: not tried',
+    ]);
   });
 });

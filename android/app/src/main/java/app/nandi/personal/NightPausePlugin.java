@@ -607,4 +607,20 @@ public class NightPausePlugin extends Plugin {
     }
 
     private static JSObject opened(String what) { JSObject result = new JSObject(); result.put("opened", what); return result; }
+
+    /** Spec 661, the owner's inbox check: whether an app is installed, and its version name (the check's record). */
+    @PluginMethod
+    public void appVersion(PluginCall call) {
+        String packageName = call.getString("packageName", "");
+        JSObject result = new JSObject();
+        try {
+            PackageInfo info = getContext().getPackageManager().getPackageInfo(packageName == null ? "" : packageName, 0);
+            result.put("installed", true);
+            result.put("versionName", info.versionName == null ? "" : info.versionName);
+        } catch (PackageManager.NameNotFoundException error) {
+            result.put("installed", false);
+            result.put("versionName", "");
+        }
+        call.resolve(result);
+    }
 }

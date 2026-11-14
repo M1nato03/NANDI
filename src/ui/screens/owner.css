@@ -28,3 +28,13 @@
 .owner-text-size dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; }
 .owner-text-size dt { color: var(--muted); }
 .owner-text-size dd { margin: 0; font-variant-numeric: tabular-nums; text-align: end; }
+/* Spec 661: the owner's inbox links check. */
+.inbox-check-app { display: grid; gap: 8px; padding: 14px; margin: 0 0 12px; min-width: 0; }
+.owner-panel .inbox-check-app h2 { font-size: 1rem; margin: 0; letter-spacing: 0; }
+.inbox-check-app .small { margin: 0; }
+.inbox-check-try { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--input-line); min-width: 0; }
+.inbox-check-uri { overflow-wrap: anywhere; }
+.inbox-check-marks { display: flex; flex-wrap: wrap; gap: 8px; }
+.inbox-check-block { display: grid; gap: 8px; margin: 16px 0 8px; }
+.inbox-check-block textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .8125rem; }
+.inbox-check > button { margin: 0 0 8px; }
