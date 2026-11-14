@@ -1346,6 +1346,11 @@ for (const theme of themes) test.describe(theme, () => {
     await expect(card).toHaveCount(0);
     await textAt200(page);
     await openStage('p54-11-pause-open-stage-200pct');
+    // b2 14 Nov: at 200% the card runs past the screen; the overlay scrolled to its end shows "Open for 10 min" too.
+    await page.locator('.pause-overlay').evaluate(node => { node.scrollTop = node.scrollHeight; });
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await expect(card.getByRole('button', { name: 'Open for 10 min' })).toBeInViewport();
+    await shot(page, 'p54-11-pause-open-stage-200pct-end', false);
     await card.getByRole('button', { name: 'Open for 10 min' }).click();
     await expect(card).toHaveCount(0);
     // You: this week's reasons (two opens, both "Quick check") and the "What NANDI helps with" row.
@@ -1356,6 +1361,32 @@ for (const theme of themes) test.describe(theme, () => {
     await shot(page, 'p54-12-you-reasons', false);
     await page.locator('.you-helps-link').scrollIntoViewIfNeeded();
     await shot(page, 'p54-13-you-helps-with', false);
+  });
+
+  // Spec 52 C's ten-day offer on the Courtyard card (two-to-start.spec's recipe, b2 14 Nov): two picks, the welcome on
+  // 20 Oct, ten days with a task done (21-30 Oct), seen at noon on 4 Nov.
+  test('54 ten-day offer', async ({ page }) => {
+    await page.clock.setFixedTime(new Date('2026-11-04T12:00:00'));
+    await page.goto('/?e2e#courtyard');
+    await page.evaluate(async () => {
+      const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
+      await new Promise<void>(resolve => {
+        const transaction = database.transaction(['settings', 'ledger'], 'readwrite');
+        for (const [key, value] of [['profile.goals', ['learn', 'mind']], ['profile.size', 'two'], ['profile.adultConfirmedAt', '2026-10-20T12:00:00.000Z']] as const) transaction.objectStore('settings').put({ key, value, updatedAt: 1, deleted: 0, deviceId: 'shots' });
+        for (let day = 21; day <= 30; day++) transaction.objectStore('ledger').put({ id: `done:shots54-offer-${day}`, dayKey: `2026-10-${day}`, mode: 'tasks', kind: 'done', refId: `shots54-offer-${day}`, inputs: { plannedSize: 'M', wasPlanned: true }, updatedAt: new Date(`2026-10-${day}T12:00:00`).getTime(), deleted: 0, deviceId: 'shots' });
+        transaction.oncomplete = () => resolve();
+      });
+      database.close();
+    });
+    await page.reload();
+    const handle = page.locator('.courtyard-card-handle');
+    await expect(handle).toBeVisible({ timeout: 15_000 });
+    if (await handle.getAttribute('aria-expanded') !== 'true') await handle.click();
+    const offer = page.getByRole('region', { name: 'Add one more thing' });
+    await expect(offer).toContainText('Ten useful days. Add one more thing?');
+    await offer.scrollIntoViewIfNeeded();
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await shot(page, 'p54-14-ten-day-offer', false);
   });
 
   // Spec 55: a crew on two phones (two contexts), the texts that travel in chats (saved as plain text, as a chat shows
