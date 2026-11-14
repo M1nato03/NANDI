@@ -103,6 +103,11 @@
 .trek-postcard .trek-sources { margin: 8px 0 0; padding: 0; list-style: none; font-size: .75rem; color: var(--ink-3); }
 .trek-constellation-name[data-cut='yes'] { visibility: hidden; }
 .trek-place[data-cut='yes'] { visibility: hidden; }
+/* P29 (b2 14 Nov): a label is whole or hidden from its first frame. Under reduced motion theme.css gives every element a
+   0.01 ms transition on all properties, so a sign marked cut just after its first style pass faded its visibility and
+   showed cut for that frame (in headless shots, for the whole shot). These labels never transition, nor their insides
+   (a9: visibility is inherited, so the name and the tick ran their own transitions inside the hidden sign). */
+.trek-place, .trek-place *, .trek-constellation-name, .trek-constellation-name * { transition-property: none; }
 .trek-actor.kachhua .kachhua-shell { transform-box: view-box; transform-origin: 58px 77px; transition: transform var(--calm-out, 6s) ease-in-out; }
 .trek-actor.kachhua[data-phase='in'] .kachhua-shell { transform: translateY(-5px) scaleY(1.08); transition-duration: var(--calm-in, 4s); }
 @media (prefers-reduced-motion: reduce) { .trek-actor.kachhua .kachhua-shell { transition: none; transform: none; } }

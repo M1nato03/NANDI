@@ -84,6 +84,24 @@ test("on Home the ground's colours reach the scene's bottom, under the front hil
   expect(boxes.z!).toBeLessThan(boxes.frontZ!);
 });
 
+// P29 (b2 14 Nov): under reduced motion a place sign marked cut hides at once. It used to run the global 0.01 ms
+// transition on visibility, so a sign first styled whole showed cut until that transition ticked.
+test('a place sign marked cut hides at once under reduced motion', async ({ page }) => {
+  await openYatra(page);
+  await expect(page.locator(".trek-strip .trek-place[data-cut='yes']").first()).toBeAttached();
+  const after = await page.evaluate(() => {
+    const sign = document.querySelector<HTMLElement>(".trek-strip .trek-place[data-cut='yes']")!;
+    // Styled as whole first (as on a first paint), then the scene re-fits its labels (a scroll) in the same task.
+    delete sign.dataset.cut;
+    const before = getComputedStyle(sign).visibility;
+    const nameBefore = getComputedStyle(sign.querySelector('b')!).visibility;
+    document.querySelector('.trek-strip .trek-scroll')!.dispatchEvent(new Event('scroll'));
+    // a9: visibility is inherited, so the name and the tick inside are checked too (a child mid-transition still paints).
+    return { before, nameBefore, cut: sign.dataset.cut, visibility: getComputedStyle(sign).visibility, name: getComputedStyle(sign.querySelector('b')!).visibility, running: sign.getAnimations({ subtree: true }).map(animation => `${(animation.effect as KeyframeEffect | null)?.target?.tagName ?? '?'}:${(animation as CSSTransition).transitionProperty ?? animation.constructor.name}`) };
+  });
+  expect(after).toEqual({ before: 'visible', nameBefore: 'visible', cut: 'yes', visibility: 'hidden', name: 'hidden', running: [] });
+});
+
 test('finishing trail 1 shows "Next: …" once, then trail 2 from its first place', async ({ page }) => {
   await page.evaluate(trails => sessionStorage.setItem('nandi.e2eTrails', JSON.stringify(trails)), [trail('one', 'Trail One', 6), trail('two', 'Trail Two', 7)]);
   await seed(page, days(5));
