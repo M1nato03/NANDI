@@ -386,3 +386,17 @@ for (const theme of ['light', 'dark'] as const) for (const size of [100, 200] as
     await page.context().close();
   });
 }
+
+// b2 14 Nov: the practice screen's eyebrow keeps "step N of 5" together at 200% (no-break spaces, as "stage N of 5").
+test('skill practice eyebrow at 200%, light', async ({ browser }) => {
+  const page = await phone(browser, 'light');
+  await page.goto('/?e2e#grow/read/skill-demo');
+  await expect(page.getByRole('region', { name: 'Practice' })).toBeVisible({ timeout: 15_000 });
+  await textAt200(page);
+  await settle(page);
+  const eyebrow = page.getByRole('region', { name: 'Practice' }).locator('.eyebrow').first();
+  await expect(eyebrow).toContainText('step 1 of 5');
+  const box = (await eyebrow.boundingBox())!;
+  await page.screenshot({ path: `${OUT}/skill-eyebrow-l-200.png`, clip: { x: 0, y: Math.max(0, box.y - 12), width: 360, height: box.height + 24 } });
+  await page.context().close();
+});

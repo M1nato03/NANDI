@@ -93,7 +93,7 @@ export function SkillPractice({ trackId, lesson, variantIndex = 0, retryOf, onSt
 
   const stop = <button type="button" className="text-button skill-stop" onClick={onStop}>Stop for now</button>;
   return <section className="screen skill-practice" aria-label="Practice">
-    <p className="eyebrow">{lesson.title} · step {step} of 5</p>
+    <p className="eyebrow">{lesson.title} · step&nbsp;{step}&nbsp;of&nbsp;5</p>
     {state.stage === 'worked' && <>
       <h1 ref={heading} tabIndex={-1}>See one done</h1>
       <p className="skill-scenario">{lesson.scenario}</p>
