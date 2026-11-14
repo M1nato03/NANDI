@@ -43,7 +43,9 @@ export async function walkLesson(page: Page, topicId: string, inChapter = false)
 type AnyItem = { stem: string; type: string; options: Option[]; answer?: unknown };
 const itemsOf = (topicId: string): AnyItem[] => (JSON.parse(readFileSync(packFile(topicId), 'utf8')) as { body: { modules: { concepts: { items: AnyItem[] }[] }[] } })
   .body.modules.flatMap(module => module.concepts.flatMap(concept => concept.items));
-/** Answers the question on screen right (any item type) and moves on: used for chapter checks (spec 33). */
+/** Answers the question on screen right (any item type) and moves on: used for chapter checks (spec 33). The Check button
+ * is matched by its own labels (Check, Check · I’m sure, Check · Guessing), never an answer that starts with the word
+ * ("Check trade skill.", shots spec 41 dark, 14 Nov). */
 export async function answerRight(page: Page, topicId: string) {
   const stem = await page.locator('.learn-drop h2').innerText();
   const item = itemsOf(topicId).find(candidate => candidate.stem === stem);
@@ -55,7 +57,7 @@ export async function answerRight(page: Page, topicId: string) {
     for (const pair of pairs) { await tap(pair.left); await tap(pair.right); }
   } else if (item.type === 'estimate') await page.locator('.learn-estimate input[type=range]').fill(String((item.answer as { value: number }).value));
   else await tap(item.options.find(option => option.correct)!.id);
-  await page.getByRole('button', { name: /^Check/ }).first().click();
+  await page.getByRole('button', { name: /^Check(?: · |$)/ }).first().click();
   await page.locator('.learn-feedback').getByRole('button').last().click();
   await expect(page.locator('.learn-drop h2').filter({ hasText: stem })).toHaveCount(0);
 }
@@ -67,7 +69,7 @@ export async function answerWrong(page: Page, topicId: string): Promise<boolean>
   const wrong = item && !['order', 'match', 'estimate'].includes(item.type) ? item.options.find(option => !option.correct) : undefined;
   if (!wrong) { await answerRight(page, topicId); return false; }
   await page.locator('.learn-drop').getByRole('button', { name: wrong.text, exact: true }).click();
-  await page.getByRole('button', { name: /^Check/ }).first().click();
+  await page.getByRole('button', { name: /^Check(?: · |$)/ }).first().click();
   await page.locator('.learn-feedback').getByRole('button').last().click();
   await expect(page.locator('.learn-drop h2').filter({ hasText: stem })).toHaveCount(0);
   return true;

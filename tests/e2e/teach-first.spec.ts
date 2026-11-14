@@ -19,7 +19,7 @@ async function answerQuestion(page: Page, pick: 'right' | 'wrong' = 'right') {
   else if (item.type === 'match') for (const pair of (item.answer as { left: string; right: string }[]).filter((pair, index, all) => !all.slice(0, index).some(seen => seen.left === pair.right && seen.right === pair.left))) { await tap(pair.left); await tap(pair.right); }
   else if (item.type === 'estimate') await page.locator('.learn-estimate input[type=range]').fill(String((item.answer as { value: number }).value));
   else await tap(item.options.find(option => option.correct === (pick === 'right'))!.id);
-  await page.getByRole('button', { name: /^Check/ }).first().click();
+  await page.getByRole('button', { name: /^Check(?: · |$)/ }).first().click();
   await expect(page.locator('.learn-feedback')).toBeVisible();
   return item;
 }

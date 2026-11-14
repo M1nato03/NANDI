@@ -3,7 +3,6 @@ import { expect, test, type Page } from '@playwright/test';
 import { openMore } from '../e2e/helpers/plan';
 import { answerRight, seedTaughtTopics, walkIdea } from '../e2e/learn-helpers';
 import { textAt200 } from '../e2e/helpers/text';
-import { seedRecapWeek } from '../e2e/recap-seed';
 
 // The 360x800 review set (item 140): each main screen with seeded data, reduced motion so a frame is stable.
 // Run with `npm run shots`; add a shot here when a change touches a screen that is not in the set.
@@ -23,6 +22,8 @@ async function planWithTasks(page: Page) {
   const preview = page.getByRole('dialog', { name: 'Split preview' });
   await preview.getByLabel('Number of steps').selectOption('3');
   await preview.getByRole('button', { name: 'Save' }).click();
+  // The stepped task is saved before the reload (the reload could beat the write: no .mor-parent after it, 14 Nov).
+  await expect(page.locator('.mor-parent')).toHaveCount(1);
   await page.reload(); // More starts closed again, as on a fresh open
   await expect(page.locator('.mor-parent')).toHaveCount(1);
   await expect(page.locator('details.plan-more')).not.toHaveAttribute('open');
@@ -80,40 +81,6 @@ for (const theme of themes) test.describe(theme, () => {
     await shot(page, 'plan-4-focus');
   });
 
-  // Spec 45b: Home as a notebook page: useful days and a task, a running focus, a Book check, a new phone, night,
-  // each friend's tap, and 200% text with the next move still reachable.
-  // 47-L1: the You season card's pace-setter line and the ladder's header, inside Season 1 with some SP; and at 200% text.
-  test('ladder L1 pace-setters', async ({ page }) => {
-    await page.clock.install({ time: new Date('2026-11-08T12:00:00') });
-    await page.goto('/#you');
-    await page.evaluate(async () => {
-      const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
-      await new Promise<void>(resolve => {
-        const transaction = database.transaction('ledger', 'readwrite');
-        let n = 0;
-        for (const day of ['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06']) for (let i = 0; i < 6; i++) { n += 1; transaction.objectStore('ledger').put({ id: `done:l1-${n}`, dayKey: day, mode: 'tasks', kind: 'done', refId: `l1-${n}`, inputs: { plannedSize: 'L', wasPlanned: true }, updatedAt: new Date(`${day}T12:00:00`).getTime() + n, deleted: 0, deviceId: 'shots' }); }
-        transaction.oncomplete = () => resolve();
-      });
-      database.close();
-    });
-    await page.reload();
-    const card = page.locator('.economy-season-card');
-    await expect(card.locator('.economy-rival')).toBeVisible();
-    await card.scrollIntoViewIfNeeded();
-    await shot(page, 'l1-1-you-card', false);
-    await page.getByRole('button', { name: 'View the ladder' }).click();
-    await expect(page.locator('.ladder-pace')).toBeVisible();
-    await shot(page, 'l1-2-ladder', false);
-    await page.reload();
-    await expect(page.locator('.ladder-pace')).toBeVisible();
-    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-    await shot(page, 'l1-4-ladder-200-text', false);
-    await page.goto('/#you');
-    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-    await page.locator('.economy-rival').scrollIntoViewIfNeeded();
-    await shot(page, 'l1-3-you-card-200-text', false);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  });
 
   test('47b useful days', async ({ page }) => {
     test.setTimeout(180_000);
@@ -151,17 +118,7 @@ for (const theme of themes) test.describe(theme, () => {
     await expect(week).toContainText('5 from Mon 9 Nov');
     await week.scrollIntoViewIfNeeded();
     await shot(page, 'u5-target-pending', false);
-    await page.getByRole('button', { name: 'How the ladder works' }).first().click();
-    await expect(page.getByRole('dialog', { name: 'How the ladder works' })).toBeVisible();
-    await shot(page, 'u6-ladder-how', false);
-    await page.keyboard.press('Escape');
-    await page.getByRole('button', { name: 'View the ladder' }).click();
-    await page.getByRole('group', { name: 'On your You page' }).scrollIntoViewIfNeeded();
-    await shot(page, 'u7-ladder-choice', false);
-    await page.getByRole('radio', { name: 'Keep rank tucked away' }).check();
-    await page.goBack();
-    await page.locator('.economy-season-card').scrollIntoViewIfNeeded();
-    await shot(page, 'u8-you-rank-tucked', false);
+    // 660 removed the ladder (its how-to, the ladder page and the tucked rank).
     await page.goto('/?e2e#yatra/days');
     await expect(page.locator('.useful-days-facts')).toBeVisible();
     await shot(page, 'u9-record');
@@ -179,44 +136,6 @@ for (const theme of themes) test.describe(theme, () => {
     await shot(page, 'u12-record-200', false);
   });
 
-  test('47c season result', async ({ page }) => {
-    test.setTimeout(180_000);
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.clock.install({ time: new Date('2026-12-07T10:00:00') });
-    await page.goto('/?e2e#you');
-    const put = (store: string, rows: Record<string, unknown>[]) => page.evaluate(async ({ store, rows }) => {
-      const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
-      await new Promise<void>(resolve => { const transaction = database.transaction(store, 'readwrite'); for (const row of rows) transaction.objectStore(store).put(row); transaction.oncomplete = () => resolve(); });
-      database.close();
-    }, { store, rows });
-    const days = Array.from({ length: 19 }, (_, i) => new Date(Date.UTC(2026, 10, 2 + i * 2)).toISOString().slice(0, 10));
-    let n = 0;
-    await put('ledger', days.flatMap(day => Array.from({ length: 8 }, () => ({ id: `done:r-${++n}`, dayKey: day, mode: 'tasks', kind: 'done', refId: `r-${n}`, inputs: { plannedSize: 'L', wasPlanned: true }, updatedAt: new Date(`${day}T12:00:00`).getTime() + n, deleted: 0, deviceId: 'shots' }))));
-    const flag = (key: string, value: unknown) => ({ key, value, updatedAt: 1, deleted: 0, deviceId: 'shots' });
-    await put('settings', [flag('welcome.done', '2026-11-01'), flag('notebook.breath.opening', 'off')]);
-    await page.goto('/?e2e');
-    await page.reload();
-    const result = page.getByRole('dialog', { name: 'Season 1 result' });
-    await expect(result).toBeVisible();
-    await shot(page, 'r1-result', false);
-    await textAt200(page);
-    await shot(page, 'r2-result-200', false);
-    await result.getByRole('button', { name: 'See your useful days' }).click();
-    await page.getByRole('button', { name: /^Past seasons/ }).scrollIntoViewIfNeeded();
-    await shot(page, 'r3-record-past-link', false);
-    await page.getByRole('button', { name: /^Past seasons/ }).click();
-    await expect(page.getByRole('heading', { name: 'Past seasons', level: 1 })).toBeVisible();
-    await shot(page, 'r4b-past-seasons-200');
-    await page.reload();
-    await expect(page.getByRole('heading', { name: 'Past seasons', level: 1 })).toBeVisible();
-    await shot(page, 'r4-past-seasons');
-    // Rank tucked away, on a fresh open of the next result (the flag cleared for the shot).
-    await put('settings', [flag('season.rankShown', false), { ...flag('useful.resultShown:2026-11-02', null), deleted: 1 }]);
-    await page.goto('/?e2e');
-    await page.reload();
-    await expect(result).toBeVisible();
-    await shot(page, 'r5-result-tucked', false);
-  });
 
   test('covers fix', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -249,96 +168,6 @@ for (const theme of themes) test.describe(theme, () => {
     await shot(page, 'c4-classics-200', false);
   });
 
-  test('spec 45b home', async ({ page }) => {
-    test.setTimeout(180_000);
-    const WED = new Date('2026-10-28T08:30:00');
-    const meta = { updatedAt: 1, deleted: 0, deviceId: 'shots' };
-    const put = (store: string, rows: Record<string, unknown>[]) => page.evaluate(async ({ store, rows }) => {
-      const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
-      await new Promise<void>(resolve => { const transaction = database.transaction(store, 'readwrite'); for (const row of rows) transaction.objectStore(store).put(row); transaction.oncomplete = () => resolve(); });
-      database.close();
-    }, { store, rows });
-    const at = (day: string, hour: number) => new Date(`2026-10-${day}T${hour}:00:00`).getTime();
-    const settle = async () => { await page.waitForTimeout(600); };
-    await page.clock.install({ time: WED });
-    // A new phone: no useful day yet, and Read is the move.
-    await page.goto('/#courtyard');
-    await expect(page.locator('.next-move')).toBeVisible();
-    await settle();
-    await shot(page, '45b-4-home-new', false);
-    // Two useful days this week (planned tasks done, Calm, ideas), and a task for today.
-    await put('ledger', [
-      { id: 'c1', mode: 'calm', kind: 'session', refId: 'c1', dayKey: '2026-10-26', inputs: { minutes: 12 }, ...meta },
-      { id: 'c2', mode: 'calm', kind: 'session', refId: 'c2', dayKey: '2026-10-27', inputs: { minutes: 10 }, ...meta },
-      { id: 'i1', mode: 'read', kind: 'idea', refId: 'i1', dayKey: '2026-10-27', inputs: {}, ...meta },
-      { id: 'i2', mode: 'read', kind: 'idea', refId: 'i2', dayKey: '2026-10-27', inputs: {}, ...meta },
-      { id: 'done:d1', mode: 'tasks', kind: 'done', refId: 'd1', dayKey: '2026-10-26', inputs: { wasPlanned: true }, ...meta },
-      { id: 'done:d2', mode: 'tasks', kind: 'done', refId: 'd2', dayKey: '2026-10-27', inputs: { wasPlanned: true }, ...meta },
-    ]);
-    await put('tasks', [{ id: 'd1', title: 'Pay the hostel fee', status: 'done', dayKey: '2026-10-26', ...meta }, { id: 'd2', title: 'Email the professor', status: 'done', dayKey: '2026-10-27', ...meta }]);
-    await page.reload(); // raw IndexedDB writes are not seen by Dexie's live queries
-    await put('focus', [{ id: 'f1', taskId: 'old', startedAt: at('27', 10), endedAt: at('27', 10) + 95 * 60_000, ...meta }]);
-    await page.goto('/#plan');
-    await page.getByLabel('Add a task').fill('Call the bank');
-    await page.getByRole('button', { name: 'Add', exact: true }).click();
-    await page.goto('/#courtyard');
-    await expect(page.locator('.next-move')).toContainText('Call the bank');
-    await settle();
-    await shot(page, '45b-1-home', false);
-    await shot(page, '45b-1b-home-full');
-    // One tap on the line opens the record.
-    await page.locator('.home-week').click();
-    await expect(page.locator('.useful-days-list > li')).toHaveCount(2);
-    await settle();
-    await shot(page, '45b-8-useful-days-record', false);
-    // Each friend's tap: the reaction where it stands, then its area, once.
-    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'no-preference' });
-    for (const [name, hash] of [['Plan, Mor at the map', 'plan'], ['Read, Chiku on the reading rock', 'read'], ['Train, Nandi by the pack', 'yatra/train'], ['Play, Kapi in the branches', 'yatra/mind'], ['Calm, Kachhua by the fire', 'yatra/calm']] as const) {
-      await page.goto('/#yatra');
-      const friend = page.getByRole('button', { name });
-      await expect(friend).toBeVisible();
-      await page.waitForTimeout(1300); // the walk-in step ends
-      await friend.click();
-      await page.waitForTimeout(120);
-      await shot(page, `45b-5-tap-${hash.replace('/', '-')}`, false);
-      await page.clock.runFor(400);
-      await expect(page).toHaveURL(new RegExp(`#${hash}$`));
-    }
-    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
-    // A running focus takes the move.
-    await page.goto('/#plan');
-    await page.getByRole('button', { name: 'Start: Call the bank' }).click();
-    await expect(page.getByRole('region', { name: 'Focus' })).toBeVisible();
-    await page.clock.fastForward(24 * 60_000 + 10_000);
-    await page.getByRole('navigation', { name: 'Main tabs' }).getByRole('link', { name: 'Yatra' }).click();
-    await expect(page.locator('.next-move')).toContainText('Working on');
-    await settle();
-    await shot(page, '45b-2-home-focus', false);
-    await page.locator('.next-move-go').click();
-    await page.getByRole('region', { name: 'Focus' }).getByRole('button', { name: 'Done' }).click();
-    await expect(page.getByRole('region', { name: 'Focus' })).toHaveCount(0);
-    // Yesterday’s chapter waits for its Book check.
-    await put('ledger', [{ id: 'ch1', mode: 'read', kind: 'chapter', refId: 'richest-man-in-babylon:babylon-2', dayKey: '2026-10-27', inputs: { checkLater: true }, ...meta }]);
-    await page.goto('/#courtyard');
-    await expect(page.locator('.next-move')).toContainText('Book check');
-    await settle();
-    await shot(page, '45b-3-home-book-check', false);
-    // 200% text: the page scrolls and the next move is still there.
-    await page.clock.runFor(10_000); // the finished focus's toast clears first
-    await expect(page.locator('.economy-toast')).toHaveCount(0, { timeout: 15_000 });
-    await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
-    await settle();
-    await shot(page, '45b-6-home-200-text', false);
-    await page.locator('.next-move-go').scrollIntoViewIfNeeded();
-    await shot(page, '45b-6b-home-200-text-move', false);
-    // Night at camp.
-    await page.clock.setSystemTime(new Date('2026-10-28T22:10:00'));
-    await page.goto('/#plan');
-    await page.goto('/');
-    await expect(page.locator('.trek-scene.is-night')).toBeVisible();
-    await settle();
-    await shot(page, '45b-7-home-night', false);
-  });
 
   // Spec 36 v2: Train done with 6 sets, a hard board with 1 hint, a chapter done (ideas and right answers), You after a heavy day.
   test('effort v2: train done, hard board with a hint, chapter done, you after a heavy day', async ({ page }) => {
@@ -402,7 +231,8 @@ for (const theme of themes) test.describe(theme, () => {
   // Spec 33: Read, a book, a chapter mid-way, each check kind, chapter done and book done.
   test('read: home with idea checks due, then a book page', async ({ page }) => {
     await page.clock.setFixedTime(NOON);
-    await page.goto('/?e2e#read');
+    // 571 M3: Moti's review card lives on Grow › Remember.
+    await page.goto('/?e2e#grow/remember');
     await seedTaughtTopics(page, ['money-markets']);
     await seedDueIdeas(page, ['inflation', 'compounding'], NOON.getTime());
     await page.reload();
@@ -561,7 +391,7 @@ for (const theme of themes) test.describe(theme, () => {
     await page.reload();
     await expect(page.locator('#main h1')).toBeVisible();
     await shot(page, '45a-13-route-before', false);
-    await page.getByRole('navigation', { name: 'Main tabs' }).getByRole('link', { name: 'Read' }).click();
+    await page.getByRole('navigation', { name: 'Main tabs' }).getByRole('link', { name: 'Grow' }).click();
     await page.waitForTimeout(90);
     await shot(page, '45a-14-route-fading-in', false);
     await page.waitForTimeout(500);
@@ -590,13 +420,9 @@ for (const theme of themes) test.describe(theme, () => {
     await page.clock.runFor(1000);
     await page.addStyleTag({ content: '.step-example .step-part { outline: 2px dashed #d0021b; outline-offset: 0; }' });
     await shot(page, 'a2-1-spot-44px-outlined', false);
-    // 200% text: the focus strip and the trek's caption and signs.
-    await page.goto('/?e2e#plan/focus');
-    await page.getByLabel('Add a task').fill('Write the long quarterly report for the regional office');
-    await page.getByRole('button', { name: 'Add', exact: true }).click();
-    await page.getByRole('button', { name: 'Start focus' }).click();
+    // 200% text: the trek's caption and signs (the focus strip above the trek went in 571).
     await page.goto('/?e2e#yatra');
-    await expect(page.locator('.yatra-focus-strip')).toBeVisible();
+    await expect(page.locator('.trek-strip')).toBeVisible();
     await page.addStyleTag({ content: '.trek-place b { font-size: 20px !important; } .trek-caption b { font-size: 20px !important; } .trek-caption span { font-size: 32px !important; } .yatra-focus-strip { font-size: 32px !important; } .deck-context { font-size: 28px !important; }' });
     await page.clock.runFor(1000);
     await shot(page, 'a2-2-yatra-200-text', false);
@@ -608,6 +434,7 @@ for (const theme of themes) test.describe(theme, () => {
       database.close();
     }, NOON.getTime() + 3_600_000);
     await page.goto('/?e2e#plan');
+    await page.reload(); // the seed went straight to the database, past the app's live queries (as a11y-batch2.spec C10)
     await expect(page.locator('.reminders-off')).toBeVisible();
     await page.locator('.reminders-off').scrollIntoViewIfNeeded();
     await shot(page, 'a2-3-reminders-off', false);
@@ -735,7 +562,7 @@ for (const theme of themes) test.describe(theme, () => {
     await page.locator('.trek-scroll').evaluate(node => { node.scrollLeft = 0; });
     await page.waitForTimeout(300);
     await shot(page, 'yatra-trek-night-sky');
-    await open('yatra/calm');
+    await open('grow/calm');
     await page.getByRole('button', { name: '3 min', exact: true }).click();
     await page.getByRole('button', { name: 'Start 3 minutes' }).click();
     await page.clock.runFor(5_000);
@@ -1163,29 +990,7 @@ for (const theme of themes) test.describe(theme, () => {
         store[name] = function (this: IDBObjectStore, ...args: unknown[]) { if (this.name === 'ledger') throw new DOMException('Test', 'QuotaExceededError'); return original.apply(this, args); };
       }
     });
-    // C12: the light shop themes' muted text, before (the old tone forced back) and after, on the same Plan rows.
-    if (theme === 'light') {
-      await planWithTasks(page);
-      for (const [name, old] of [['linen', '#75634f'], ['lagoon', '#536f6b']] as const) {
-        await page.evaluate(async value => {
-          const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
-          await new Promise<void>(resolve => { const transaction = database.transaction('settings', 'readwrite'); transaction.objectStore('settings').put({ key: 'economy.theme', value: `theme:${value}`, updatedAt: 1, deleted: 0, deviceId: 'shots' }); transaction.oncomplete = () => { database.close(); resolve(); }; });
-        }, name);
-        await page.reload();
-        await expect(page.locator('html')).toHaveAttribute('data-economy-theme', name);
-        const rows = page.locator('.mor-list').first();
-        await page.addStyleTag({ content: `:root { --ink-3: ${old} !important; }` }).then(tag => tag.evaluate(node => (node as Element).setAttribute('id', 'old-ink')));
-        await rows.screenshot({ path: `${out}/${theme}/a11y-c12-${name}-before.png` });
-        await page.evaluate(() => document.getElementById('old-ink')?.remove());
-        await rows.screenshot({ path: `${out}/${theme}/a11y-c12-${name}-after.png` });
-      }
-      await page.evaluate(async () => {
-        const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
-        await new Promise<void>(resolve => { const transaction = database.transaction('settings', 'readwrite'); transaction.objectStore('settings').delete('economy.theme'); transaction.oncomplete = () => { database.close(); resolve(); }; });
-      });
-    } else {
-      await page.clock.install({ time: NOON });
-    }
+    await page.clock.install({ time: NOON });
     // C8: a tap to a new screen moves focus to its heading with no ring; the keyboard way shows the ring.
     await page.goto('/#plan');
     await page.getByRole('button', { name: /^Pause card/ }).click();
@@ -1262,7 +1067,7 @@ for (const theme of themes) test.describe(theme, () => {
     await welcome.getByRole('button', { name: 'Get fit' }).click();
     await welcome.getByRole('button', { name: 'Continue' }).click();
     await welcome.getByRole('button', { name: 'Start an easy first workout' }).click();
-    await expect(page).toHaveURL(/#yatra\/train\/workout$/);
+    await expect(page).toHaveURL(/#grow\/train\/workout$/);
     await expect(page.getByText('Current exercise')).toBeVisible();
     await shot(page, 'fix-2-get-fit-workout', false);
   });
@@ -1483,236 +1288,8 @@ for (const theme of themes) test.describe(theme, () => {
     await shot(page, 'park-3-written');
   });
 
-  test('52 two to start', async ({ page }) => {
-    await page.clock.setFixedTime(new Date('2026-11-04T12:00:00'));
-    const put = (rows: [string, unknown][]) => page.evaluate(async entries => {
-      const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
-      await new Promise<void>(resolve => { const transaction = database.transaction('settings', 'readwrite'); for (const [key, value] of entries) transaction.objectStore('settings').put({ key, value, updatedAt: 1, deleted: 0, deviceId: 'shots' }); transaction.oncomplete = () => resolve(); });
-      database.close();
-    }, rows);
-    const facts = (rows: { day: string; mode?: string; kind?: string }[]) => page.evaluate(async list => {
-      const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
-      await new Promise<void>(resolve => { const transaction = database.transaction('ledger', 'readwrite'); list.forEach((row, i) => transaction.objectStore('ledger').put({ id: `shots52:${i}`, dayKey: row.day, mode: row.mode ?? 'tasks', kind: row.kind ?? 'done', refId: `shots52-${i}`, inputs: { plannedSize: 'M', wasPlanned: true }, updatedAt: new Date(`${row.day}T12:00:00`).getTime() + i, deleted: 0, deviceId: 'shots' })); transaction.oncomplete = () => resolve(); });
-      database.close();
-    }, rows);
-    // Home as an install from before spec 52 sees it (size 'all'): compare with main's p45b home.
-    await page.goto('/?e2e#courtyard');
-    await expect(page.locator('.next-move-go')).toBeVisible();
-    await shot(page, 'p52-01-home-existing-install', false);
-    // Welcome's pick screen at 0, 1 and 2 picks, at 3-4 things, and at 200% text.
-    await page.evaluate(() => indexedDB.deleteDatabase('nandi'));
-    await page.goto('/?e2e&welcome');
-    await page.reload();
-    const welcome = page.getByRole('dialog', { name: 'Welcome to NANDI' });
-    await welcome.getByLabel("I’m 18 or older.").check();
-    await welcome.getByRole('button', { name: "Let’s start" }).click();
-    // Reduced motion gives every property a 0.01 ms transition (theme.css), so a shot taken in the click's own frame can
-    // catch a step dash still on its old colour: wait two frames before each Welcome shot.
-    const settled = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    await settled();
-    await shot(page, 'p52-02-welcome-0-picks', false);
-    await welcome.getByRole('button', { name: 'Learn something', exact: true }).click();
-    await settled();
-    await shot(page, 'p52-03-welcome-1-pick', false);
-    await welcome.getByRole('button', { name: 'Sharpen my mind', exact: true }).click();
-    await welcome.getByRole('button', { name: 'Get fit', exact: true }).click();
-    await settled();
-    await shot(page, 'p52-04-welcome-2-picks-third-refused', false);
-    await welcome.getByRole('button', { name: '3-4 things' }).click();
-    await welcome.getByRole('button', { name: 'Get fit', exact: true }).click();
-    await welcome.getByRole('button', { name: 'Get things done', exact: true }).click();
-    await settled();
-    await shot(page, 'p52-05-welcome-3-4-things', false);
-    await textAt200(page);
-    await settled();
-    await shot(page, 'p52-06-welcome-200pct', false);
-    await page.getByRole('button', { name: 'Continue' }).scrollIntoViewIfNeeded();
-    await settled();
-    await shot(page, 'p52-06b-welcome-200pct-end', false);
-    // Home for learn+mind, train+plan, sleep alone.
-    await page.goto('/?e2e#plan');
-    await page.reload();
-    await expect(page.locator('.plan-screen')).toBeVisible();
-    for (const [name, goals] of [['learn-mind', ['learn', 'mind']], ['train-plan', ['train', 'plan']], ['sleep', ['sleep']]] as const) {
-      await put([['profile.goals', goals], ['profile.size', 'two'], ['profile.adultConfirmedAt', '2026-10-20T12:00:00.000Z']]);
-      await page.goto('/?e2e#courtyard');
-      await page.reload();
-      await expect(page.locator('.next-move-go')).toBeVisible();
-      await shot(page, `p52-07-home-${name}`, false);
-    }
-    // The ten-day offer (learn+mind, ten days of tasks done: Plan is offered).
-    await put([['profile.goals', ['learn', 'mind']], ['profile.size', 'two']]);
-    await facts(Array.from({ length: 10 }, (_, i) => ({ day: `2026-10-${21 + i}` })));
-    await page.reload();
-    await expect(page.getByRole('region', { name: 'Add one more thing' })).toBeVisible();
-    await shot(page, 'p52-08-ten-day-offer', false);
-    // You's row and its screen.
-    await page.goto('/?e2e#you');
-    await page.getByRole('button', { name: /^What NANDI helps with/ }).scrollIntoViewIfNeeded();
-    await shot(page, 'p52-09-you-row', false);
-    await page.getByRole('button', { name: /^What NANDI helps with/ }).click();
-    await shot(page, 'p52-10-you-helps', false);
-    // p52-11 (the Pause card's named move) is gone: Jenil 14 Nov took the move off the card.
-    // The pause offer after the first finish (a new install on a phone, the card not set up).
-    await page.evaluate(() => indexedDB.deleteDatabase('nandi'));
-    await page.goto('/?e2e#plan');
-    await page.reload();
-    await expect(page.locator('.plan-screen')).toBeVisible();
-    await put([['profile.goals', ['plan']], ['profile.size', 'two']]);
-    await page.evaluate(() => sessionStorage.setItem('nandi.e2ePause', '{}'));
-    await page.reload();
-    await page.getByPlaceholder('Add a task', { exact: true }).fill('Call the bank');
-    await page.getByPlaceholder('Add a task', { exact: true }).press('Enter');
-    await page.getByRole('region', { name: 'Today' }).getByRole('button', { name: /^Done/ }).first().click();
-    await expect(page.getByRole('dialog', { name: 'Want NANDI to catch you when you open Instagram or YouTube?' })).toBeVisible({ timeout: 6000 });
-    await shot(page, 'p52-12-pause-offer-after-first-finish', false);
-  });
 
-  // Spec 53: the week's receipt on Home (Sunday evening), its sheet (and at 200% text), You's card, and the cards at
-  // full size: a full week, a two-line week, a long-number week, and a full week still open on a Thursday ("so far").
-  test('53 receipt', async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
-      Object.defineProperty(navigator, 'canShare', { configurable: true, value: undefined });
-    });
-    await page.clock.setFixedTime(new Date('2026-11-08T18:05:00'));
-    await page.goto('/?e2e#courtyard');
-    await seedRecapWeek(page, '2026-11-05');
-    await page.locator('.courtyard-card-handle').click();
-    const link = page.getByRole('button', { name: "Your week’s receipt is ready" });
-    await expect(link).toBeVisible();
-    const move = await page.locator('.next-move').boundingBox();
-    console.log(`spec 53 shots [${theme}]: next-move card top y=${Math.round(move!.y)}, bottom y=${Math.round(move!.y + move!.height)}; receipt link y=${Math.round((await link.boundingBox())!.y)}`);
-    await shot(page, 'p53-01-home-sunday-link', false);
-    await link.click();
-    const sheet = page.getByRole('dialog', { name: "Your week’s receipt" });
-    await expect(sheet.getByRole('img')).toBeVisible({ timeout: 20_000 });
-    await shot(page, 'p53-03-sheet', false);
-    await textAt200(page);
-    await shot(page, 'p53-04-sheet-200pct', false);
-    await page.goto('/?e2e#you');
-    await page.reload();
-    const week = page.getByRole('region', { name: 'This week in words' });
-    // Wait for You's week card before scrolling to it (dark p53-05 once caught the top of You instead).
-    await expect(week.getByRole('button', { name: 'Share my week' })).toBeVisible();
-    await week.scrollIntoViewIfNeeded();
-    await expect(week).toBeInViewport();
-    await shot(page, 'p53-05-you-week', false);
-    await page.waitForFunction(() => Boolean(window.__nandiReceiptTest));
-    const base = { from: '2026-11-02', to: '2026-11-09', tasks: 0, focusMinutes: 0, longestFocusMinutes: 0, workouts: 0, sideQuests: 0, concepts: 0, nights: 0, chapters: 0, realMs: 0 };
-    const full = { ...base, chapters: 2, concepts: 9, workouts: 3, focusMinutes: 250, tasks: 11, nights: 4, sideQuests: 1, longestFocusMinutes: 52, realMs: 400 * 60_000 };
-    const cards: [string, Record<string, unknown>, number | undefined][] = [
-      ['p53-card-1-full-week', full, undefined],
-      ['p53-card-2-two-lines', { ...base, tasks: 2, workouts: 1, realMs: 20 * 60_000 }, undefined],
-      ['p53-card-3-long-numbers', { ...base, chapters: 14, concepts: 128, workouts: 12, focusMinutes: 750, tasks: 312, nights: 7, longestFocusMinutes: 185, realMs: 9_999 * 60_000 }, undefined],
-      ['p53-card-4-full-week-so-far-thursday', full, new Date('2026-11-05T12:00:00').getTime()],
-    ];
-    for (const [name, data, now] of cards) {
-      const image = await page.evaluate(([week, at]) => window.__nandiReceiptTest!.png(week, at), [data, now] as const);
-      expect([image.width, image.height]).toEqual([1080, 1920]);
-      writeFileSync(`${out}/${theme}/${name}.png`, Buffer.from(image.dataUrl.split(',')[1]!, 'base64'));
-    }
-  });
 
-  // Spec 54: the jar on Home (no plan, a plan, the payout), the plan sheet (and at 200%), the finish line at +5 and at
-  // the cap, the pause card's two taps (and at 200%), You's reasons line, and the payout image at full size.
-  test('54 jar', async ({ page }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
-      Object.defineProperty(navigator, 'canShare', { configurable: true, value: undefined });
-      const seen: string[] = [];
-      (window as Window & { jarLines?: string[] }).jarLines = seen;
-      new MutationObserver(() => document.querySelectorAll('.finish-jar').forEach(node => { if (!seen.includes(node.textContent ?? '')) seen.push(node.textContent ?? ''); })).observe(document, { childList: true, subtree: true, characterData: true });
-    });
-    const noon = new Date('2026-11-05T12:00:00');
-    await page.clock.setFixedTime(noon);
-    const seed = (settings: [string, unknown][], ledger: Record<string, unknown>[] = []) => page.evaluate(async ([rows, facts]) => {
-      const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
-      await new Promise<void>(resolve => { const transaction = database.transaction(['settings', 'ledger'], 'readwrite'); for (const [key, value] of rows) transaction.objectStore('settings').put({ key, value, updatedAt: 1, deleted: 0, deviceId: 'shots' }); for (const fact of facts) transaction.objectStore('ledger').put(fact); transaction.oncomplete = () => resolve(); });
-      database.close();
-    }, [settings, ledger] as const);
-    const session = (n: number) => ({ id: `shots54-${n}`, mode: 'train', kind: 'session', refId: `s${n}`, dayKey: '2026-11-05', inputs: { workingSets: 6, status: 'completed' }, updatedAt: noon.getTime() - 3_600_000 + n, deleted: 0, deviceId: 'shots' });
-    await page.goto('/?e2e#yatra');
-    await seed([['yatra.startDay', '2026-11-03'], ['yatra.jarFrom', '2026-11-03']], [session(1)]);
-    // One 50-minute focus this week, so Home's top line (the receipt's measured time) shows.
-    await page.evaluate(async () => {
-      const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
-      await new Promise<void>(resolve => { const transaction = database.transaction('focus', 'readwrite'); transaction.objectStore('focus').put({ id: 'shots54-focus', taskId: 'shots54-task', startedAt: new Date('2026-11-05T09:00:00').getTime(), endedAt: new Date('2026-11-05T09:50:00').getTime(), updatedAt: 1, deleted: 0, deviceId: 'shots' }); transaction.oncomplete = () => resolve(); });
-      database.close();
-    });
-    await page.reload();
-    await expect(page.locator('.next-move-go')).toBeVisible();
-    await expect(page.locator('.home-real')).toHaveText('This week: 50 m of real things');
-    await shot(page, 'p54-00-home-header', false);
-    await shot(page, 'p54-01-home-no-plan', false);
-    await page.getByRole('button', { name: 'Add a plan to a camp ahead' }).scrollIntoViewIfNeeded();
-    await shot(page, 'p54-02-home-no-plan-scrolled', false);
-    await page.getByRole('button', { name: 'Add a plan to a camp ahead' }).click();
-    const sheet = page.getByRole('dialog', { name: 'A plan for a camp ahead' });
-    await sheet.getByLabel("What it’s for").fill('movie night with Dev');
-    await shot(page, 'p54-03-plan-sheet', false);
-    await textAt200(page);
-    await shot(page, 'p54-04-plan-sheet-200pct', false);
-    await page.reload();
-    await page.getByRole('button', { name: 'Add a plan to a camp ahead' }).click();
-    await page.getByRole('dialog', { name: 'A plan for a camp ahead' }).getByLabel("What it’s for").fill('movie night with Dev');
-    await page.getByRole('dialog', { name: 'A plan for a camp ahead' }).getByRole('button', { name: 'Save' }).click();
-    await page.getByRole('region', { name: 'Your plan on the trail' }).scrollIntoViewIfNeeded();
-    await shot(page, 'p54-05-home-with-plan', false);
-    // The cap: six sessions today, then the day's first idea (only the day's first idea ends in a finish moment).
-    await page.goto('/?e2e#yatra');
-    await seed([], [2, 3, 4, 5, 6].map(session));
-    await page.goto('/?e2e#read/chapter/how-things-work/how-things-work-ch1');
-    await page.reload();
-    await walkIdea(page, 'how-things-work');
-    await expect.poll(() => page.evaluate(() => (window as Window & { jarLines?: string[] }).jarLines ?? [])).toContain('Trail done for today.');
-    await shot(page, 'p54-07-finish-line-cap', false);
-    // +5 on the next day's first idea.
-    await page.clock.setFixedTime(new Date('2026-11-06T12:00:00'));
-    await page.goto('/?e2e#read/chapter/how-things-work/how-things-work-ch1');
-    await page.reload();
-    await walkIdea(page, 'how-things-work');
-    await expect.poll(() => page.evaluate(() => (window as Window & { jarLines?: string[] }).jarLines ?? [])).toContain('+5 min into the jar · idea read');
-    await shot(page, 'p54-06-finish-line-plus-5', false);
-    // The payout card.
-    await page.goto('/?e2e#yatra');
-    await seed([['yatra.plan', { line: 'movie night with Dev', camp: 1, setAt: noon.getTime() - 86_400_000, needMinutes: 30 }]]);
-    await page.reload();
-    const payout = page.getByRole('region', { name: 'Plan reached' });
-    await payout.scrollIntoViewIfNeeded();
-    await shot(page, 'p54-08-payout-card', false);
-    await payout.getByRole('button', { name: 'Share' }).click();
-    const share = page.getByRole('dialog', { name: 'Share this camp' });
-    await expect(share.getByRole('img')).toBeVisible({ timeout: 20_000 });
-    await shot(page, 'p54-09-payout-share-sheet', false);
-    const saved = page.waitForEvent('download');
-    await share.getByRole('button', { name: 'Save image' }).click();
-    await (await saved).saveAs(`${out}/${theme}/p54-card-payout.png`);
-    // The pause card's two taps after "Open anyway".
-    await seed([['pause.card.on', true], ['pause.act', 'do 10 squats'], ['night.pause.apps', ['com.instagram.android']], ['night.pause.dayMode', 'open']]);
-    await page.evaluate(() => sessionStorage.setItem('nandi.e2ePause', '{}'));
-    await page.reload();
-    await page.evaluate(() => { sessionStorage.setItem('nandi.e2ePause', JSON.stringify({ pendingPackage: 'com.instagram.android', pendingReason: 'open' })); window.dispatchEvent(new Event('nandi:night-pause')); });
-    const card = page.getByRole('dialog', { name: 'Pause card' });
-    await card.getByRole('button', { name: 'Open Instagram anyway' }).click();
-    await card.getByRole('group', { name: /^Why\?/ }).getByRole('button', { name: 'Quick check' }).click();
-    await expect(card.getByRole('group', { name: /^Why\?/ }).getByRole('button', { name: 'Quick check' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(card.getByRole('group', { name: 'How long?' }).getByRole('button', { name: '10 min' })).toHaveAttribute('aria-pressed', 'true');
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-    await shot(page, 'p54-10-pause-taps', false);
-    await card.getByRole('button', { name: 'Open for 10 min' }).click();
-    await expect(card).toHaveCount(0);
-    await page.goto('/?e2e#you');
-    await page.reload();
-    await expect(page.locator('.you-reasons')).toBeVisible();
-    await page.locator('.you-reasons').scrollIntoViewIfNeeded();
-    await shot(page, 'p54-12-you-reasons', false);
-    // The two taps again at 200% text (nothing opened this time).
-    await page.evaluate(() => { sessionStorage.setItem('nandi.e2ePause', JSON.stringify({ pendingPackage: 'com.instagram.android', pendingReason: 'open' })); window.dispatchEvent(new Event('nandi:night-pause')); });
-    await card.getByRole('button', { name: 'Open Instagram anyway' }).click();
-    await textAt200(page);
-    await shot(page, 'p54-11-pause-taps-200pct', false);
-  });
 
   // Spec 55: a crew on two phones (two contexts), the texts that travel in chats (saved as plain text, as a chat shows
   // them), Home's crew bar with the daily send line, the crew screen, the filled jar and its image, and the browser page.
