@@ -45,6 +45,8 @@ it('S2: flags straight quotes around an interpolation in a template, not curly o
 
 it('P13: app copy says Couldn’t, not Could not', () => {
   expect(findCouldNot('Could not save that. Try again.').map(hit => hit.phrase)).toEqual(['house form: Could not (Couldn’t)']);
-  expect(findCouldNot('This chapter could not be saved.').map(hit => hit.phrase)).toEqual(['house form: could not (Couldn’t)']);
+  expect(findCouldNot('This chapter could not be saved.').map(hit => hit.phrase)).toEqual(['house form: could not (couldn’t)']);
+  expect(findCouldNot('That did not work.').map(hit => hit.phrase)).toEqual(['house form: did not (didn’t)']);
+  expect(findCouldNot('That didn’t work.')).toEqual([]);
   expect(findCouldNot('Couldn’t save that. Try again.')).toEqual([]);
 });

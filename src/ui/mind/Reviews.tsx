@@ -38,14 +38,14 @@ export function Reviews({ entries, cards, progress, deck, lessonCards, afterBedt
     if (!card || busy) return;
     setBusy(true);
     try { await reviewCard(db, card, correct, afterBedtime); next(); }
-    catch (cause) { recordError('window', cause); setError('Review did not save. Try again.'); }
+    catch (cause) { recordError('window', cause); setError('Review didn’t save. Try again.'); }
     finally { setBusy(false); }
   };
   const answerItem = async (position: number) => {
     if (!item || busy || picked !== null) return;
     setBusy(true);
     try { await reviewItem(db, progress.find(row => row.id === item.id) ?? null, item.id, item.t, item.d, position === options[item.id]!.answer, hint, afterBedtime); setPicked(position); }
-    catch (cause) { recordError('window', cause); setError('Review did not save. Try again.'); }
+    catch (cause) { recordError('window', cause); setError('Review didn’t save. Try again.'); }
     finally { setBusy(false); }
   };
   const hide = async () => {

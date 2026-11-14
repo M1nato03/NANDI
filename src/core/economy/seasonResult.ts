@@ -79,7 +79,7 @@ export function resultWords(result: SeasonResult, today: string, hasGoal = false
     eyebrow: seasonLine(result),
     headline: result.tier === 'Bench' ? `${name} is complete.` : `You reached ${result.tier}.`,
     facts: resultFacts(result, goal),
-    closing: top ? `Here's what you finished. ${fresh}` : fresh,
+    closing: top ? `Here’s what you finished. ${fresh}` : fresh,
   };
 }
 

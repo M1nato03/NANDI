@@ -48,9 +48,10 @@ export function findQuotedInterpolations(source: string): { line: number; phrase
     .map(match => ({ line: index + 1, phrase: `straight quotes around an interpolation: ${match[0]}` })));
 }
 
-/** P13 (post-16, b2): the house form is “Couldn’t”, never “Could not”, in app copy. */
+/** P13 (post-16, b2): the house form is “Couldn’t” and “didn’t”, never “Could not” or “did not”, in app copy. */
 export function findCouldNot(text: string): { line: number; phrase: string }[] {
-  return text.split(/\r?\n/).flatMap((line, index) => [...line.matchAll(/\b[Cc]ould not\b/g)].map(match => ({ line: index + 1, phrase: `house form: ${match[0]} (Couldn’t)` })));
+  return text.split(/\r?\n/).flatMap((line, index) => [...line.matchAll(/\b([Cc]ould|[Dd]id) not\b/g)]
+    .map(match => ({ line: index + 1, phrase: `house form: ${match[0]} (${match[1]}n’t)` })));
 }
 
 export function findCopyIssues(text: string): { line: number; phrase: string }[] {

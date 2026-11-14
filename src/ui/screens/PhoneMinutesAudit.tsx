@@ -13,7 +13,7 @@ import { PAUSE_APP_CHOICES } from '../../core/pauseCard';
 
 const REASONS: Record<UnknownReason, string> = {
   no_access: 'Usage access was off',
-  short_history: 'the phone’s log did not reach back this far',
+  short_history: 'the phone’s log didn’t reach back this far',
   boundary_unknown: 'what was open at midnight is unknown',
   reboot_ambiguous: 'the phone restarted with an app open',
   event_gap: 'the log went quiet with an app open',

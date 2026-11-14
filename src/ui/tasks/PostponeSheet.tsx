@@ -23,7 +23,7 @@ export function PostponeSheet({ task, run, close, onMoved, onUndoable }: { task:
   async function move(target: MoveTarget, where: string) {
     let before: MoveSnapshot | undefined, failure = '';
     const ok = await run(async (repos, now) => { try { before = await repos.moveTask(task.id, now, target); } catch (caught) { failure = errorMessage(caught); throw caught; } }, `Moved to ${where}.`);
-    if (!ok) { setError(failure || 'That did not save. Try again.'); return; }
+    if (!ok) { setError(failure || 'That didn’t save. Try again.'); return; }
     close();
     if (before) onUndoable?.(task, before, where);
     // A moved checkpoint offers to re-space the rest; with no time picked it counts from 9:00 that day.

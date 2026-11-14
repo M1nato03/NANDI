@@ -41,7 +41,7 @@ describe('spec 47c: the season result', () => {
       facts: '#212 of 500 · 19 useful days · 150 Shards.', closing: 'Season 2 starts today with a fresh climb.',
     });
     expect(resultWords({ ...base, tier: 'Challenger', shards: 100 }, '2026-12-07').headline).toBe('You reached Challenger.');
-    expect(resultWords({ ...base, tier: 'Apex', rank: 1, shards: 300 }, '2026-12-08')).toMatchObject({ facts: '#1 of 500 · 19 useful days · 300 Shards.', closing: "Here's what you finished. Season 2 is under way, a fresh climb." });
+    expect(resultWords({ ...base, tier: 'Apex', rank: 1, shards: 300 }, '2026-12-08')).toMatchObject({ facts: '#1 of 500 · 19 useful days · 300 Shards.', closing: "Here’s what you finished. Season 2 is under way, a fresh climb." });
     const bench = resultWords({ ...base, tier: 'Bench', rank: 431, usefulDays: 1, shards: 50, rankShown: false }, '2026-12-07');
     expect(bench).toMatchObject({ headline: 'Season 1 is complete.', facts: '1 useful day · 50 Shards.' });
     expect(resultWords({ ...base, tier: 'Bench', usefulDays: 0, shards: 50 }, '2026-12-07').facts).toBe('#212 of 500 · 50 Shards.');

@@ -28,7 +28,7 @@ export const soundName = (fileName: string) => (fileName.replace(/\.[a-z0-9]{1,5
 export async function addUserSound(file: File, now: number, canPlay: (blob: Blob) => Promise<boolean> = playable): Promise<AddSoundResult> {
   if (file.size > MAX_SOUND_BYTES) return { ok: false, reason: 'This file is over 50 MB.' };
   if (await calmSoundDb.sounds.count() >= MAX_USER_SOUNDS) return { ok: false, reason: 'You can keep 3 sounds. Remove one to add another.' };
-  if (!await canPlay(file)) return { ok: false, reason: "NANDI can't play this file." };
+  if (!await canPlay(file)) return { ok: false, reason: 'NANDI can’t play this file.' };
   const row: CalmSoundRow = { id: `s${now.toString(36)}`, name: soundName(file.name), type: file.type, size: file.size, blob: file, addedAt: now };
   await calmSoundDb.sounds.put(row);
   return { ok: true, row };

@@ -74,7 +74,7 @@ export function Plan({ questId, friendAbove, onMorMoment }: { questId?: string; 
     // A refusal (say, a first step needed) shows next to the choices, not far down Plan (Codex A item 87).
     let failure = '';
     const ok = await board.act(async (repos, at) => { try { if (task.status !== 'planned' || task.dayKey !== today) await repos.moveTask(task.id, at, { day: today, start: slot }); await repos.setPriority(task.id, 'must', at); } catch (caught) { failure = errorMessage(caught); throw caught; } }, 'One Must picked.');
-    if (!ok) setPickNote({ id: task.id, text: failure ? `${failure} Open the task to move it.` : 'That did not save. Try again.' });
+    if (!ok) setPickNote({ id: task.id, text: failure ? `${failure} Open the task to move it.` : 'That didn’t save. Try again.' });
     if (ok) { await dismissFresh(); setPickMust(false); }
   }
   if (questId) return <section className="screen plan-screen"><SideQuests selectedId={questId} /></section>;
