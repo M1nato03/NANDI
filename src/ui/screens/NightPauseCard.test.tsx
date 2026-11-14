@@ -23,13 +23,13 @@ describe('App pause card', () => {
   it('offers "go anyway" at once and the swaps after the breath', async () => {
     const close = vi.fn();
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
-    render(<NightPauseCard packageName="com.instagram.android" reason="limit" minutes={34} close={close} />);
-    expect(screen.getByText('34 minutes in your chosen apps today. Is the next scroll worth it?')).toBeTruthy();
+    render(<NightPauseCard packageName="com.instagram.android" close={close} />);
+    expect(screen.getByText('If I reach for Reels at night, then I open my night deck.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Go to Instagram anyway' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'A 2-minute puzzle' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Open my night deck' })).toBeNull();
     await breathe();
-    fireEvent.click(screen.getByRole('button', { name: 'A 2-minute puzzle' }));
-    await waitFor(() => expect(mock.go).toHaveBeenCalledWith('mind/board/daily'), { timeout: 5000 });
+    fireEvent.click(screen.getByRole('button', { name: 'Open my night deck' }));
+    await waitFor(() => expect(mock.go).toHaveBeenCalledWith('night'), { timeout: 5000 });
     expect(close).toHaveBeenCalled();
     expect((await db.settings.get('night.pause.openings'))?.value).toBe(1);
   });
@@ -37,7 +37,7 @@ describe('App pause card', () => {
   it('puts the phone down at night without opening another screen', async () => {
     const close = vi.fn();
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
-    render(<NightPauseCard packageName="com.instagram.android" reason="night" close={close} />);
+    render(<NightPauseCard packageName="com.instagram.android" close={close} />);
     await breathe();
     fireEvent.click(screen.getByRole('button', { name: 'Put the phone down' }));
     await waitFor(() => expect(close).toHaveBeenCalled(), { timeout: 5000 });
@@ -46,7 +46,7 @@ describe('App pause card', () => {
 
   it('goes to the app anyway in one tap and counts it', async () => {
     const close = vi.fn();
-    render(<NightPauseCard packageName="com.instagram.android" reason="open" close={close} />);
+    render(<NightPauseCard packageName="com.instagram.android" close={close} />);
     fireEvent.click(screen.getByRole('button', { name: 'Go to Instagram anyway' }));
     await waitFor(() => expect(mock.openPausedApp).toHaveBeenCalledWith('com.instagram.android', 600000), { timeout: 5000 });
     expect((await db.settings.get('night.pause.dismissals'))?.value).toBe(1);

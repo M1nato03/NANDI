@@ -16,17 +16,14 @@ describe('Night pause decision', () => {
     expect(readDayLimit(45)).toBe(45);
     expect(readDayLimit(7)).toBe(30);
   });
-  it('words the card by why it opened', () => {
-    const base = { minutes: 0, label: 'Instagram', planText: 'If I reach for one more scroll, then I read 5 pages.' };
-    const night = pauseCardCopy({ ...base, reason: 'night' });
-    expect(night.lead).toBe(base.planText);
+  it('words the night card: the night plan (or the default line) and three swaps', () => {
+    const planText = 'If I reach for one more scroll, then I read 5 pages.';
+    const night = pauseCardCopy({ planText });
+    expect(night.lead).toBe(planText);
     expect(night.swaps.map(swap => swap.route)).toEqual(['night', 'mind/reviews', 'close']);
-    expect(pauseCardCopy({ ...base, reason: 'open' }).lead).toBe('You opened Instagram. Take a breath and choose on purpose.');
-    const limit = pauseCardCopy({ ...base, reason: 'limit', minutes: 34 });
-    expect(limit.lead).toBe('34 minutes in your chosen apps today. Is the next scroll worth it?');
-    expect(limit.swaps.map(swap => swap.label)).toEqual(['A 2-minute puzzle', 'One review card', 'Back to my day']);
-    const withInterest = pauseCardCopy({ ...base, reason: 'open', suggestion: 'Watch one episode, then stop' });
-    expect(withInterest.swaps[1]).toEqual({ label: 'Watch one episode, then stop', route: 'close' });
+    expect(pauseCardCopy({ planText: null }).lead).toBe('If I reach for Reels at night, then I open my night deck.');
+    const withInterest = pauseCardCopy({ planText, suggestion: 'Read 5 pages of a paper book' });
+    expect(withInterest.swaps[1]).toEqual({ label: 'Read 5 pages of a paper book', route: 'close' });
   });
   it('names the window as clock times, across midnight too', () => {
     expect(pauseWindowTimes('01:30')).toEqual({ start: '01:00', end: '04:00' });

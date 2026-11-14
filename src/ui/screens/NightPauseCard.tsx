@@ -13,7 +13,7 @@ import { go } from '../shell/router';
 import { Kachhua } from '../cast/Cast';
 import { useModalFocus } from '../shell/useModalFocus';
 
-export function NightPauseCard({ packageName, reason = 'night', minutes = 0, close }: { packageName: string; reason?: string; minutes?: number; close: () => void }) {
+export function NightPauseCard({ packageName, close }: { packageName: string; close: () => void }) {
   // No Escape: the pause has its own one-tap choices.
   const dialog = useModalFocus<HTMLDivElement>();
   const rows = useLiveQuery(() => db.settings.toArray(), []) ?? [];
@@ -23,8 +23,8 @@ export function NightPauseCard({ packageName, reason = 'night', minutes = 0, clo
   const acting = useRef(false);
   const label = DEFAULT_PAUSE_APPS.find(app => app.packageName === packageName)?.label ?? 'the app';
   const plan = readNightPlan(rows);
-  const suggestion = boundedSuggestion(readInterests(rows), dayKey(Date.now()), reason === 'night'); // eslint-disable-line react-hooks/purity
-  const copy = pauseCardCopy({ reason, minutes, label, planText: plan ? nightPlanText(plan) : null, suggestion });
+  const suggestion = boundedSuggestion(readInterests(rows), dayKey(Date.now()), true); // eslint-disable-line react-hooks/purity
+  const copy = pauseCardCopy({ planText: plan ? nightPlanText(plan) : null, suggestion });
   // Spec 24 #1: inside a planned Phone ki chhutti the card says so, and "Go anyway" stays one tap.
   const chhutti = activeChhutti(rows, Date.now(), dayKey(Date.now())); // eslint-disable-line react-hooks/purity
   const lead = chhutti ? `This is your phone’s chhutti (${chhutti.label.toLowerCase()}). Back to it, or go anyway?` : copy.lead;

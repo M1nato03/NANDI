@@ -81,6 +81,11 @@ for (const size of [100, 200] as const) {
       expect(at.left).toBeGreaterThanOrEqual(0);
       expect(at.right).toBeGreaterThanOrEqual(0);
       if (index === 3) expect(at.bottom).toBeGreaterThanOrEqual(0);
+      // a9 14 Nov: while the fade is on, a focused pick sits above the faded edge (scroll-padding-bottom on .fade-below).
+      if (index === 2 && size === 200) {
+        expect(at.faded, 'the middle pick at 200% has more below').toBe(true);
+        expect(at.bottom + 5, 'the focused pick above the 48 px fade').toBeGreaterThanOrEqual(48 - 1);
+      }
       await snap(page, `pause-picks-focused-${index}-${size}`, '.pause-overlay');
     }
   });

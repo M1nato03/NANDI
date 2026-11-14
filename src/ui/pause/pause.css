@@ -8,8 +8,6 @@
 .pause-do { min-height: 56px; font-size: 1.125rem; }
 .pause-picks { display: grid; gap: 10px; }
 /* Spec 45c: the card is a paper slip. */
-/* At large text the slip is taller than the phone: the overlay scrolls, and it never centres the top out of reach. */
-.pause-overlay { overflow-y: auto; overscroll-behavior: contain; align-items: safe center; }
 /* The slip's words are in rem, so they grow with the phone's text size. The act and Done stay on the same sheet. */
 .pause-slip { gap: 12px; }
 .pause-slip .eyebrow { font-size: .75rem; padding-inline-end: 48px; }
