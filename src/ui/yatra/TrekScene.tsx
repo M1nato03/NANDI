@@ -141,6 +141,8 @@ export function zoneSpans(trail: Trail, worldWidth: number): ZoneSpan[] {
   });
   return spans;
 }
+/** A length on whole device pixels (a 1-px seam shows where a layer sits between them). */
+const devicePx = (value: number) => { const ratio = window.devicePixelRatio || 1; return Math.round(value * ratio) / ratio; };
 const toLayer = (x: number, factor: number) => x * (1 - factor) + factor * VIEW / 2;
 function ZoneLayer({ spans, kind, factor, width }: { spans: readonly ZoneSpan[]; kind: 'far' | 'mid' | 'front'; factor: number; width: number }) {
   return <div className={`trek-ridge trek-ridge-${kind}`} aria-hidden="true">{spans.map((span, i) => {
@@ -277,7 +279,9 @@ export function TrekScene({ trek, night, dusk = false, weather = 'clear', bright
     watch.observe(sign);
     return () => watch.disconnect();
   }, [walked, legs, night]);  
-  const onScroll = () => { fitLabels(); const x = scroller.current?.scrollLeft ?? 0; if (far.current) far.current.style.transform = `translateX(${x * 0.23}px)`; if (mid.current) mid.current.style.transform = `translateX(${x * 0.12}px)`; };
+  // P1 (a9, 575 review 5): the layers move on whole device pixels. At a fractional offset a ridge tile's edge left a 1-px
+  // light line (sandakphu leg 5, x=187, in the far ridge-meadow tiles); rounding the move removes it.
+  const onScroll = () => { fitLabels(); const x = scroller.current?.scrollLeft ?? 0; if (far.current) far.current.style.transform = `translateX(${devicePx(x * 0.23)}px)`; if (mid.current) mid.current.style.transform = `translateX(${devicePx(x * 0.12)}px)`; };
   const place = trek.trail.places[Math.min(trek.place, trek.trail.places.length - 1)]!;
   const atPlace = trek.today.atPlace || trek.complete;
   const fire = night || trek.today.campDay;

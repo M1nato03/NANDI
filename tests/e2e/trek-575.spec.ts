@@ -55,6 +55,20 @@ test('a landmark is a button: a tap names it in a caption outside the art', asyn
   await expect(page.locator('.trek-scene svg text')).toHaveCount(0);
 });
 
+// P1 (a9, 575 review 5): the far and mid ridge layers move on whole device pixels, so a ridge tile's edge never leaves
+// a 1-px light line (sandakphu leg 5 had one at x=187 while the far layer sat at 602.37 px).
+test('the ridge layers move on whole device pixels', async ({ page }) => {
+  await openYatra(page);
+  const scroller = page.locator('.trek-strip .trek-scroll');
+  for (const left of [101, 257, 333]) {
+    await scroller.evaluate((node, value) => { node.scrollLeft = value; }, left);
+    await expect.poll(() => page.locator('.trek-strip .trek-layer').evaluateAll(nodes => nodes.map(node => {
+      const moved = Number(/translateX\((-?[\d.]+)px\)/.exec((node as HTMLElement).style.transform)?.[1] ?? NaN) * devicePixelRatio;
+      return Math.abs(moved - Math.round(moved)) < 1e-6;
+    }))).toEqual([true, true]);
+  }
+});
+
 test('finishing trail 1 shows "Next: …" once, then trail 2 from its first place', async ({ page }) => {
   await page.evaluate(trails => sessionStorage.setItem('nandi.e2eTrails', JSON.stringify(trails)), [trail('one', 'Trail One', 6), trail('two', 'Trail Two', 7)]);
   await seed(page, days(5));
