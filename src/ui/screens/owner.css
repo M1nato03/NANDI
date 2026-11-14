@@ -35,6 +35,7 @@
 .inbox-check-try { display: grid; gap: 8px; padding-top: 8px; border-top: 1px solid var(--input-line); min-width: 0; }
 .inbox-check-uri { overflow-wrap: anywhere; }
 .inbox-check-marks { display: flex; flex-wrap: wrap; gap: 8px; }
-.inbox-check-block { display: grid; gap: 8px; margin: 16px 0 8px; }
-.inbox-check-block textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .8125rem; }
+.inbox-check-block { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 16px 0 8px; }
+/* The app styles input fields by theme but not textareas; the record takes the same field tokens (as .skill-own). */
+.inbox-check-block textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: .8125rem; background: var(--surface-2); color: var(--ink); border: 1px solid var(--input-line); border-radius: var(--radius-chip); padding: 10px 12px; resize: vertical; }
 .inbox-check > button { margin: 0 0 8px; }
