@@ -7,7 +7,7 @@
 .trek-world::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(#c3dcd4 0%, #e5e8d3 51%, #e4cfab 100%); }
 .trek-layer, .trek-ridge { position: absolute; inset: 0; pointer-events: none; }
 /* a9 review 4: tiles overlap by 1 px, so no light hairline shows at a seam. */
-.trek-ridge svg, .trek-zone svg { position: absolute; top: 0; width: 1111px; height: 100%; }
+.trek-ridge svg, .trek-zone svg { position: absolute; top: 0; width: 1111px; height: 100%; overflow: visible; } /* P30: a ridge over the wall runs past the tile's edges */
 /* Spec 575: a zone's stretch of a layer, blended into the next by a fixed mask. */
 .trek-zone { position: absolute; top: 0; bottom: 0; overflow: hidden; }
 .trek-ground { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; }

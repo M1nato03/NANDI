@@ -25,11 +25,14 @@ function ridgeY(shape: Shape, x: number): number {
   const y = shape.base - shape.amp * value;
   return shape.flatTop !== undefined ? Math.max(y, shape.flatTop) : y;
 }
-function ridgePath(shape: Shape): string {
+/** `past`: units the ridge runs beyond both tile edges (the same periodic curve), for a ridge drawn over another shape of
+ * the same tile (P30). */
+export function ridgePath(shape: Shape, past = 0): string {
   const step = shape.step ?? (shape.jag ? 15 : 10);
-  const points: string[] = [];
+  const points: string[] = past ? [`${-past} ${ridgeY(shape, -past).toFixed(1)}`] : [];
   for (let x = 0; x <= RIDGE_W; x += step) points.push(`${x} ${ridgeY(shape, x).toFixed(1)}`);
-  return `M${points.join('L')}V${H}H0Z`;
+  if (past) points.push(`${RIDGE_W + past} ${ridgeY(shape, RIDGE_W + past).toFixed(1)}`);
+  return `M${points.join('L')}V${H}H${-past}Z`;
 }
 interface ZoneArt {
   far: { shape: Shape; fill: string; caps?: number };
@@ -53,13 +56,18 @@ export const ZONE_ART: Record<Zone, ZoneArt> = {
 /** The distant high white wall of ridge-meadow (no label, no peak names: §1c). */
 const WALL: Shape = { base: 96, amp: 34, waves: [[10, 0.5, 0.3], [23, 0.3, 0.1], [4, 0.2, 0.6]], jag: true, step: 10 };
 const paths = new Map<string, string>();
-const pathOf = (key: string, shape: Shape) => { let value = paths.get(key); if (!value) { value = ridgePath(shape); paths.set(key, value); } return value; };
+const pathOf = (key: string, shape: Shape, past = 0) => { let value = paths.get(key); if (!value) { value = ridgePath(shape, past); paths.set(key, value); } return value; };
+/** P30: how far a ridge drawn over the white wall runs past the tile's edges (the svg shows it: overflow visible). */
+export const WALL_PAST = 2;
 
 /** One tile (RIDGE_W wide) of a zone's layer. */
 export function RidgeTile({ zone, kind }: { zone: Zone; kind: 'far' | 'mid' | 'front' }) {
   const art = ZONE_ART[zone];
   if (kind === 'far') {
-    const d = pathOf(`${zone}:far`, art.far.shape);
+    // P30 (a9): where the wall sits under the ridge, both used to end on the tile's edge; at a phone's 2.625 px ratio that
+    // edge falls mid-pixel and both drew there at part strength, so the light wall showed through as a 1-px line.
+    // The ridge runs WALL_PAST units past both edges instead (the same curve), so the edge column is all ridge.
+    const d = art.extra === 'wall' ? pathOf(`${zone}:far:past`, art.far.shape, WALL_PAST) : pathOf(`${zone}:far`, art.far.shape);
     return <>
       {art.extra === 'wall' && <><path d={pathOf('wall', WALL)} fill="#eef1f2" /><path d={pathOf('wall', WALL)} fill="#c9d4dc" opacity=".35" transform="translate(0 10)" /></>}
       <path d={d} fill={art.far.fill} />

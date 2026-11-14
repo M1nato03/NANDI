@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { gapVariation, scatterLeg, ZONE_ART } from './trekKit';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { gapVariation, RIDGE_W, RidgeTile, scatterLeg, WALL_PAST, ZONE_ART } from './trekKit';
 import { ZONES, type Leg, type Zone } from '../../core/yatra/trail';
 import { shipped } from '../../data/yatra/trails';
 
@@ -38,5 +40,18 @@ describe('spec 575: the trail kit', () => {
     expect(code).not.toMatch(/Cairn|#d9573b/);
     expect(code).not.toMatch(/\{[^}]*altitudeM[^}]*\}/);
     expect(sources['./TrekScene.tsx']).not.toMatch(/\.sources\b/);
+  });
+});
+
+// P30 (a9/b2 14 Nov): ridge-meadow's far tile draws its light wall and then the ridge over it. When both ended on the
+// tile's edge, at a 2.625 px ratio the edge fell mid-pixel and the wall showed through as a 1-px line (sandakphu leg 5).
+describe('P30: a ridge over the wall runs past both tile edges', () => {
+  const xs = (d: string) => [...d.matchAll(/([MLH])(-?[\d.]+)/g)].map(match => Number(match[2]));
+  it('ridge-meadow far: the wall spans the tile, the ridge spans more on both sides', () => {
+    const markup = renderToStaticMarkup(createElement('svg', null, createElement(RidgeTile, { zone: 'ridge-meadow', kind: 'far' })));
+    const paths = [...markup.matchAll(/<path d="([^"]+)" fill="([^"]+)"/g)].map(match => ({ d: match[1]!, fill: match[2]! }));
+    const wall = paths.find(path => path.fill === '#eef1f2')!, ridge = paths.find(path => path.fill === ZONE_ART['ridge-meadow'].far.fill)!;
+    expect([Math.min(...xs(wall.d)), Math.max(...xs(wall.d))]).toEqual([0, RIDGE_W]);
+    expect([Math.min(...xs(ridge.d)), Math.max(...xs(ridge.d))]).toEqual([-WALL_PAST, RIDGE_W + WALL_PAST]);
   });
 });
