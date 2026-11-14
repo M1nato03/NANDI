@@ -167,7 +167,7 @@ test('You › This week: the seven day circles keep a gap at 200% text', async (
     const boxes = await dots.evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect()).map(rect => ({ left: rect.left, right: rect.right, width: rect.width, height: rect.height })));
     for (const [index, box] of boxes.entries()) {
       expect(Math.abs(box.width - box.height), 'a circle stays round').toBeLessThan(0.5);
-      if (index) expect(box.left - boxes[index - 1]!.right, `the gap before circle ${index + 1}`).toBeGreaterThanOrEqual(6);
+      if (index) expect(box.left - boxes[index - 1]!.right, `the gap before circle ${index + 1}`).toBeGreaterThanOrEqual(8); // b2: the old failing gap was 5.72
     }
   }).toPass({ timeout: 5_000 });
 });
