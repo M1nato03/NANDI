@@ -246,7 +246,6 @@ public class NightPausePlugin extends Plugin {
         SharedPreferences prefs = getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         result.put("pendingPackage", prefs.getString("pending", ""));
         result.put("pendingReason", prefs.getString("pendingReason", "night"));
-        result.put("pendingMinutes", prefs.getLong("pendingMinutes", 0));
         result.put("pauseOffUntil", prefs.getLong("pauseOffUntil", 0));
         call.resolve(result);
     }
@@ -554,16 +553,6 @@ public class NightPausePlugin extends Plugin {
         NotificationManager notifications = (NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE);
         if (notifications != null) notifications.cancel(NightPauseService.FOCUS_PAUSED_ID);
         call.resolve();
-    }
-
-    /** Spec 39 "Not now": the phone's Home screen. */
-    @PluginMethod
-    public void goHome(PluginCall call) {
-        Intent home = new Intent(Intent.ACTION_MAIN);
-        home.addCategory(Intent.CATEGORY_HOME);
-        home.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        try { getContext().startActivity(home); call.resolve(); }
-        catch (android.content.ActivityNotFoundException error) { call.reject("No home screen", error); }
     }
 
     /** Spec 39 "Add another app": every app with a launcher icon (the manifest's <queries> lets NANDI see them). */

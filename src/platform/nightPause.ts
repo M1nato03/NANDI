@@ -3,7 +3,7 @@ import { RULES } from '../core/rules.config';
 import type { LockEvent, UsageEvent } from '../core/plan/chhutti';
 import type { GuardEvent } from '../core/focusGuard';
 
-type Status = { usageAllowed: boolean; overlayAllowed: boolean; pendingPackage: string; pendingReason?: string; pendingMinutes?: number; pauseOffUntil?: number };
+type Status = { usageAllowed: boolean; overlayAllowed: boolean; pendingPackage: string; pendingReason?: string; pauseOffUntil?: number };
 type NightPausePlugin = {
   status(): Promise<Status>;
   openUsageSettings(): Promise<void>;
@@ -11,7 +11,6 @@ type NightPausePlugin = {
   openOverlaySettings(): Promise<void>;
   test(options: { durationMs: number }): Promise<void>;
   configure(options: { enabled: boolean; bedtime: string; packages: string; leadMinutes: number; dayMode: string; dayLimitMinutes: number; pauseCard: boolean; pauseFrom: string; pauseTo: string }): Promise<void>;
-  goHome(): Promise<void>;
   launcherApps(): Promise<{ apps: { packageName: string; label: string }[] }>;
   focusEvents(options: { from: number; to: number }): Promise<{ available: boolean; events?: { type: string; at: number; pkg?: string }[] }>;
   clearPending(): Promise<void>;
@@ -41,7 +40,7 @@ function fakeDid(change: Partial<FakePause>, action: string): void {
 export const nightPauseAvailable = () => Capacitor.isNativePlatform() || fake() !== null;
 export async function nightPauseStatus(): Promise<Status> {
   const test = fake();
-  if (test) return { usageAllowed: test.usageAllowed ?? true, overlayAllowed: test.overlayAllowed ?? true, pendingPackage: test.pendingPackage ?? '', pendingReason: test.pendingReason, pendingMinutes: test.pendingMinutes, pauseOffUntil: test.pauseOffUntil };
+  if (test) return { usageAllowed: test.usageAllowed ?? true, overlayAllowed: test.overlayAllowed ?? true, pendingPackage: test.pendingPackage ?? '', pendingReason: test.pendingReason, pauseOffUntil: test.pauseOffUntil };
   return Capacitor.isNativePlatform() ? native.status() : { usageAllowed: false, overlayAllowed: false, pendingPackage: '' };
 }
 export async function openUsageSettings(): Promise<void> { if (Capacitor.isNativePlatform()) await native.openUsageSettings(); }

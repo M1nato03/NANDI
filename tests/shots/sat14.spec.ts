@@ -160,11 +160,11 @@ for (const theme of ['light', 'dark'] as const) {
 const pauseSettings = (act: boolean): [string, unknown][] => act
   ? [['pause.card.on', true], ['pause.act', 'do 10 squats'], ['night.pause.apps', ['com.example.video']], ['night.pause.dayMode', 'open']]
   : [['night.pause.enabled', true], ['night.pause.apps', ['com.example.video']], ['night.pause.dayMode', 'open']];
-async function pauseShows(page: Page, reason = 'open', minutes = 0) {
-  await page.evaluate(({ reason, minutes }) => {
-    sessionStorage.setItem('nandi.e2ePause', JSON.stringify({ pendingPackage: 'com.example.video', pendingReason: reason, pendingMinutes: minutes }));
+async function pauseShows(page: Page, reason = 'open') {
+  await page.evaluate(reason => {
+    sessionStorage.setItem('nandi.e2ePause', JSON.stringify({ pendingPackage: 'com.example.video', pendingReason: reason }));
     window.dispatchEvent(new Event('nandi:night-pause'));
-  }, { reason, minutes });
+  }, reason);
 }
 /** E12: every way in the slip's foot is on the screen, and the slip itself is no taller than the screen. */
 async function waysInView(page: Page, label: string) {
@@ -301,7 +301,7 @@ for (const size of [100, 200] as const) {
     await page.reload();
     await expect(page.locator('.courtyard-b')).toBeVisible({ timeout: 15_000 });
     if (size === 200) await textAt200(page);
-    await pauseShows(page, 'limit', 12);
+    await pauseShows(page, 'limit');
     await expect(page.getByRole('dialog', { name: 'Pause card' })).toBeVisible();
     await settle(page);
     await snap(page, `pause-l-${size}-limit-card`);

@@ -80,17 +80,15 @@ public class NightPauseService extends Service {
                 if (focusOn) watchFocus(prefs, now);
                 if ((night || !"off".equals(dayMode)) && selected.contains(current) && !current.equals(prompted) && !snoozed) {
                     String reason = null;
-                    long minutes = 0;
                     if (night) reason = "night";
                     else if ("open".equals(dayMode)) reason = "open";
                     else if ("limit".equals(dayMode)) {
                         long used = usedToday(selected, now);
-                        if (used >= prefs.getInt("dayLimitMinutes", 30) * 60000L) { reason = "limit"; minutes = used / 60000; }
+                        if (used >= prefs.getInt("dayLimitMinutes", 30) * 60000L) reason = "limit";
                     }
                     if (reason != null) {
                         prompted = current;
-                        prefs.edit().putString("pending", current).putString("pendingReason", reason)
-                            .putLong("pendingMinutes", minutes).apply();
+                        prefs.edit().putString("pending", current).putString("pendingReason", reason).apply();
                         showPause(current);
                     }
                 }
