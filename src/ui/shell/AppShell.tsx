@@ -15,7 +15,6 @@ import { Today } from '../screens/Today';
 import { Now } from '../screens/Now';
 import { TodayRings } from '../rings/TodayRings';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { effectiveShutdown } from '../../core/tasks/planner';
 import { useFocusKeeper } from '../tasks/useTaskBoard';
 import { RULES } from '../../core/rules.config';
 import { DelayedCardSkeleton } from './DelayedCardSkeleton';
@@ -39,12 +38,12 @@ import { ContentReview } from '../screens/ContentReview';
 import { OwnerPanel } from '../screens/OwnerPanel';
 import { recordOwnerOpen } from '../../data/repos/owner';
 import { OPEN_GAP_MS } from '../../core/owner/metrics';
-import { adaptiveNight, shiftClock } from '../../core/adaptive/day';
 import { useAutoBackup } from './useAutoBackup';
 import { useForegroundMinutes } from './useForegroundMinutes';
 import { useWidgetSync } from './useWidgetSync';
 import { consumeWidgetLaunchRoute } from '../../platform/widget';
-import { nightRouteTime, nightRouteTransition } from './nightRoute';
+import { nightRouteTime } from './nightRoute';
+import { useNightRoute } from './useNightRoute';
 import { EconomyFeedback } from './EconomyFeedback';
 import { MeetCast } from '../cast/MeetCast';
 import { OpenMoment } from '../cast/OpenMoment';
@@ -118,13 +117,7 @@ export function AppShell() {
   const [pauseCheckedAt, setPauseCheckedAt] = useState(0);
   const nightSettings = useLiveQuery(() => db.settings.toArray(), []);
   const todayTasks = useLiveQuery(() => db.tasks.where('dayKey').equals(today).toArray(), [today]);
-  const openingChecked = useRef(false);
-  // P18 (post-16): the screen waits for the opening night check, so Home never paints and then gives way to the night
-  // deck. A slow first read (more than ~400 ms) shows the screen anyway; the deck then opens as before.
-  const [openingShown, setOpeningShown] = useState(false);
-  useEffect(() => { const timer = window.setTimeout(() => setOpeningShown(true), 400); return () => window.clearTimeout(timer); }, []);
   useEffect(() => preloadOpening(screenKey(route())), []);
-  const wasNight = useRef<boolean | null>(null);
   const appearance = useAppearance();
   // A restore clears and refills every table; remount the always-visible live views so none keep stale rows.
   const [restoreGen, setRestoreGen] = useState(0);
@@ -162,29 +155,8 @@ export function AppShell() {
   // Spec 45a: the opening breath waits for the widget's answer, and a widget open is not an ordinary open.
   const [widgetChecked, setWidgetChecked] = useState(false);
   useEffect(() => { void consumeWidgetLaunchRoute().then(path => { if (path === '#night' || path === '#plan') { markLinkedEntry(); go(path.slice(1)); } }).catch(error => recordError('promise', error)).finally(() => setWidgetChecked(true)); }, []);
-  useEffect(() => {
-    if (!nightSettings || !todayTasks) return;
-    const setting = (key: string, fallback: string) => {
-      const value = nightSettings.find(row => row.key === key && !row.deleted)?.value;
-      return typeof value === 'string' ? value : fallback;
-    };
-    // A busy day moves the whole night later (spec 11 W5); shutdown moves with the bedtime.
-    const night = adaptiveNight(nightSettings, todayTasks, dayKey(clockTime));
-    const shutdown = shiftClock(effectiveShutdown(setting('planner.shutdown', RULES.night.defaultShutdown), setting('planner.bedtime', RULES.night.defaultBedtime)), night.shift);
-    const active = nightRouteTime(clockTime, shutdown);
-    if (!openingChecked.current) {
-      openingChecked.current = true;
-      wasNight.current = active;
-      if (active && route() !== 'night') go('night');
-      // K2 (Sat): the opening night check has run (the deck, if due, is open now); tests wait on it, not on a time.
-      document.documentElement.dataset.nightChecked = '1';
-      queueMicrotask(() => setOpeningShown(true));
-      return;
-    }
-    const destination = nightRouteTransition(wasNight.current ?? active, active, route());
-    wasNight.current = active;
-    if (destination) go(destination);
-  }, [nightSettings, todayTasks, clockTime]);
+  // The night route, and P18: the screen waits for the opening night check (useNightRoute).
+  const openingShown = useNightRoute(nightSettings, todayTasks, clockTime);
   useEffect(() => { void reconcileSolvedBoards(db).catch(error => recordError('window', error)); }, []);
   useEffect(() => {
     const now = Date.now(), today = dayKey(now);
