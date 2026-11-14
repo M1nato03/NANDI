@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { LedgerRow } from '../../data/types';
-import { areaOf, cardRowFor, COURTYARD_NIGHT_LINE, courtyardLine, deriveCourtyard, phaseAt, poseFor, stageFor } from './courtyard';
+import { areaOf, cardRowFor, COURTYARD_NIGHT_LINE, courtyardLine, deriveCourtyard, phaseAt, poseFor, practiceCount, stageFor, type AreaState } from './courtyard';
 import { buildStorybook, recentWeeks, storyWeekStart } from './storybook';
 
 let serial = 0;
@@ -124,5 +124,16 @@ describe('the courtyard card by phase (b2 9 Nov)', () => {
     expect(cardRowFor('night')).toBe('rest');
     for (const phase of ['morning', 'day', 'evening'] as const) expect(cardRowFor(phase)).toBe('move');
     expect(COURTYARD_NIGHT_LINE).toBe('Resting till morning.');
+  });
+});
+
+describe('P20: the friend card counts in the same words as its next-object line', () => {
+  const area = (id: AreaState['id'], practice: string, days: number) => ({ id, practice, days });
+  it('Sleep counts on-time nights, Plan days with a task done, the rest days of their practice', () => {
+    expect(practiceCount(area('sleep', 'on-time nights', 30))).toBe('30 on-time nights');
+    expect(practiceCount(area('sleep', 'on-time nights', 1))).toBe('1 on-time night');
+    expect(practiceCount(area('plan', 'finished tasks', 30))).toBe('30 days with a task done');
+    expect(practiceCount(area('mind', 'puzzles', 1))).toBe('1 day of puzzles');
+    expect(practiceCount(area('train', 'training', 0))).toBe('0 days of training');
   });
 });

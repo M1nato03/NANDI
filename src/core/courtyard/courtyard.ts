@@ -20,12 +20,18 @@ export const AREAS: readonly { id: AreaId; friend: FriendName; label: string; pr
  */
 export function nextObjectLine(area: Pick<AreaState, 'id' | 'practice' | 'days' | 'nextAt' | 'nextObject'>): string {
   if (area.nextAt == null || area.nextObject == null) return 'Every object is here. This corner is complete.';
-  const n = area.nextAt - area.days, one = n === 1;
-  const what = area.id === 'sleep' ? (one ? 'on-time night' : 'on-time nights')
+  const n = area.nextAt - area.days;
+  return `${n} more ${practiceUnit(area, n)} ${n === 1 ? 'adds' : 'add'} ${area.nextObject}.`;
+}
+/** The area's own unit for n days: "on-time nights" (Sleep), "days with a task done" (Plan), "days of puzzles" (the rest). */
+export function practiceUnit(area: Pick<AreaState, 'id' | 'practice'>, n: number): string {
+  const one = n === 1;
+  return area.id === 'sleep' ? (one ? 'on-time night' : 'on-time nights')
     : area.id === 'plan' ? (one ? 'day with a task done' : 'days with a task done')
     : `${one ? 'day' : 'days'} of ${area.practice}`;
-  return `${n} more ${what} ${one ? 'adds' : 'add'} ${area.nextObject}.`;
 }
+/** P20 (a9, Sun walkthrough w03): the friend card's count in the same words as the line under it ("30 on-time nights"). */
+export const practiceCount = (area: Pick<AreaState, 'id' | 'practice' | 'days'>): string => `${area.days} ${practiceUnit(area, area.days)}`;
 export const TREE_OBJECTS = ['a neem sapling', 'a young neem', 'a leafy neem', 'a swing on the neem', 'lights in the neem'] as const;
 /** Practice days needed for stages 1–5. Days, never points, so one long sitting cannot rush it. */
 export const STAGE_DAYS = RULES.courtyard.stageDays;

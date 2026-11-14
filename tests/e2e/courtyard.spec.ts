@@ -41,11 +41,11 @@ test('the courtyard grows from practice days and opens from Plan', async ({ page
   await page.locator('.courtyard-friend-tap[data-area="train"]').click();
   await expect(page).toHaveURL(/#courtyard\/view\/train$/);
   const nandi = page.getByRole('region', { name: 'Nandi card' });
-  await expect(nandi).toContainText('7 practice days · stage 2 of 5 · done today');
+  await expect(nandi).toContainText('7 days of training · stage 2 of 5 · done today');
   await expect(nandi).toContainText('7 more days of training add dumbbells.');
   await page.getByRole('button', { name: /^Kachhua, Sleep/ }).click();
   const kachhua = page.getByRole('region', { name: 'Kachhua card' });
-  await expect(kachhua).toContainText('0 practice days · stage 0 of 5');
+  await expect(kachhua).toContainText('0 on-time nights · stage 0 of 5');
   await expect(kachhua).toContainText('3 more on-time nights add a sleeping mat.');
   await expect(page.getByRole('region', { name: 'Neem tree' })).toContainText('7 active days · stage 2 of 5');
 });
