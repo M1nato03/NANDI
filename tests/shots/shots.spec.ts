@@ -1291,6 +1291,73 @@ for (const theme of themes) test.describe(theme, () => {
 
 
 
+  // Spec 54, trimmed (a9 14 Nov, from today's routes): the jar plan sheet (and at 200%), the plan on the trail, the
+  // payout card, the Pause card's open stage (Open anyway, Why, How long, Open for 10 min; and at 200%, the baseline for
+  // 661), You's reasons card and You's "What NANDI helps with" row.
+  test('54 jar', async ({ page }) => {
+    const noon = new Date('2026-11-05T12:00:00');
+    await page.clock.setFixedTime(noon);
+    const seed = (settings: [string, unknown][], ledger: Record<string, unknown>[] = []) => page.evaluate(async ([rows, facts]) => {
+      const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
+      await new Promise<void>(resolve => { const transaction = database.transaction(['settings', 'ledger'], 'readwrite'); for (const [key, value] of rows) transaction.objectStore('settings').put({ key, value, updatedAt: 1, deleted: 0, deviceId: 'shots' }); for (const fact of facts) transaction.objectStore('ledger').put(fact); transaction.oncomplete = () => resolve(); });
+      database.close();
+    }, [settings, ledger] as const);
+    const session = (n: number, day = '2026-11-05') => ({ id: `shots54-${n}-${day}`, mode: 'train', kind: 'session', refId: `s${n}-${day}`, dayKey: day, inputs: { workingSets: 6, status: 'completed' }, updatedAt: new Date(`${day}T11:00:00`).getTime() + n, deleted: 0, deviceId: 'shots' });
+    await page.goto('/?e2e#yatra');
+    await seed([['yatra.startDay', '2026-11-03'], ['yatra.jarFrom', '2026-11-03']], [session(1)]);
+    await page.reload();
+    const add = page.getByRole('button', { name: 'Add a plan to a camp ahead' });
+    await expect(add).toBeVisible({ timeout: 15_000 });
+    await add.click();
+    const sheet = page.getByRole('dialog', { name: 'A plan for a camp ahead' });
+    await sheet.getByLabel('What it’s for').fill('movie night with Dev');
+    await shot(page, 'p54-03-plan-sheet', false);
+    await textAt200(page);
+    await shot(page, 'p54-04-plan-sheet-200pct', false);
+    await page.reload();
+    await add.click();
+    await sheet.getByLabel('What it’s for').fill('movie night with Dev');
+    await sheet.getByRole('button', { name: 'Save' }).click();
+    const plan = page.getByRole('region', { name: 'Your plan on the trail' });
+    await plan.scrollIntoViewIfNeeded();
+    await shot(page, 'p54-05-plan-on-the-trail', false);
+    // The payout card: the plan's camp reached today (three sessions from today's start, as jar.spec).
+    await seed([['yatra.startDay', '2026-11-05'], ['yatra.jarFrom', '2026-11-05'], ['yatra.plan', { line: 'movie night with Dev', camp: 1, setAt: noon.getTime() - 7_200_000, needMinutes: 30 }]], [session(2), session(3)]);
+    await page.reload();
+    const payout = page.getByRole('region', { name: 'Plan reached' });
+    await payout.scrollIntoViewIfNeeded();
+    await shot(page, 'p54-08-payout-card', false);
+    // The Pause card's open stage after "Open Instagram anyway", at 100% and then at 200% text.
+    await seed([['pause.card.on', true], ['pause.act', 'do 10 squats'], ['night.pause.apps', ['com.instagram.android']], ['night.pause.dayMode', 'open']]);
+    await page.evaluate(() => sessionStorage.setItem('nandi.e2ePause', '{}'));
+    await page.reload();
+    const card = page.getByRole('dialog', { name: 'Pause card' });
+    const openStage = async (name: string) => {
+      await page.evaluate(() => { sessionStorage.setItem('nandi.e2ePause', JSON.stringify({ pendingPackage: 'com.instagram.android', pendingReason: 'open' })); window.dispatchEvent(new Event('nandi:night-pause')); });
+      await card.getByRole('button', { name: 'Open Instagram anyway' }).click();
+      await card.getByRole('group', { name: /^Why\?/ }).getByRole('button', { name: 'Quick check' }).click();
+      await expect(card.getByRole('group', { name: 'How long?' }).getByRole('button', { name: '10 min' })).toHaveAttribute('aria-pressed', 'true');
+      await expect(card.getByRole('button', { name: 'Open for 10 min' })).toBeVisible();
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      await shot(page, name, false);
+    };
+    await openStage('p54-10-pause-open-stage');
+    await card.getByRole('button', { name: 'Open for 10 min' }).click();
+    await expect(card).toHaveCount(0);
+    await textAt200(page);
+    await openStage('p54-11-pause-open-stage-200pct');
+    await card.getByRole('button', { name: 'Open for 10 min' }).click();
+    await expect(card).toHaveCount(0);
+    // You: this week's reasons (two opens, both "Quick check") and the "What NANDI helps with" row.
+    await page.goto('/?e2e#you');
+    await page.reload();
+    await expect(page.locator('.you-reasons')).toBeVisible();
+    await page.locator('.you-reasons').scrollIntoViewIfNeeded();
+    await shot(page, 'p54-12-you-reasons', false);
+    await page.locator('.you-helps-link').scrollIntoViewIfNeeded();
+    await shot(page, 'p54-13-you-helps-with', false);
+  });
+
   // Spec 55: a crew on two phones (two contexts), the texts that travel in chats (saved as plain text, as a chat shows
   // them), Home's crew bar with the daily send line, the crew screen, the filled jar and its image, and the browser page.
   test('55 crew', async ({ browser }, info) => {
