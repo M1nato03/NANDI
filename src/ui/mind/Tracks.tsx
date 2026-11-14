@@ -34,7 +34,7 @@ function TrackPlayer({ pack, unit, draft, afterBedtime, leave }: { pack: TrackPa
     writeQueue.current = pending.catch(() => {});
     void pending.then(
       () => { if (thisRevision === revision.current) setSaving(false); },
-      cause => { recordError('window', cause); if (thisRevision === revision.current) { setError('Could not save this step. Try again.'); setSaving(false); } },
+      cause => { recordError('window', cause); if (thisRevision === revision.current) { setError('Couldn’t save this step. Try again.'); setSaving(false); } },
     );
   };
   const answer = (index: number, value: number) => { const answers = [...draftRef.current.answers]; answers[index] = value; update({ ...draftRef.current, answers }); };
@@ -42,7 +42,7 @@ function TrackPlayer({ pack, unit, draft, afterBedtime, leave }: { pack: TrackPa
   const finish = async () => {
     setSaving(true); setError('');
     try { await writeQueue.current; await completeTrackUnit(db, pack, draftRef.current, afterBedtime); leave(); }
-    catch (cause) { recordError('window', cause); setError('Could not save the unit. Try again.'); }
+    catch (cause) { recordError('window', cause); setError('Couldn’t save the unit. Try again.'); }
     finally { setSaving(false); }
   };
   return <section className="card track-player" data-save-state={saving ? 'saving' : error ? 'error' : 'saved'} aria-label="Track unit">
@@ -105,23 +105,23 @@ export function Tracks({ day, afterBedtime, showUnit = false }: { day: string; a
   const start = async () => {
     if (!active || !nextUnit) return;
     try { await saveTrackDraft(db, { packId: active.id, unitId: nextUnit.id, day, step: 'points', watched: false, answers: [], confidence: [] }); go('learn/unit'); }
-    catch (cause) { recordError('window', cause); setError('Could not start this unit.'); }
+    catch (cause) { recordError('window', cause); setError('Couldn’t start this unit.'); }
   };
   const addQuest = async () => {
     if (!module || questAdded) return;
     try { await createQuestRepo(db).addCustom({ title: questTitle, kind: 'once', target: 1, unit: '', step: 1 }, Date.now()); }
-    catch (cause) { recordError('window', cause); setError('Could not add the quest.'); }
+    catch (cause) { recordError('window', cause); setError('Couldn’t add the quest.'); }
   };
   const finishTest = async () => {
     if (!active || !module) return;
     try { const result = await recordModuleTest(db, active, module.id, testAnswers); setTestResult(`${result.score}% · ${result.passed ? 'Module complete.' : 'Weak cards are due sooner. Mastery is kept.'}`); setTesting(false); }
-    catch (cause) { recordError('window', cause); setError('Could not save the module test.'); }
+    catch (cause) { recordError('window', cause); setError('Couldn’t save the module test.'); }
   };
   return <section className="card track-hub" aria-label="Learning tracks"><h2>Learning tracks</h2>
       {playUnit && active && showUnit ? <TrackPlayer key={`${active.id}:${playUnit.id}:${day}`} pack={active} unit={playUnit} draft={activeDraft!} afterBedtime={afterBedtime} leave={() => back('learn')} /> : <>
       {playUnit && <button type="button" onClick={() => go('learn/unit')}>Continue today’s unit</button>}
-      {trackPacks.map(pack => <div className="track-choice" key={pack.id}><strong>{pack.body.track.name}</strong><p>{pack.body.track.blurb}</p><p>{activeId === pack.id ? 'Active' : 'Parked'}</p><button type="button" className="secondary" disabled={activeId === pack.id} onClick={() => void selectTrack(db, pack.id).catch(cause => { recordError('window', cause); setError('Could not select track.'); })}>{activeId === pack.id ? 'Selected' : 'Pick this track'}</button></div>)}
-      {active && <><button type="button" className="text-button" onClick={() => void selectTrack(db, null).catch(cause => { recordError('window', cause); setError('Could not park track.'); })}>Park track</button>
+      {trackPacks.map(pack => <div className="track-choice" key={pack.id}><strong>{pack.body.track.name}</strong><p>{pack.body.track.blurb}</p><p>{activeId === pack.id ? 'Active' : 'Parked'}</p><button type="button" className="secondary" disabled={activeId === pack.id} onClick={() => void selectTrack(db, pack.id).catch(cause => { recordError('window', cause); setError('Couldn’t select track.'); })}>{activeId === pack.id ? 'Selected' : 'Pick this track'}</button></div>)}
+      {active && <><button type="button" className="text-button" onClick={() => void selectTrack(db, null).catch(cause => { recordError('window', cause); setError('Couldn’t park track.'); })}>Park track</button>
         <div className="track-budget" role="group" aria-label="Learning budget">
           <span>Learning budget</span>
           <progress max={bar.limit} value={bar.used} aria-label="Minutes used" />

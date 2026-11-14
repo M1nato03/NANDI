@@ -36,7 +36,7 @@ export function ItemDemo() {
   if (!pack || !module || !item) return <section className="screen learn-screen"><h1>Item demo</h1><p role="status">No such bundled item.</p></section>;
   return <section className="screen learn-screen">
     <header className="read-chapter-head"><p className="eyebrow">Book check · {bookTitle(pack)} · Chapter {pack.body.modules.indexOf(module) + 1}</p><h1>{module.title}</h1></header>
-    {failed ? <p role="alert">Could not prepare the demo question.</p>
+    {failed ? <p role="alert">Couldn’t prepare the demo question.</p>
       : ready === item.id ? <LearnDrop key={item.id} practiceTopicId={pack.body.topic.id} />
         : <p role="status">Preparing the demo question…</p>}
   </section>;

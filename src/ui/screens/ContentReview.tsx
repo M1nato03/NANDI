@@ -30,7 +30,7 @@ export function ContentReview() {
       const deviceId = await getOrCreateDeviceId(db, at);
       await trackWrite(() => createSettingsRepos(db, deviceId).settings.put({ key: contentReviewKey(itemId), value }, at));
       setFlagging(undefined); setNote(''); setMessage(value.verdict === 'flag' ? 'Flag saved.' : 'Review saved.'); setSaves(count => count + 1);
-    } catch { setMessage('Could not save this review. Try again.'); }
+    } catch { setMessage('Couldn’t save this review. Try again.'); }
   }
   return <section className="screen content-review"><p className="eyebrow">About</p><h1>Review content</h1>{settings && <p>{flagged} flagged</p>}<p>Five items from each module stay here for the week.</p>
     {sample.map(row => {

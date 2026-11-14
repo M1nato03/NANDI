@@ -75,7 +75,7 @@ export function PhoneMinutesAudit({ onBack }: { onBack: () => void }) {
       const result = await shareOrDownload(new File([csv], `nandi-phone-audit-${today}.csv`, { type: 'text/csv' }), undefined,
         { title: 'NANDI phone minutes audit', dialogTitle: 'Save the audit file', cancelledIfClosed: true });
       setMessage(result === 'cancelled' ? 'No file was sent.' : 'Audit file made. Delete it once you have compared the days.');
-    } catch { setMessage('Could not make the audit file. Try again.'); }
+    } catch { setMessage('Couldn’t make the audit file. Try again.'); }
   }
   async function givePass() {
     setConfirm(null);
@@ -84,11 +84,11 @@ export function PhoneMinutesAudit({ onBack }: { onBack: () => void }) {
       const at = currentTime();
       const id = await getOrCreateDeviceId(db, at);
       await createSettingsRepos(db, id).settings.put({ key: PHONE_USAGE_KEYS.audit, value: newAuditPass(days, setId, id, at) }, at);
-    } catch { setMessage('Could not save the audit pass. Try again.'); }
+    } catch { setMessage('Couldn’t save the audit pass. Try again.'); }
   }
   async function clearPass() {
     try { await trackWrite(() => db.settings.delete(PHONE_USAGE_KEYS.audit)); }
-    catch { setMessage('Could not clear the audit pass. Try again.'); }
+    catch { setMessage('Couldn’t clear the audit pass. Try again.'); }
   }
 
   return <section className="screen owner-panel phone-audit" aria-label="Phone minutes audit">

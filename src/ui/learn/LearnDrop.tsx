@@ -153,7 +153,7 @@ export function LearnDrop({ daily = true, night = false, itemCount, preferredCon
       }
       setMessage('');
     } catch {
-      setMessage('Could not save this drop. Try again.');
+      setMessage('Couldn’t save this drop. Try again.');
     } finally { starting.current = false; setBusy(false); }
   };
 
@@ -217,7 +217,7 @@ export function LearnDrop({ daily = true, night = false, itemCount, preferredCon
         answer: value, confidence: chosenConfidence, deviceId: await getOrCreateDeviceId(db, at), now: at, goldReview });
     } catch {
       setFeedback(undefined);
-      setMessage('Could not save that answer. Tap again.');
+      setMessage('Couldn’t save that answer. Tap again.');
     } finally { writing.current = false; setBusy(false); }
   };
   const choose = (id: string) => {
@@ -252,7 +252,7 @@ export function LearnDrop({ daily = true, night = false, itemCount, preferredCon
       const current = await db.learnDrops.get(drop.id);
       if (current?.drop.pendingFeedback) await saveDrop(db, { ...current.drop, pendingFeedback: undefined }, current.deviceId, currentTime());
       setFeedback(undefined); setPending(undefined); setGuess(undefined); setConfidence('fairly-sure'); setSequence([]); setPairs([]); setMatchLeft(undefined); setMessage(''); setIdeaAgain(false);
-    } catch { setMessage('Could not continue this drop. Try again.'); }
+    } catch { setMessage('Couldn’t continue this drop. Try again.'); }
     finally { setBusy(false); }
   };
 
@@ -280,7 +280,7 @@ export function LearnDrop({ daily = true, night = false, itemCount, preferredCon
       const bedtime = typeof data?.bedtime?.value === 'string' ? data.bedtime.value : RULES.night.defaultBedtime;
       // The played check reads the ledger itself, so a replayed lesson or a restored backup never offers Chiku twice (Codex B item 110).
       if (!chapter && concept?.chiku && chikuDue(concept, stepId, isAfterBedtime(at, bedtime), []) && !(await chikuPlayed(db, conceptId))) setChiku({ conceptId, scene: concept.chiku as ChikuScene });
-    } catch { setMessage('Could not save this lesson. Try again.'); }
+    } catch { setMessage('Couldn’t save this lesson. Try again.'); }
     finally { writing.current = false; setBusy(false); }
   };
 
@@ -292,7 +292,7 @@ export function LearnDrop({ daily = true, night = false, itemCount, preferredCon
     <button type="button" disabled={!picked.length || busy} onClick={() => void start(picked)}>Start my first drop</button>{message && <p role="status">{message}</p>}</div>;
   if (!drop) return <div className="learn-drop" role="status">Preparing your drop…{message}</div>;
   if (chiku) return <div className="learn-drop learn-active"><header className="learn-drop-head"><span>Teach Chiku</span></header>
-    <ChikuStage scene={chiku.scene} seed={`${chiku.conceptId}:${dayKey(now)}`} onPlayed={(card, matched) => { const at = currentTime(); void getOrCreateDeviceId(db, at).then(deviceId => saveChikuPlayed(db, { conceptId: chiku.conceptId, card, matched, deviceId, now: at })).catch(() => setMessage("Could not save Chiku’s turn.")); }} onDone={() => { setChiku(null); setChikuClosed(count => count + 1); }} />
+    <ChikuStage scene={chiku.scene} seed={`${chiku.conceptId}:${dayKey(now)}`} onPlayed={(card, matched) => { const at = currentTime(); void getOrCreateDeviceId(db, at).then(deviceId => saveChikuPlayed(db, { conceptId: chiku.conceptId, card, matched, deviceId, now: at })).catch(() => setMessage("Couldn’t save Chiku’s turn.")); }} onDone={() => { setChiku(null); setChikuClosed(count => count + 1); }} />
     {message && <p role="status">{message}</p>}</div>;
   if (!step && chapter) return <div className="learn-drop" role="status">Saving your place…</div>;
   if (!step) {

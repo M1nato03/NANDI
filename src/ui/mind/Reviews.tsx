@@ -23,7 +23,7 @@ export function Reviews({ entries, cards, progress, deck, lessonCards, afterBedt
     if (stopping) return;
     setStopping(true);
     try { await onDone(oneMore); }
-    catch (cause) { recordError('window', cause); setError('Could not save this session. Try again.'); setStopping(false); }
+    catch (cause) { recordError('window', cause); setError('Couldn’t save this session. Try again.'); setStopping(false); }
   };
   // a9 via b2 (7 Nov): someone who has never had a card isn't told "that's enough"; the honest line instead, and the way to get cards (E11).
   if (!entry && !entries.length && !waiting && !progress.length && !cards.some(row => !row.deleted)) return <section className="screen mind-review"><h1>Card reviews</h1><EmptyState area="think">No cards to review.</EmptyState><p>Cards come from ideas you read.</p><button type="button" onClick={() => go('grow/read')}>Read one idea</button></section>;
@@ -51,7 +51,7 @@ export function Reviews({ entries, cards, progress, deck, lessonCards, afterBedt
   const hide = async () => {
     setBusy(true);
     try { await hideReview(db, entry.kind === 'card' ? `card:${entry.id}` : entry.id); next(); }
-    catch (cause) { recordError('window', cause); setError('Could not hide this review.'); }
+    catch (cause) { recordError('window', cause); setError('Couldn’t hide this review.'); }
     finally { setBusy(false); }
   };
   return <section className="screen mind-review"><p className="eyebrow">Daily reviews · {index + 1} of {entries.length}</p>{afterBedtime && <p role="status">{nightMindNote(economyVisible)}</p>}<h1>{entry.kind === 'card' ? 'Recall card' : item?.t === 'spot' ? 'Spot the tell' : item?.t === 'mystery' ? 'Mini mystery' : item?.t === 'teaser' ? 'Teaser' : 'Scenario'}</h1><article className="card" aria-label="Review card">

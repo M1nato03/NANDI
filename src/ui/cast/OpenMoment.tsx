@@ -67,7 +67,7 @@ export function OpenMoment({ night, pause, pauseCheckedAt, widgetChecked }: { ni
       if (!live || !due) return;
       setNote(''); setLeaving(false); setNow(at);
       setShown({ startedAt: at, holds: settings.holds, extraFrom: null });
-      await markBreathShown(db, today, at).catch(() => setNote('Could not save that the breath was shown today. It may come back once more.'));
+      await markBreathShown(db, today, at).catch(() => setNote('Couldn’t save that the breath was shown today. It may come back once more.'));
     })().catch(error => recordError('promise', error)), Capacitor.isNativePlatform() ? NATIVE_GRACE_MS : 0);
     return () => { live = false; window.clearTimeout(timer); };
   }, [openedAt, widgetChecked, pauseCheckedAt]);
@@ -106,7 +106,7 @@ export function OpenMoment({ night, pause, pauseCheckedAt, widgetChecked }: { ni
     const holds = !shown.holds, at = Date.now();
     // The breath starts over on the new pattern.
     setShown({ startedAt: at, holds, extraFrom: null }); setNow(at);
-    void saveHolds(db, holds, at).then(() => setNote(''), () => setNote('Could not save the hold setting. Try again.'));
+    void saveHolds(db, holds, at).then(() => setNote(''), () => setNote('Couldn’t save the hold setting. Try again.'));
   };
   const oneMore = () => { const at = Date.now(); setShown({ ...shown, extraFrom: at - shown.startedAt }); setNow(at); };
   // Focus starts on the page itself (its heading is read first), not on the holds switch.

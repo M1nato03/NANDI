@@ -113,7 +113,7 @@ export function IdeaSitting({ topicId, module, concept, ideaIndex, ideaCount, le
         {chosen && <div className={`learn-feedback learn-sheet ${chosen.correct ? 'right' : 'idea'}`} role="status"><strong className="learn-sheet-title">{chosen.correct ? 'Exactly.' : 'Good try. Here is the idea.'}</strong><p>{chosen.feedback}</p><button type="button" disabled={saving} onClick={next}>{last ? 'Finish the idea' : 'Continue'}</button></div>}
       </>}
       {(screen === 'story' || screen === 'example' || screen === 'plan') && <button type="button" className="step-continue" disabled={saving} onClick={next}>{last ? 'Finish the idea' : 'Continue'}</button>}
-      {failed && <div role="alert"><p>This idea could not be saved on this phone.</p><button type="button" onClick={() => void finish()}>Try saving again</button></div>}
+      {failed && <div role="alert"><p>This idea couldn’t be saved on this phone.</p><button type="button" onClick={() => void finish()}>Try saving again</button></div>}
       {/* The turned corner is a pointer shortcut only; the full-size Continue is the button for everyone else. */}
       {canTurn && <button type="button" className="page-corner" tabIndex={-1} aria-hidden="true" onClick={next}><span>turn</span></button>}
     </div>

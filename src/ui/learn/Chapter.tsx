@@ -98,7 +98,7 @@ export function Chapter({ topicId, moduleId }: { topicId: string; moduleId: stri
       onRebuilt={async idea => { await saveHaveliRebuilt(db, idea.id, currentTime()); rebuilt.current = true; }}
       onLeave={() => rebuilt.current ? toDone() : go(`read/book/${topicId}`)} />;
     if (chiku?.chiku) return <section className="screen learn-screen">{head}<ChikuStage scene={chiku.chiku as ChikuScene} seed={`${chiku.id}:${dayKey(openedAt)}`}
-      onPlayed={(card, matched) => { const at = currentTime(); void getOrCreateDeviceId(db, at).then(deviceId => saveChikuPlayed(db, { conceptId: chiku.id, card, matched, deviceId, now: at })).then(() => setPlayNote(''), () => setPlayNote('Could not save that play. The chapter still finishes.')); }}
+      onPlayed={(card, matched) => { const at = currentTime(); void getOrCreateDeviceId(db, at).then(deviceId => saveChikuPlayed(db, { conceptId: chiku.id, card, matched, deviceId, now: at })).then(() => setPlayNote(''), () => setPlayNote('Couldn’t save that play. The chapter still finishes.')); }}
       onDone={toDone} />{playNote && <p className="small" role="alert">{playNote}</p>}</section>;
     return <section className="screen learn-screen"><header className="read-chapter-head"><p className="eyebrow">Chapter check · {title} · Chapter {index + 1}</p><h1>{module.title}</h1></header><LearnDrop key="check" daily={false} practiceTopicId={topicId} chapter={{ topicId, moduleId, kind: 'check' }} onDone={toDone} /></section>;
   }
@@ -110,7 +110,7 @@ export function Chapter({ topicId, moduleId }: { topicId: string; moduleId: stri
   const nextBook = finishedBook ? libraryOrder(topics).find(row => row !== pack && !bookDone(row, doneNow)) : undefined;
   // Until the chapter's row is saved the card says so; it never shows "done" for a chapter that was not kept.
   if (!wasDone && saveFailed) return <section className="screen learn-screen">{head}<div className="card read-done-card" role="alert">
-    <p>This chapter could not be saved on this phone.</p>
+    <p>This chapter couldn’t be saved on this phone.</p>
     <button type="button" onClick={saveDone}>Try saving again</button>
     <button type="button" className="secondary" onClick={() => go(`read/book/${topicId}`)}>Back to the book</button>
   </div></section>;

@@ -1207,7 +1207,7 @@ for (const theme of themes) test.describe(theme, () => {
     await breakLedger();
     if (await page.locator('.calm-dim').count()) await page.locator('.calm-dim').click();
     await page.getByRole('button', { name: 'Stop' }).click();
-    await expect(page.getByText('Your sit could not be saved.')).toBeVisible();
+    await expect(page.getByText('Your sit couldn’t be saved.')).toBeVisible();
     await shot(page, 'a11y-c1-calm-unsaved', false);
     // C3: a chapter that could not be saved.
     await page.goto('/?e2e#read');
@@ -1216,7 +1216,7 @@ for (const theme of themes) test.describe(theme, () => {
     await expect(page.locator('.chiku-skip')).toBeVisible();
     await breakLedger();
     await page.locator('.chiku-skip').click();
-    await expect(page.getByText('This chapter could not be saved on this phone.')).toBeVisible();
+    await expect(page.getByText('This chapter couldn’t be saved on this phone.')).toBeVisible();
     await shot(page, 'a11y-c3-chapter-unsaved', false);
   });
 

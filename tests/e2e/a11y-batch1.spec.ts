@@ -26,7 +26,7 @@ async function heal(page: Page) {
   });
 }
 
-test('Calm: a sit that could not be saved says so, and saving again keeps it', async ({ page }) => {
+test('Calm: a sit that couldn’t be saved says so, and saving again keeps it', async ({ page }) => {
   await page.clock.install({ time: NOON });
   await page.goto('/#grow/calm');
   await expect(page.getByRole('heading', { name: 'Calm', exact: true })).toBeVisible();
@@ -38,7 +38,7 @@ test('Calm: a sit that could not be saved says so, and saving again keeps it', a
   const dim = page.locator('.calm-dim');
   if (await dim.count()) await dim.click();
   await page.getByRole('button', { name: 'Stop' }).click();
-  await expect(page.getByRole('alert')).toContainText('Your sit could not be saved.');
+  await expect(page.getByRole('alert')).toContainText('Your sit couldn’t be saved.');
   await heal(page);
   await page.getByRole('button', { name: 'Try saving again' }).click();
   await expect(page.locator('.calm-phase')).toHaveText('A quiet minute, together.');
@@ -64,7 +64,7 @@ test('Calm: the Other sheet takes focus, Escape closes it, and focus goes back t
   for (const chip of await chips.all()) await expect(chip).toBeInViewport();
 });
 
-test('a chapter that could not be saved does not say done; saving again finishes it', async ({ page }) => {
+test('a chapter that couldn’t be saved does not say done; saving again finishes it', async ({ page }) => {
   await page.clock.setFixedTime(NOON);
   await page.goto('/?e2e#grow/read');
   await seedTaughtTopics(page, ['psychology']);
@@ -72,7 +72,7 @@ test('a chapter that could not be saved does not say done; saving again finishes
   await expect(page.locator('.chiku-skip')).toBeVisible();
   await breakLedger(page);
   await page.locator('.chiku-skip').click();
-  await expect(page.getByRole('alert')).toContainText('This chapter could not be saved on this phone.');
+  await expect(page.getByRole('alert')).toContainText('This chapter couldn’t be saved on this phone.');
   await expect(page.locator('.read-done-card')).not.toContainText('Chapter 1 done');
   await heal(page);
   await page.getByRole('button', { name: 'Try saving again' }).click();

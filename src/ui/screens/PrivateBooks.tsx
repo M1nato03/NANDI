@@ -21,7 +21,7 @@ export function PrivateBooks() {
     setMessage('');
     try {
       const { pack, errors } = checkPrivatePack(JSON.parse(await file.text()) as unknown);
-      if (!pack) { setMessage(`This book could not be added. ${errors.slice(0, 3).join(' ')}`); return; }
+      if (!pack) { setMessage(`This book couldn’t be added. ${errors.slice(0, 3).join(' ')}`); return; }
       const now = Date.now();
       await savePrivatePack(db, pack, await getOrCreateDeviceId(db, now), now);
       setMessage(`${bookTitle(pack)} is on your Private shelf.`);

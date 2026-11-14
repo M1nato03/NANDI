@@ -33,7 +33,7 @@ export function NightPlanSetting({ firstRun = false }: { firstRun?: boolean }) {
       setMessage('Night plan saved. Back tonight.');
       // The first night plan is the moment a wind-down nudge makes sense, so Android asks here once (audit F1).
       if (firstRun) void askNotificationsOnce().catch(() => undefined);
-    } catch { setMessage('Could not save your night plan. Try again.'); }
+    } catch { setMessage('Couldn’t save your night plan. Try again.'); }
   }
 
   return <section className={`${firstRun ? '' : 'card '}night-plan-setting`} aria-label="Night plan setting">

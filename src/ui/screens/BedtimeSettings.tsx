@@ -31,7 +31,7 @@ export function BedtimeSettings() {
       const deviceId = await getOrCreateDeviceId(db, now);
       await createSettingsRepos(db, deviceId).settings.put({ key, value: next }, now);
       setMessage('Planner settings saved.');
-    } catch { setMessage('Could not save that setting.'); }
+    } catch { setMessage('Couldn’t save that setting.'); }
   }
   return <section className="card settings-group bedtime-settings" aria-label="Shutdown and bedtime" data-testid="bedtime-settings"><h2>Shutdown and bedtime</h2>
     <label>Shutdown time <input type="time" value={shutdown} onChange={event => void save('planner.shutdown', event.target.value)} /></label>

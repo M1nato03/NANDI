@@ -46,7 +46,7 @@ export function NightPauseCard({ packageName, reason = 'night', minutes = 0, clo
     if (acting.current) return;
     acting.current = true;
     try { await finish('openings'); close(); if (route !== 'close') go(route); }
-    catch { acting.current = false; setMessage('Could not open that. Try again.'); }
+    catch { acting.current = false; setMessage('Couldn’t open that. Try again.'); }
   }
   async function goAnyway() {
     if (acting.current) return;
@@ -55,7 +55,7 @@ export function NightPauseCard({ packageName, reason = 'night', minutes = 0, clo
       await finish('dismissals');
       await openPausedApp(packageName, RULES.night.pauseSnoozeMin * 60_000);
       close();
-    } catch { acting.current = false; setMessage('Could not open that app. You can leave NANDI normally.'); }
+    } catch { acting.current = false; setMessage('Couldn’t open that app. You can leave NANDI normally.'); }
   }
   return <div ref={dialog} tabIndex={-1} className="night-pause-overlay" role="dialog" aria-modal="true" aria-label="Night pause">
     <section className="card night-pause-card">

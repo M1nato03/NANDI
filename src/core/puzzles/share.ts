@@ -83,6 +83,6 @@ export async function shareTile(run: Pick<PuzzleRunRow, 'type' | 'diff' | 'solve
   const details = shareText(run, name).split(' · ').slice(2).join('   ·   ');
   context.fillText(details, 70, 420);
   context.fillStyle = '#7CC4FF'; context.fillRect(70, 492, 760, 5);
-  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Could not make share tile.')), 'image/png'));
+  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('Couldn’t make share tile.')), 'image/png'));
   return new File([blob], `nandi-${run.type}-${run.diff}.png`, { type: 'image/png' });
 }

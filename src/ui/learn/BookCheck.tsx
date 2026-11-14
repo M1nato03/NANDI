@@ -37,7 +37,7 @@ export function BookCheck({ topicId, moduleId }: { topicId: string; moduleId: st
       <button type="button" className="secondary" onClick={() => answer('partly')}>Partly</button>
       <button type="button" className="secondary" onClick={() => answer('not-yet')}>Not yet</button>
     </div>
-    {failed && <p role="alert">That could not be saved on this phone. Try again.</p>}
+    {failed && <p role="alert">That couldn’t be saved on this phone. Try again.</p>}
   </div></section>;
   return <section className="screen learn-screen">{head}
     {/* §0.20 (E12): no "Three questions" line above the question; the drop's own "1 / 3" says it, and the room goes to the answers. */}

@@ -48,6 +48,11 @@ export function findQuotedInterpolations(source: string): { line: number; phrase
     .map(match => ({ line: index + 1, phrase: `straight quotes around an interpolation: ${match[0]}` })));
 }
 
+/** P13 (post-16, b2): the house form is “Couldn’t”, never “Could not”, in app copy. */
+export function findCouldNot(text: string): { line: number; phrase: string }[] {
+  return text.split(/\r?\n/).flatMap((line, index) => [...line.matchAll(/\b[Cc]ould not\b/g)].map(match => ({ line: index + 1, phrase: `house form: ${match[0]} (Couldn’t)` })));
+}
+
 export function findCopyIssues(text: string): { line: number; phrase: string }[] {
   return text.split(/\r?\n/).flatMap((line, index) => [...line.matchAll(pattern)].map(match => ({ line: index + 1, phrase: match[0] })));
 }
@@ -90,7 +95,7 @@ async function scan(path: string): Promise<number> {
       for (const fragment of visibleFragments(child, source)) {
         const template = fragment.text.startsWith('\u0000');
         const text = template ? fragment.text.slice(1) : fragment.text;
-        const issues = [...(template ? [] : findCopyIssues(text)), ...(ui ? [...findStraightApostrophes(text), ...findLossWords(text, child), ...(fragment.attr ? [] : findStraightQuotes(text))] : [])];
+        const issues = [...(template ? [] : findCopyIssues(text)), ...(ui ? [...findStraightApostrophes(text), ...findCouldNot(text), ...findLossWords(text, child), ...(fragment.attr ? [] : findStraightQuotes(text))] : [])];
         for (const hit of issues) {
           console.log(`${child}:${fragment.line + hit.line - 1}:${hit.phrase}`);
           hits++;

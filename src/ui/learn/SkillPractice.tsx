@@ -56,7 +56,7 @@ export function SkillPractice({ trackId, lesson, variantIndex = 0, retryOf, onSt
     if (started.current) return;
     started.current = true;
     startAttempt(db, { trackId, lessonId: lesson.lessonId, variantId: fresh.variantId, ...(retryOf ? { retryOf } : {}) }, currentTime()).then(setAttempt)
-      .catch(() => setMessage('Could not start this practice. Try again.'));
+      .catch(() => setMessage('Couldn’t start this practice. Try again.'));
   }, [trackId, lesson.lessonId, fresh.variantId, retryOf]);
   // Each new stage puts focus on its heading, so a screen reader hears where it is.
   useEffect(() => { heading.current?.focus(); }, [state.stage]);
@@ -67,7 +67,7 @@ export function SkillPractice({ trackId, lesson, variantIndex = 0, retryOf, onSt
     const outcome = checkAnswer(lesson.change.check as NarrowCheck, changeAnswer);
     setChangeFeedback(outcome);
     setState(current => stepLoop(current, { type: 'change', answer: changeAnswer, result: outcome.result }));
-    if (attempt) await recordChange(db, attempt, changeAnswer, outcome.result, currentTime()).catch(() => setMessage('Could not save this check. It still counts here.'));
+    if (attempt) await recordChange(db, attempt, changeAnswer, outcome.result, currentTime()).catch(() => setMessage('Couldn’t save this check. It still counts here.'));
   }
   function checkFresh() {
     if (fresh.check) {
@@ -88,7 +88,7 @@ export function SkillPractice({ trackId, lesson, variantIndex = 0, retryOf, onSt
       await finishAttempt(db, attempt, fresh.check ? { answer: state.fresh.answer, result: state.fresh.result } : { result: 'self' }, pageId, now);
       setMessage('');
       setState(current => stepLoop(current, { type: 'saved' }));
-    } catch { setMessage('Could not save your answer. Try again.'); }
+    } catch { setMessage('Couldn’t save your answer. Try again.'); }
   }
 
   const stop = <button type="button" className="text-button skill-stop" onClick={onStop}>Stop for now</button>;

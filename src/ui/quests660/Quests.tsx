@@ -177,7 +177,7 @@ async function shrinkPhoto(file: File): Promise<{ blob: Blob; w: number; h: numb
   canvas.width = w; canvas.height = h;
   canvas.getContext('2d')!.drawImage(bitmap, 0, 0, w, h);
   bitmap.close();
-  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(out => out ? resolve(out) : reject(new Error('The photo could not be read.')), 'image/jpeg', 0.8));
+  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(out => out ? resolve(out) : reject(new Error('The photo couldn’t be read.')), 'image/jpeg', 0.8));
   return { blob, w, h };
 }
 
@@ -255,7 +255,7 @@ export function QuestScreen({ questId }: { questId: string }) {
       const fact = await finishQuest(db, quest, { outcome, ...(quest.predicts ? { fear, prediction, felt } : {}), ...(outcome === 'happened' && learned ? { learned } : {}), line });
       if (photo && outcome !== 'not-done') {
         try { const added = await addQuestPhoto(db, fact.id, await shrinkPhoto(photo)); setPhotoNote(added.ok ? 'Photo kept on this phone.' : added.reason); }
-        catch (cause) { fail(cause); setPhotoNote('The photo could not be kept. The quest is saved.'); }
+        catch (cause) { fail(cause); setPhotoNote('The photo couldn’t be kept. The quest is saved.'); }
       }
       setStep('finish');
     } catch (cause) { fail(cause); setError('That didn’t save. Try again.'); }

@@ -42,7 +42,7 @@ function AwayPlanner({ settings, today, bank }: { settings: SettingRow[]; today:
       const now = Date.now();
       await db.settings.put({ key: AWAY_KEY, value: next, updatedAt: now, deleted: 0, deviceId: await getOrCreateDeviceId(db, now) });
       setOpen(false); setMessage('Days away saved. Rest well.');
-    } catch { setMessage('Could not save your dates. Try again.'); }
+    } catch { setMessage('Couldn’t save your dates. Try again.'); }
     finally { setBusy(false); }
   };
   const plan = () => {
@@ -77,7 +77,7 @@ function TargetPicker({ settings, today }: { settings: SettingRow[]; today: stri
   const set = async () => {
     setBusy(true); setMessage('');
     try { await saveSetting(TARGET_KEY, setTarget(entries, today, choice)); setOpen(false); }
-    catch { setMessage('Could not set your target. It is still the same.'); }
+    catch { setMessage('Couldn’t set your target. It is still the same.'); }
     finally { setBusy(false); }
   };
   return <div className="useful-target">

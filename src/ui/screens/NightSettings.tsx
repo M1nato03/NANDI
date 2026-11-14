@@ -51,7 +51,7 @@ export function NightSettings() {
   const pauseCard = readPauseCard(rows ?? [], dayKey(Date.now())); // eslint-disable-line react-hooks/purity
   useEffect(() => {
     if (!nightPauseAvailable()) return;
-    const refresh = () => { if (document.visibilityState === 'visible') void nightPauseStatus().then(status => { setAllowed(status.usageAllowed); setOverlay(status.overlayAllowed); }).catch(() => setMessage('Could not check Usage access.')); };
+    const refresh = () => { if (document.visibilityState === 'visible') void nightPauseStatus().then(status => { setAllowed(status.usageAllowed); setOverlay(status.overlayAllowed); }).catch(() => setMessage('Couldn’t check Usage access.')); };
     refresh(); document.addEventListener('visibilitychange', refresh); window.addEventListener('pageshow', refresh);
     return () => { document.removeEventListener('visibilitychange', refresh); window.removeEventListener('pageshow', refresh); };
   }, []);
@@ -66,17 +66,17 @@ export function NightSettings() {
       const deviceId = await getOrCreateDeviceId(db, now);
       await db.settings.put({ key, value, updatedAt: now, deleted: 0, deviceId });
       setMessage('App pause saved.');
-    } catch { setMessage('Could not save App pause.'); }
+    } catch { setMessage('Couldn’t save App pause.'); }
   }
   async function tryNow() {
     if (!enabled || !allowed) { setMessage('Turn on App pause and Usage access first.'); return; }
     try {
       await testNightPause(RULES.night.pauseTestMin * 60_000);
       setMessage(`For the next ${RULES.night.pauseTestMin}\u00a0minutes, open one of your chosen apps to see the pause.`);
-    } catch { setMessage('Could not start the test. Check that Usage access is on.'); }
+    } catch { setMessage('Couldn’t start the test. Check that Usage access is on.'); }
   }
   async function saveApps(next: string[]) {
-    try { await saveChosenApps(db, next); setMessage('App pause saved.'); } catch { setMessage('Could not save App pause.'); }
+    try { await saveChosenApps(db, next); setMessage('App pause saved.'); } catch { setMessage('Couldn’t save App pause.'); }
   }
   const disclosed = rows?.some(row => row.key === USAGE_DISCLOSURE_KEY && !row.deleted) ?? false;
   async function continueToUsage() {

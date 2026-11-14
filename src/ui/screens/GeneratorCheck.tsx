@@ -41,8 +41,8 @@ export function GeneratorCheck() {
     </div>
     {main && worker && <div className="generator-columns">{[main, worker].map((run, index) => <div key={index} aria-label={index ? 'Worker results' : 'Main thread results'}>
       <h2>{index ? 'Worker boards' : 'Main thread boards'}</h2>
-      {run.result.boards.map(({ type, name, board }) => <article className="card" key={type}><h3>{name}</h3><pre>{board ? boardText(board) : 'Could not generate this board.'}</pre></article>)}
-      <article className="card"><h3>Case of the day</h3><p>{run.result.case?.title ?? 'Could not generate the case.'}</p><p>{run.result.case?.setup}</p></article>
+      {run.result.boards.map(({ type, name, board }) => <article className="card" key={type}><h3>{name}</h3><pre>{board ? boardText(board) : 'Couldn’t generate this board.'}</pre></article>)}
+      <article className="card"><h3>Case of the day</h3><p>{run.result.case?.title ?? 'Couldn’t generate the case.'}</p><p>{run.result.case?.setup}</p></article>
     </div>)}</div>}
   </section>;
 }

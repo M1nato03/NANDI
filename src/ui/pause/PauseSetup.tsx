@@ -66,11 +66,11 @@ export function PauseSetup() {
     try {
       await savePauseSettings(db, { on, act: act || undefined, window: work.window ?? false, grace: work.grace, apps: work.apps.length ? work.apps : undefined, mode: work.mode, limitMin: work.limitMin, modeNote: card.switchedTo10 ? 'seen' : undefined, ...extra }, Date.now());
       setDraft(null); setMessage(''); return true;
-    } catch { setMessage('Could not save that. Try again.'); return false; }
+    } catch { setMessage('Couldn’t save that. Try again.'); return false; }
   }
   async function quick(change: Partial<Record<'on' | 'offDay' | 'act', unknown>>, done: string) {
     try { await savePauseSettings(db, change, Date.now()); setMessage(done); setView('manage'); setDraft(null); } // eslint-disable-line react-hooks/purity
-    catch { setMessage('Could not save that. Try again.'); }
+    catch { setMessage('Couldn’t save that. Try again.'); }
   }
 
   const steps: View[] = ['apps', 'line', 'when', 'rehearse'];

@@ -142,7 +142,7 @@ export function PayoutShare({ place, close }: { place: string; close: (message?:
   const share = async () => {
     setBusy(true);
     try { const result = await shareFileNow(file(), payoutShareText(place), { title: 'A camp reached', dialogTitle: 'Share my camp' }); close(result === 'shared' ? 'Shared.' : result === 'downloaded' ? 'Image saved.' : shareNote(result)); }
-    catch { close('Could not share it.'); }
+    catch { close('Couldn’t share it.'); }
   };
   const save = async () => {
     setBusy(true);

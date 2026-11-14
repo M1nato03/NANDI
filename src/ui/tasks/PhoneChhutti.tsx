@@ -56,10 +56,10 @@ export function PhoneChhutti() {
       if (!window) await initChosenApps(db, await readInstalledApps(DEFAULT_PAUSE_APPS.map(app => app.packageName)).catch(() => null));
       setEditing(false);
       setMessage('Saved. Nothing will stop you; NANDI just looks back afterwards.');
-    } catch { setMessage('Could not save that. Try again.'); }
+    } catch { setMessage('Couldn’t save that. Try again.'); }
   }
   async function answer(item: ChhuttiPending, choice: 'yes' | 'partly' | 'no') {
-    await answerChhutti(db, item.day, item.window, choice).catch(() => setMessage('Could not save that. Try again.'));
+    await answerChhutti(db, item.day, item.window, choice).catch(() => setMessage('Couldn’t save that. Try again.'));
     setPending(list => list.filter(entry => entry !== item));
   }
   if (!window || editing) return <section className="card phone-chhutti" aria-label="Phone ki chhutti">
@@ -94,9 +94,9 @@ export function PhoneChhutti() {
       <div className="sheet-actions"><button type="button" onClick={() => void answer(item, 'yes')}>Yes</button><button type="button" className="secondary" onClick={() => void answer(item, 'partly')}>Partly</button><button type="button" className="secondary" onClick={() => void answer(item, 'no')}>Not today</button></div>
     </div>)}
     <div className="sheet-actions">
-      {upcoming && <button type="button" className="secondary" onClick={() => void skipChhuttiToday(db, window.id).catch(() => setMessage('Could not save that. Try again.'))}>Not today</button>}
+      {upcoming && <button type="button" className="secondary" onClick={() => void skipChhuttiToday(db, window.id).catch(() => setMessage('Couldn’t save that. Try again.'))}>Not today</button>}
       <button type="button" className="secondary" onClick={() => { setFrom(window.from); setChoice(CHHUTTI_LABELS.find(option => option.label === window.label) ?? CHHUTTI_LABELS[1]); setEditing(true); }}>Change</button>
-      <button type="button" className="text-button" onClick={() => void removeChhuttiWindow(db, window.id).catch(() => setMessage('Could not save that. Try again.'))}>Turn off</button>
+      <button type="button" className="text-button" onClick={() => void removeChhuttiWindow(db, window.id).catch(() => setMessage('Couldn’t save that. Try again.'))}>Turn off</button>
     </div>
     {message && <p role="status">{message}</p>}
   </section>;

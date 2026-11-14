@@ -93,7 +93,7 @@ export function KindWord({ done }: { done: () => void }) {
       const blob = await kindCardPng(text, friend.current?.querySelector('svg') ?? null, WEB_APP);
       const result = await shareOrDownload(new File([blob], 'kind-word.png', { type: 'image/png' }), text, { title: 'A kind word', dialogTitle: 'Send a kind word', cancelledIfClosed: true });
       if (result !== 'cancelled') done();
-    } catch { setMessage('Could not make the card. You can still send the words yourself.'); }
+    } catch { setMessage('Couldn’t make the card. You can still send the words yourself.'); }
     finally { setBusy(false); }
   };
   return <div className="soft-task">

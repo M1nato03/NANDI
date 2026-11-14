@@ -80,7 +80,7 @@ export function Ground({ theme, motion, setTheme, setMotion }: Appearance) {
       await createSettingsRepos(db, deviceId).settings.put({ key, value: next }, now);
       setMessage('Planner settings saved.');
       return true;
-    } catch { setMessage('Could not save that setting.'); return false; }
+    } catch { setMessage('Couldn’t save that setting.'); return false; }
   }
   async function askPermission() {
     if (asked || requestingPermission.current || !Capacitor.isNativePlatform()) return;
@@ -90,7 +90,7 @@ export function Ground({ theme, motion, setTheme, setMotion }: Appearance) {
       if (result === 'skipped') return;
       setPermission(result);
       setMessage(result === 'granted' ? 'Notifications are allowed.' : 'Notifications are off. You can allow them in Android app settings.');
-    } catch { setMessage('Could not check notification permission.'); }
+    } catch { setMessage('Couldn’t check notification permission.'); }
   }
   async function toggleNudge(key: string, checked: boolean) {
     if (nudgeSaving[key]) return;
@@ -107,7 +107,7 @@ export function Ground({ theme, motion, setTheme, setMotion }: Appearance) {
     <section className="card settings-group"><h2>Appearance</h2>
       <label>Theme <select value={theme} onChange={event => void setTheme(event.target.value)}><option value="system">System</option><option value="dark">Dark</option><option value="light">Light</option></select></label>
       <label>Motion <select value={motion} onChange={event => void setMotion(event.target.value)}><option value="system">System</option><option value="reduce">Reduced</option></select></label>
-      <label>Breath when you open NANDI <select value={opening} onChange={event => void saveOpeningMode(db, event.target.value as OpeningMode, Date.now()).then(() => setBreathNote(''), () => setBreathNote('Could not save that. Try again.'))}><option value="off">Off</option><option value="daily">Once a day</option><option value="every">Every open</option></select></label>
+      <label>Breath when you open NANDI <select value={opening} onChange={event => void saveOpeningMode(db, event.target.value as OpeningMode, Date.now()).then(() => setBreathNote(''), () => setBreathNote('Couldn’t save that. Try again.'))}><option value="off">Off</option><option value="daily">Once a day</option><option value="every">Every open</option></select></label>
       <p className="setting-help">Two rounds of the square breath before the first page. You can skip it anytime.</p>
       {breathNote && <p className="setting-help" role="alert">{breathNote}</p>}
       <label><input type="checkbox" checked={settings?.find(row => row.key === 'economy.soundOn')?.value === true} onChange={event => void save('economy.soundOn', event.target.checked)} /> Soft check-off sounds</label>
@@ -118,7 +118,7 @@ export function Ground({ theme, motion, setTheme, setMotion }: Appearance) {
     <section className="card settings-group"><h2 className="day-night-heading">Day and night</h2>
       {/* Spec 571 (one place): shutdown and bedtime live behind Grow › Calm & Sleep; this is the way there. */}
       <button type="button" className="secondary ui-list-row" data-testid="bedtime-link" onClick={() => go('grow/sleep')}>Shutdown and bedtime · Calm &amp; Sleep</button>
-      <label>Weekly rest day <select value={String(readRestPick(settings ?? [])?.weekday ?? '')} onChange={event => { void setRestWeekday(db, Number(event.target.value)).then(() => setMessage('Rest day saved. It counts from next week.'), () => setMessage('Could not save that setting.')); }}><option value="" disabled>Choose a day</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></label>
+      <label>Weekly rest day <select value={String(readRestPick(settings ?? [])?.weekday ?? '')} onChange={event => { void setRestWeekday(db, Number(event.target.value)).then(() => setMessage('Rest day saved. It counts from next week.'), () => setMessage('Couldn’t save that setting.')); }}><option value="" disabled>Choose a day</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="0">Sunday</option></select></label>
       {(() => { const pick = readRestPick(settings ?? []); if (!pick?.from || pick.from <= restWeek) return null; const current = readRestWeekday(settings ?? [], restWeek); return <p className="small">Your new rest day counts from next week. {current === undefined ? 'This week has no rest day.' : `This week keeps ${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][current]}.`}</p>; })()}
       <p>Shutdown nudge: {effectiveShutdown(shutdown, bedtime)}.</p>
       <label><input type="checkbox" checked={enabled(NUDGE_NIGHT_ON)} disabled={!!nudgeSaving[NUDGE_NIGHT_ON]} onChange={event => void toggleNudge(NUDGE_NIGHT_ON, event.target.checked)} /> Night deck nudge</label>

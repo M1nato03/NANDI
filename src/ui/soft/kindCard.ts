@@ -50,5 +50,5 @@ export async function kindCardPng(line: string, friend: SVGSVGElement | null, li
   context.fillText('sent with NANDI', 540, 980);
   context.font = '400 26px "DM Sans", sans-serif';
   context.fillText(link.replace(/^https?:\/\//, ''), 540, 1024);
-  return await new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not make the card')), 'image/png'));
+  return await new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Couldn’t make the card')), 'image/png'));
 }

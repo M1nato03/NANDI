@@ -67,11 +67,11 @@ export function Calm() {
   const userSounds = useLiveQuery(() => calmSoundDb.sounds.orderBy('addedAt').toArray(), [], [] as CalmSoundRow[]);
   // A setting that could not be saved says so (a11y audit C1); the screen keeps working.
   const [saveNote, setSaveNote] = useState('');
-  const saved = (write: Promise<unknown>) => void write.then(() => setSaveNote(''), () => setSaveNote('Could not save that setting. Try again.'));
+  const saved = (write: Promise<unknown>) => void write.then(() => setSaveNote(''), () => setSaveNote('Couldn’t save that setting. Try again.'));
   const setPrefs = (change: Partial<CalmPrefs>) => {
     setPending(current => ({ ...current, ...change }));
     void saveCalmSettings(db, { prefs: change }, stamp()).then(() => setSaveNote(''), () => {
-      setSaveNote('Could not save that setting. Try again.');
+      setSaveNote('Couldn’t save that setting. Try again.');
       setPending(current => Object.fromEntries(Object.entries(current).filter(([key]) => !(key in change))) as Partial<CalmPrefs>);
     });
   };
@@ -209,7 +209,7 @@ export function Calm() {
       await startCalmPlayback({ sitId: String(ran.startedAt), lengthMs: totalMs(ran.length), intervalMin: ran.interval, startBell: prefs.startBell, soundVolume: prefs.soundVolume, bellVolume: prefs.bellVolume,
         ...(preset ? { asset: `public/calm/${preset.file}` } : {}), ...(file ? { fileBase64: await blobBase64(file) } : {}) });
       setDone(null); setUnsaved(null); setNow(ran.startedAt); setTouchedAt(ran.startedAt); setRun(ran);
-    } catch { forgetCalmRun(); setSoundNote('Calm could not start its player. Try again.'); }
+    } catch { forgetCalmRun(); setSoundNote('Calm couldn’t start its player. Try again.'); }
   };
   const stop = () => {
     if (!run) return;
@@ -255,7 +255,7 @@ export function Calm() {
         {/* What is playing, so a quiet phone is not taken for a broken sound (item 213). */}
         {run.sound && <p className="calm-sound-name small">{run.sound}</p>}
         {total !== null && <div className="calm-progress" role="progressbar" aria-label="Time" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(elapsed / total * 100)}><span style={{ width: `${elapsed / total * 100}%` }} /></div>}
-      </> : unsaved ? <div className="calm-unsaved" role="alert"><p className="calm-phase">Your sit could not be saved.</p><button type="button" onClick={() => { finishing.current = true; record(unsaved.ran, unsaved.sat); }}>Try saving again</button></div>
+      </> : unsaved ? <div className="calm-unsaved" role="alert"><p className="calm-phase">Your sit couldn’t be saved.</p><button type="button" onClick={() => { finishing.current = true; record(unsaved.ran, unsaved.sat); }}>Try saving again</button></div>
         : <p className="calm-phase" role="status">{done !== null ? doneLine(done) : prefs.way === 'paced' && prefs.pattern === 'square' ? (holds ? 'In, hold, out, hold: 5\u00a0seconds each' : '5 in, 6 out, slow and easy') : WAYS.find(way => way.id === prefs.way)!.line(breath)}</p>}
     </div>
     {run ? <>
@@ -336,7 +336,7 @@ function SoundSheet({ row, onDone, onClose }: { row: CalmSoundRow; onDone: (remo
   const [name, setName] = useState(row.name);
   const [note, setNote] = useState('');
   const focusRef = useModalFocus<HTMLElement>(onClose);
-  const failed = () => setNote('Could not change your sound. Try again.');
+  const failed = () => setNote('Couldn’t change your sound. Try again.');
   return <div className="sheet-backdrop" onClick={onClose}><section ref={focusRef} tabIndex={-1} className="task-sheet" role="dialog" aria-modal="true" aria-label={`Your sound ${row.name}`} onClick={event => event.stopPropagation()}>
     <h2>Your sound</h2>
     <label>Name <input value={name} maxLength={24} onChange={event => setName(event.target.value)} /></label>

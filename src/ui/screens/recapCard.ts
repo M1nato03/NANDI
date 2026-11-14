@@ -167,5 +167,5 @@ export async function recapPng(card: ReceiptContent, logoSvg?: SVGSVGElement | n
   const logo = await svgLogo(logoSvg).catch(() => null);
   const canvas = document.createElement('canvas');
   renderRecapCard(canvas, card, logo);
-  return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Could not make recap image')), 'image/png'));
+  return new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('Couldn’t make recap image')), 'image/png'));
 }

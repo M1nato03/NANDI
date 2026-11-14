@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { findCopyIssues, findLossWords, findQuotedInterpolations, findStraightApostrophes, findStraightQuotes } from './copy-lint';
+import { findCopyIssues, findCouldNot, findLossWords, findQuotedInterpolations, findStraightApostrophes, findStraightQuotes } from './copy-lint';
 
 it('finds discouraged product phrases without regard to case', () => {
   expect(findCopyIssues('Addiction, FAIL, Lost, You Should, streak broken.')).toEqual([
@@ -41,4 +41,10 @@ it('S2: flags straight quotes around an interpolation in a template, not curly o
   expect(findQuotedInterpolations(`const a = ${tick}Noted: '\${title}' took\${tick};`).map(hit => hit.line)).toEqual([1]);
   expect(findQuotedInterpolations(`const a = ${tick}My card said "\${card}"\${tick};`).map(hit => hit.line)).toEqual([1]);
   expect(findQuotedInterpolations(`const a = ${tick}Noted: “\${title}” took\${tick};`)).toEqual([]);
+});
+
+it('P13: app copy says Couldn’t, not Could not', () => {
+  expect(findCouldNot('Could not save that. Try again.').map(hit => hit.phrase)).toEqual(['house form: Could not (Couldn’t)']);
+  expect(findCouldNot('This chapter could not be saved.').map(hit => hit.phrase)).toEqual(['house form: could not (Couldn’t)']);
+  expect(findCouldNot('Couldn’t save that. Try again.')).toEqual([]);
 });

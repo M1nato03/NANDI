@@ -30,7 +30,7 @@ export function RecapShare({ recap, link = false }: { recap: WeeklyRecapData; li
       url = URL.createObjectURL(image);
       setBlob(image);
       setPreview(url);
-    }).catch(() => { if (active) setMessage('Could not make the receipt image.'); });
+    }).catch(() => { if (active) setMessage('Couldn’t make the receipt image.'); });
     return () => { active = false; if (url) URL.revokeObjectURL(url); setPreview(''); setBlob(null); };
     // The card is fixed while this sheet is open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -45,7 +45,7 @@ export function RecapShare({ recap, link = false }: { recap: WeeklyRecapData; li
       const result = await shareFileNow(file(), weekShareText(receiptShareLines(card)), { title: "My week’s receipt", dialogTitle: 'Share my receipt' });
       setOpen(false);
       setMessage(result === 'shared' ? 'Receipt shared.' : result === 'downloaded' ? 'Image saved.' : shareNote(result));
-    } catch { setMessage('Could not share the receipt.'); }
+    } catch { setMessage('Couldn’t share the receipt.'); }
     finally { setBusy(false); }
   };
   const save = async () => {
@@ -56,7 +56,7 @@ export function RecapShare({ recap, link = false }: { recap: WeeklyRecapData; li
       setOpen(false);
       // On Android this is a file in Documents/NANDI, not a photo in the gallery, and the line says where it is.
       setMessage(result === 'saved' ? 'Saved in Documents.' : result === 'downloaded' ? 'Image saved.' : shareNote(result));
-    } catch { setMessage('Could not save the receipt.'); }
+    } catch { setMessage('Couldn’t save the receipt.'); }
     finally { setBusy(false); }
   };
   return <>

@@ -259,7 +259,7 @@ export function Mind({ entry }: { entry?: string }) {
     const seed = selection.packSeed ?? (selection.night ? nightPracticeSeed(today, selection.type) : PZ.hash(`${selection.daily ? 'daily' : 'practice'}:${today}:${selection.type}:${selection.diff}${selection.daily ? '' : `:${selection.attempt ?? 0}`}`));
     worker.onmessage = (event: MessageEvent<{ board?: PuzzleBoard | null; error?: string; daily?: boolean }>) => {
       if (!live) return;
-      if (event.data.error || !event.data.board) { setMessage(event.data.error ?? 'Could not build this board.'); setBusy(false); return; }
+      if (event.data.error || !event.data.board) { setMessage(event.data.error ?? 'Couldn’t build this board.'); setBusy(false); return; }
       const generated = event.data.board;
       // Spec 19 D: a friend's link to today's generated board opens the daily run itself (resumed if already solved).
       const asDaily = selection.daily || (event.data.daily === true && !puzzleRunsRef.current.some(row => row.type === generated.type && row.daily && row.dayKey === today && row.diff !== generated.diff && !row.deleted));
@@ -273,7 +273,7 @@ export function Mind({ entry }: { entry?: string }) {
         setSaveState('saved');
         setBest(await bestPuzzleMs(db, generated.type, generated.diff));
         setBusy(false);
-      }).catch(error => { setBusy(false); recordError('window', error); setMessage('Could not open the saved board.'); });
+      }).catch(error => { setBusy(false); recordError('window', error); setMessage('Couldn’t open the saved board.'); });
     };
     worker.onerror = event => { setBusy(false); setMessage(event.message); recordError('window', event.message); };
     worker.postMessage(selection.seedText ? { kind: 'shelf', day: today, type: selection.type, diff: selection.diff, seedText: selection.seedText }
@@ -381,7 +381,7 @@ export function Mind({ entry }: { entry?: string }) {
             const attempt = unfinished?.practiceAttempt ?? (matching.length ? Math.max(...matching.map(row => row.practiceAttempt ?? 0)) + 1 : 0);
             setSelection({ type, diff, daily: false, attempt });
           } else setSelection(dailySelection(featured.type, rows));
-        }).catch(error => { recordError('window', error); setMessage('Could not open today’s board.'); setBusy(false); });
+        }).catch(error => { recordError('window', error); setMessage('Couldn’t open today’s board.'); setBusy(false); });
       }
       else if (entry.startsWith('shelf/')) {
         // Spec 29: a shelf board. The weekday's featured type is the shared daily board; the others have their own
@@ -400,7 +400,7 @@ export function Mind({ entry }: { entry?: string }) {
             const index = open ? open.practiceAttempt! - SHELF_ATTEMPT : Math.min(SHELF_PER_DAY - 1, extras.length + 1);
             setSelection({ type, diff, daily: false, shelf: true, attempt: SHELF_ATTEMPT + index, seedText: shelfSeedText(today, type, diff, index) });
           } else setSelection(dailySelection(type, live));
-        }).catch(error => { recordError('window', error); setMessage('Could not open this board.'); setBusy(false); });
+        }).catch(error => { recordError('window', error); setMessage('Couldn’t open this board.'); setBusy(false); });
       }
       else if (entry === 'case') setCaseOpen(true);
       // Spec 571: Remember's "Practice people-reading deck" opens here and starts the practice round.

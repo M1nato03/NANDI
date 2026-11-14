@@ -34,7 +34,7 @@ export async function saveFileNow(file: File, isDay: () => Promise<boolean> = da
 /** A short status line after a tap; nothing when it was shared or closed. */
 export function shareNote(result: TextShareResult | FileShareResult): string {
   if (result === 'copied') return 'Copied. Paste it into a chat.';
-  if (result === 'failed') return 'Could not share it. Try again.';
+  if (result === 'failed') return 'Couldn’t share it. Try again.';
   if (result === 'downloaded') return 'Image saved.';
   if (result === 'night') return 'Sharing waits for the morning.';
   return '';

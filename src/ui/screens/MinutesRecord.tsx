@@ -23,8 +23,8 @@ export function MinutesRecord({ settings }: { settings: readonly SettingRow[] | 
   const off = settings?.find(row => row.key === PHONE_USAGE_KEYS.off && !row.deleted)?.value === true;
   if (!available || !settings || (!pickedApps(settings) && !off)) return null;
   const line = off ? 'Daily minutes record is off.' : allowed === false ? 'Daily minutes record paused: Usage access is off.' : 'Keeping a daily minutes record on this phone';
-  const stop = () => void stopPhoneUsage(db, Date.now()).then(() => { setConfirming(false); setNote('Record deleted. Nothing more is kept.'); }, () => setNote('Could not delete the record. Try again.'));
-  const resume = () => void resumePhoneUsage(db).then(() => setNote('A new record starts the next time you open NANDI.'), () => setNote('Could not turn it on. Try again.'));
+  const stop = () => void stopPhoneUsage(db, Date.now()).then(() => { setConfirming(false); setNote('Record deleted. Nothing more is kept.'); }, () => setNote('Couldn’t delete the record. Try again.'));
+  const resume = () => void resumePhoneUsage(db).then(() => setNote('A new record starts the next time you open NANDI.'), () => setNote('Couldn’t turn it on. Try again.'));
   return <section className="card settings-group minutes-record" aria-label="Daily minutes record">
     <p className="minutes-record-line">{line}</p>
     <details className="minutes-record-what"><summary>What’s kept</summary>

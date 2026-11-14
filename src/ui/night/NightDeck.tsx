@@ -86,7 +86,7 @@ export function NightDeck({ now, bedtime, board }: { now: number; bedtime: strin
   const [phoneMoveState, setPhoneMoveState] = useState(() => ({ day: today, swaps: rememberedSwaps.day === today ? rememberedSwaps.count : 0, done: false }));
   const phoneMove = phoneMoveState.day === today ? phoneMoveState : { day: today, swaps: rememberedSwaps.day === today ? rememberedSwaps.count : 0, done: false };
   const [message, setMessage] = useState('');
-  useEffect(() => { void createQuestRepo(db).ensureWeek(Date.now()).catch(() => setMessage('Side quests could not load.')); }, []);
+  useEffect(() => { void createQuestRepo(db).ensureWeek(Date.now()).catch(() => setMessage('Side quests couldn’t load.')); }, []);
   const settings = useLiveQuery(() => db.settings.toArray(), []) ?? [];
   const logs = useLiveQuery(() => db.dailyLog.toArray(), []) ?? [];
   // The check-in is filed under the night it closes (see recordLightsOut), so read that night's row.
@@ -142,7 +142,7 @@ export function NightDeck({ now, bedtime, board }: { now: number; bedtime: strin
   const checkIn = async () => {
     if (log?.lightsOutAt) return;
     const ok = await board.act((repos, at) => repos.recordLightsOut(at), 'Lights-out noted. Sleep well.');
-    if (!ok) setMessage('Could not save the check-in. Try again.');
+    if (!ok) setMessage('Couldn’t save the check-in. Try again.');
   };
   const chooseMove = () => {
     setPhoneMoveState({ ...phoneMove, done: true });

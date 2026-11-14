@@ -97,7 +97,7 @@ export function CaseScreen({
     ) => {
       if (!live) return;
       if (!event.data.mystery) {
-        setMessage(event.data.error ?? 'Could not build today’s case.');
+        setMessage(event.data.error ?? 'Couldn’t build today’s case.');
         return;
       }
       const generated = event.data.mystery;
@@ -116,12 +116,12 @@ export function CaseScreen({
         })
         .catch((error) => {
           recordError('window', error);
-          setMessage('Could not open today’s case.');
+          setMessage('Couldn’t open today’s case.');
         });
     };
     worker.onerror = (event) => {
       recordError('window', event.message);
-      setMessage('Could not build today’s case.');
+      setMessage('Couldn’t build today’s case.');
     };
     worker.postMessage({ kind: 'case', day, caseDiff: diff });
     return () => {
@@ -540,7 +540,7 @@ export function CaseScreen({
                 ? 'Saved.'
                 : saveState === 'saving'
                   ? 'Saving…'
-                  : 'Could not save. Try again.')}
+                  : 'Couldn’t save. Try again.')}
           </p>
         </>
       )}
