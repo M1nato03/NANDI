@@ -191,24 +191,6 @@ function NextMoveCard({ rows, capped, climb }: { rows: HomeRows; capped?: boolea
 }
 
 /**
- * Spec 571 stage 2: the home's rows (§0.2), moved as they are and in the same order, to the Courtyard: the useful-days
- * line, the week's real things, one next move, the ten-day extra-pick offer, the week's receipt and the crew bar.
- */
-export function HomeRows() {
-  const yatra = useYatra();
-  const rows = useHomeRows();
-  return <div className="home-rows notebook-home">
-    <header className="home-notes"><UsefulLine /><RealThingsLine /></header>
-    {rows && <NextMoveCard rows={rows} capped={yatra?.trek.jar.capped} climb={yatra?.trek.climb} />}
-    {rows && <MoreOfferCard picks={rows.picks} />}
-    {/* Spec 53: Sunday evening to Monday, the week's receipt; nothing on other days. */}
-    <WeekEndShare />
-    {/* Spec 55: the crew bar, only when this phone is in a crew. */}
-    <CrewBar />
-  </div>;
-}
-
-/**
  * Spec 571 §0.19 layout B: the Courtyard's bottom card with the same rows. Collapsed: the one next move. Opened: the
  * ten-day offer and the week's receipt, then This week (the useful days and the week's real things) and the crew bar,
  * which always close the sheet (spec 660's board goes above them later).
