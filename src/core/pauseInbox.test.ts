@@ -27,7 +27,8 @@ describe('spec 661: "Reply to someone" opens the inbox', () => {
     expect(inboxFor('com.facebook.katana', 'reply', ['com.facebook.katana', 'com.facebook.orca'], links)).toBeNull();
   });
   it('the shipped map is empty until the phone check, so every button stays "Open for N min"', () => {
-    expect(inboxFor('com.instagram.android', 'reply', ['com.instagram.android'])).toEqual(INBOX_LINKS['com.instagram.android'] ?? null);
+    // The phone-check commit replaces this with the exact "Opens the inbox" rows of inbox-check-<date>.txt.
+    expect(INBOX_LINKS).toEqual({});
   });
   it('every shipped link is one the check tries for that app, and its app and target are visible to NANDI (<queries>)', () => {
     for (const [packageName, link] of Object.entries(INBOX_LINKS)) {

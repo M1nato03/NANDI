@@ -2,6 +2,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 import { RULES } from '../core/rules.config';
 import type { LockEvent, UsageEvent } from '../core/plan/chhutti';
 import type { GuardEvent } from '../core/focusGuard';
+import { INBOX_LINKS, type InboxLink } from '../core/pauseInbox';
 
 type Status = { usageAllowed: boolean; overlayAllowed: boolean; pendingPackage: string; pendingReason?: string; pauseOffUntil?: number };
 type NightPausePlugin = {
@@ -14,7 +15,7 @@ type NightPausePlugin = {
   launcherApps(): Promise<{ apps: { packageName: string; label: string }[] }>;
   focusEvents(options: { from: number; to: number }): Promise<{ available: boolean; events?: { type: string; at: number; pkg?: string }[] }>;
   clearPending(): Promise<void>;
-  openApp(options: { packageName: string; snoozeMs: number }): Promise<void>;
+  openApp(options: { packageName: string; snoozeMs: number; uri?: string; target?: string }): Promise<{ opened?: string }>;
   windowEvents(options: { from: number; to: number; packages: string }): Promise<{ available: boolean; logStart?: number; events?: UsageEvent[]; lockSafe?: boolean }>;
   lockEvents(options: { since: number }): Promise<{ available: boolean; events?: LockEvent[] }>;
   installedApps(options: { packages: string }): Promise<{ installed: string[] }>;
@@ -27,7 +28,7 @@ const native = registerPlugin<NightPausePlugin>('NightPause');
  * app, the permissions, and a log of what NANDI asked the phone to do. Never set in the app itself.
  */
 const E2E_PAUSE = 'nandi.e2ePause';
-type FakePause = Partial<Status> & { did?: string[]; usage?: GuardEvent[] };
+type FakePause = Partial<Status> & { did?: string[]; usage?: GuardEvent[]; inboxLinks?: Record<string, InboxLink> };
 function fake(): FakePause | null {
   try { const raw = sessionStorage.getItem(E2E_PAUSE); return raw ? JSON.parse(raw) as FakePause : null; } catch { return null; }
 }
@@ -59,10 +60,13 @@ export async function clearNightPause(): Promise<void> {
   if (fake()) return fakeDid({ pendingPackage: '' }, 'clear');
   if (Capacitor.isNativePlatform()) await native.clearPending();
 }
-export async function openPausedApp(packageName: string, snoozeMs: number): Promise<void> {
-  if (fake()) return fakeDid({ pendingPackage: '' }, `open:${packageName}:${snoozeMs}`);
-  if (Capacitor.isNativePlatform()) await native.openApp({ packageName, snoozeMs });
+/** Spec 661: with `inbox` the phone opens that link inside its target app (falling back to the app itself). */
+export async function openPausedApp(packageName: string, snoozeMs: number, inbox?: InboxLink | null): Promise<void> {
+  if (fake()) return fakeDid({ pendingPackage: '' }, `open:${packageName}:${snoozeMs}${inbox ? `:${inbox.uri}${inbox.target ? `>${inbox.target}` : ''}` : ''}`);
+  if (Capacitor.isNativePlatform()) await native.openApp({ packageName, snoozeMs, ...(inbox ? { uri: inbox.uri, ...(inbox.target ? { target: inbox.target } : {}) } : {}) });
 }
+/** Spec 661: the checked inbox links (the e2e stand-in may seed its own, as the map ships empty until the phone check). */
+export const pauseInboxLinks = (): Readonly<Record<string, InboxLink>> => fake()?.inboxLinks ?? INBOX_LINKS;
 /** Spec 39: every app this phone can open, for "Add another app" (null on the web). */
 export async function readLauncherApps(): Promise<{ packageName: string; label: string }[] | null> {
   if (!Capacitor.isNativePlatform()) return null;

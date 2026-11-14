@@ -278,6 +278,27 @@ test('spec 54: "Open anyway" asks how long and why; the chosen time goes to the 
   await expect(page.locator('.you-reasons')).toHaveText('Your reasons this week: 1 just scrolling');
 });
 
+test('spec 661: "Reply to someone" opens a mapped app on its inbox with the same quiet time; an app with no link opens as today', async ({ page }) => {
+  await page.clock.install({ time: NOON });
+  await setUp(page);
+  // The checked map ships empty until Jenil's phone check; the stand-in seeds one link.
+  await page.evaluate(() => sessionStorage.setItem('nandi.e2ePause', JSON.stringify({ inboxLinks: { 'com.instagram.android': { uri: 'instagram://direct-inbox' } } })));
+  await phoneOpens(page);
+  await card(page).getByRole('button', { name: 'Open Instagram anyway' }).click();
+  await expect(card(page).getByRole('button', { name: 'Open for 10 min' })).toBeVisible();
+  await card(page).getByRole('group', { name: /^Why\?/ }).getByRole('button', { name: 'Reply to someone' }).click();
+  await card(page).getByRole('button', { name: 'Open messages for 10 min' }).click();
+  await expect(card(page)).toHaveCount(0);
+  expect((await did(page)).at(-1)).toBe('open:com.instagram.android:600000:instagram://direct-inbox');
+  await phoneOpens(page, 'com.google.android.youtube');
+  await card(page).getByRole('button', { name: 'Open YouTube anyway' }).click();
+  await card(page).getByRole('group', { name: /^Why\?/ }).getByRole('button', { name: 'Reply to someone' }).click();
+  await expect(card(page).getByRole('button', { name: /^Open messages/ })).toHaveCount(0);
+  await card(page).getByRole('button', { name: 'Open for 10 min' }).click();
+  await expect(card(page)).toHaveCount(0);
+  expect((await did(page)).at(-1)).toBe('open:com.google.android.youtube:600000');
+});
+
 test('spec 54: at 200% text the "Open anyway" taps scroll down to Back, and Back returns to the card', async ({ page }) => {
   await page.clock.install({ time: NOON });
   await setUp(page);

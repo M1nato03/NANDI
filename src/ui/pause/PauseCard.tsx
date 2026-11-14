@@ -4,9 +4,10 @@ import { db } from '../../data/db';
 import { RULES } from '../../core/rules.config';
 import { dayKey } from '../../core/time';
 import { actsToday, GRACE_CHOICES, PAUSE_ACTS, pauseAppLabel, pauseLine, readPauseCard } from '../../core/pauseCard';
+import { inboxFor, type InboxLink } from '../../core/pauseInbox';
 import { PAUSE_REASONS, type PauseReason } from '../../core/pauseReasons';
 import { recordPauseAttempt, recordPauseReason, type PauseOutcome } from '../../data/repos/pause';
-import { clearNightPause, openPausedApp } from '../../platform/nightPause';
+import { clearNightPause, openPausedApp, pauseInboxLinks } from '../../platform/nightPause';
 import { Mor } from '../cast/Cast';
 import { go } from '../shell/router';
 import { useModalFocus } from '../shell/useModalFocus';
@@ -78,7 +79,10 @@ export function PauseCard({ packageName, close, demo, demoAct }: { packageName: 
   // Spec 54: "Open anyway" asks two quiet things first: how long to stay quiet (the setup's time chosen), and why
   // (optional, private, counted only in You). The phone's quiet time is per open already (openPausedApp's snooze).
   const openAnyway = () => { setMessage(''); setStage({ kind: 'anyway', minutes: card.grace, why: null }); };
-  async function openFor(minutes: number, why: PauseReason | null) {
+  // Spec 661: "Reply to someone" opens the app's message inbox where a checked link exists (never one inside a picked
+  // app). The button's words and the open use the same link, read for the reason picked now.
+  const inbox = stage.kind === 'anyway' ? inboxFor(packageName, stage.why, card.packages, pauseInboxLinks()) : null;
+  async function openFor(minutes: number, why: PauseReason | null, link: InboxLink | null) {
     if (demo) { close(); return; }
     if (acting.current) return;
     acting.current = true;
@@ -87,7 +91,7 @@ export function PauseCard({ packageName, close, demo, demoAct }: { packageName: 
       const attempt = await recordPauseAttempt(db, packageName, 'opened_anyway', at);
       if (why) await recordPauseReason(db, attempt, why, at + 1);
     } catch { acting.current = false; setMessage('That didn’t work. You can leave NANDI normally.'); return; }
-    try { await openPausedApp(packageName, minutes * 60_000); } catch { /* the app can be opened from the phone as usual */ }
+    try { await openPausedApp(packageName, minutes * 60_000, link); } catch { /* the app can be opened from the phone as usual */ }
     close();
   }
   // Jenil 14 Nov: "Not now" stays in NANDI, on its home (the Courtyard), not the phone's home screen. The app was not
@@ -144,7 +148,7 @@ export function PauseCard({ packageName, close, demo, demoAct }: { packageName: 
         <div className="pause-picks pause-chips" role="group" aria-labelledby="pause-how-long">{GRACE_CHOICES.map(minutes => <button type="button" key={minutes} className="secondary" aria-pressed={stage.minutes === minutes} onClick={() => setStage({ ...stage, minutes })}>{minutes}&nbsp;min</button>)}</div>
         <p className="pause-plan-label" id="pause-why">Why? <span className="small">Only you see this. You can skip it.</span></p>
         <div className="pause-picks pause-chips" role="group" aria-labelledby="pause-why">{PAUSE_REASONS.map(reason => <button type="button" key={reason.id} className="secondary" aria-pressed={stage.why === reason.id} onClick={() => setStage({ ...stage, why: stage.why === reason.id ? null : reason.id })}>{reason.label}</button>)}</div>
-        <button type="button" className="pause-do" onClick={() => void openFor(stage.minutes, stage.why)}>Open for {stage.minutes}&nbsp;min</button>
+        <button type="button" className="pause-do" onClick={() => void openFor(stage.minutes, stage.why, inbox)}>{inbox ? 'Open messages' : 'Open'} for {stage.minutes}&nbsp;min</button>
         <button type="button" className="ink-link pause-link" onClick={() => setStage({ kind: 'card' })}>Back</button>
       </>}
       {stage.kind === 'done' && <>
