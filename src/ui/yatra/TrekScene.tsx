@@ -230,7 +230,8 @@ function Ground({ width, lift, spans }: { width: number; lift: (x: number) => nu
   return <>
     {/* P3 (a9, 575 review 4): Home's scene is 300 px tall and the ground 276, so the bottom strip is the front hills
         alone; where a hill dips below the ground's edge the pale sky showed (the "pale wedge" in the stream's end fade).
-        Under the front hills, the ground's own colours fill that strip; only those dips change. */}
+        Under the front hills, the ground's own colours fill that strip. The front hills are drawn at opacity .9 and .8
+        (trekKit.tsx RidgeTile), so the whole strip now sits over ground colour and shifts slightly; the dips change most. */}
     <svg className="trek-ground trek-ground-under" width={width} height="100%" aria-hidden="true"><rect x="0" y="270" width={width} height="60" fill="url(#trek-ground-zones)" /></svg>
     <svg className="trek-ground" width={width} height="276" aria-hidden="true">
     <defs><linearGradient id="trek-ground-zones" gradientUnits="userSpaceOnUse" x1="0" x2={width} y1="0" y2="0">
