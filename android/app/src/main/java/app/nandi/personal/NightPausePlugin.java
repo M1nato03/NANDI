@@ -581,15 +581,30 @@ public class NightPausePlugin extends Plugin {
         String packageName = call.getString("packageName", "");
         // The app's own launch intent (its launcher activity, explicit). A hand-built MAIN + LAUNCHER intent is implicit,
         // so Android adds CATEGORY_DEFAULT, which launcher activities rarely declare, and nothing opened (Jenil, build 102).
-        Intent launch = packageName.isEmpty() ? null : getContext().getPackageManager().getLaunchIntentForPackage(packageName);
+        PackageManager manager = getContext().getPackageManager();
+        Intent launch = packageName.isEmpty() ? null : manager.getLaunchIntentForPackage(packageName);
         if (launch == null) { call.reject("App is not installed"); return; }
         int snoozeMs = call.getInt("snoozeMs", 600000);
         // The quiet time is written before the launch, so the service never shows the card over the app it just opened.
         getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putString("suppressedPackage", packageName)
             .putLong("suppressUntil", System.currentTimeMillis() + Math.max(0, snoozeMs)).apply();
+        // Spec 661: "Reply to someone" opens the app's message inbox where a checked link exists. The link opens only
+        // inside its target app (setPackage: never a browser or another app); if nothing there takes it, or the start
+        // fails, the app opens as today. A link never makes the open fail.
+        String uri = call.getString("uri", "");
+        if (uri != null && !uri.isEmpty()) {
+            String target = call.getString("target", "");
+            Intent inbox = new Intent(Intent.ACTION_VIEW, Uri.parse(uri))
+                .setPackage(target == null || target.isEmpty() ? packageName : target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            try {
+                if (inbox.resolveActivity(manager) != null) { getContext().startActivity(inbox); call.resolve(opened("inbox")); return; }
+            } catch (android.content.ActivityNotFoundException | SecurityException error) { /* the app opens as today */ }
+        }
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        try { getContext().startActivity(launch); call.resolve(); }
+        try { getContext().startActivity(launch); call.resolve(opened("app")); }
         catch (android.content.ActivityNotFoundException error) { call.reject("App is not installed", error); }
     }
+
+    private static JSObject opened(String what) { JSObject result = new JSObject(); result.put("opened", what); return result; }
 }

@@ -202,7 +202,7 @@ public class NightPauseService extends Service {
         builder.setSmallIcon(R.mipmap.ic_launcher).setOngoing(true);
         if (prefs.getBoolean("focusActive", false)) {
             builder.setContentTitle("Focus: " + prefs.getString("focusTask", ""))
-                .setContentText("Instagram, YouTube and the like pause it. Other apps don't.")
+                .setContentText("Instagram, YouTube and the like pause it. Other apps don\u2019t.")
                 .setWhen(prefs.getLong("focusSince", System.currentTimeMillis()) - prefs.getLong("focusBeforeMs", 0)).setUsesChronometer(true).setShowWhen(true)
                 .setContentIntent(openApp(FOCUS_BACK_ID));
         } else if (prefs.getBoolean("pauseCard", false) && System.currentTimeMillis() >= prefs.getLong("pauseOffUntil", 0)) {
@@ -215,7 +215,8 @@ public class NightPauseService extends Service {
         } else if (prefs.getBoolean("pauseCard", false)) {
             builder.setContentTitle("Pause card is off for today").setContentText("It comes back tomorrow.").setContentIntent(openApp(43011));
         } else {
-            builder.setContentTitle("NANDI app pause is on").setContentText("You can turn it off in You > Settings > App pause.");
+            builder.setContentTitle("App pause is on").setContentText("You can turn it off in You > Settings > App pause.")
+                .setContentIntent(openApp(43011));
         }
         startForeground(43001, builder.build());
     }
