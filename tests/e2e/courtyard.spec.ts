@@ -91,4 +91,11 @@ test('every friend sleeps after bedtime', async ({ page }) => {
   await page.evaluate(() => { location.hash = '#courtyard/view/sleep'; });
   await expect(page.locator('.courtyard-screen .courtyard-caption')).toHaveText('The courtyard is asleep. See you in the morning.');
   for (const name of ['Nandi', 'Moti', 'Chiku', 'Kapi', 'Mor', 'Kachhua']) await expect(page.locator(`.courtyard-screen .courtyard [data-cast="${name}"]`)).toHaveAttribute('data-pose', 'rest');
+  // b2 14 Nov (P20): after the home, the friend's view keeps its two cards in the page, not as the home's fixed sheet
+  // stacked over each other (layoutB.css's sheet rule is scoped to the home).
+  const cards = page.locator('.courtyard-screen .courtyard-card');
+  await expect(cards).toHaveCount(2);
+  const boxes = await cards.evaluateAll(nodes => nodes.map(node => { const r = node.getBoundingClientRect(); return { position: getComputedStyle(node).position, top: r.top, bottom: r.bottom }; }));
+  for (const box of boxes) expect(box.position).not.toBe('fixed');
+  expect(boxes[0]!.bottom).toBeLessThanOrEqual(boxes[1]!.top);
 });

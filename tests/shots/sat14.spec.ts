@@ -352,3 +352,37 @@ for (const size of [100, 200] as const) {
     await page.context().close();
   });
 }
+
+// P20 point 2 (b2 14 Nov): the home's bottom sheet (.courtyard-card in layout B) and a friend's view, which also uses
+// .courtyard-card for its cards. Opened as a person does: the Courtyard first, then a friend. Light and dark, 100/200%.
+for (const theme of ['light', 'dark'] as const) for (const size of [100, 200] as const) {
+  test(`courtyard sheet and friend view, ${theme}, ${size}%`, async ({ browser }) => {
+    const t = theme === 'light' ? 'l' : 'd';
+    const page = await phone(browser, theme);
+    await put(page, 'ledger', corners(4));
+    await open(page, 'courtyard', '.courtyard-b');
+    if (size === 200) await textAt200(page);
+    const handle = page.locator('.courtyard-card-handle');
+    await expect(handle).toBeVisible();
+    if (await handle.getAttribute('aria-expanded') !== 'true') await handle.click();
+    await expect(handle).toHaveAttribute('aria-expanded', 'true');
+    await settle(page);
+    await snap(page, `sheet-${t}-${size}-home-open`);
+    await page.evaluate(() => { location.hash = 'courtyard/view/sleep'; });
+    await expect(page.getByRole('region', { name: 'Kachhua card' })).toBeVisible();
+    await page.waitForTimeout(400);
+    await settle(page);
+    const at = await page.evaluate(() => {
+      const box = (selector: string) => { const r = document.querySelector(selector)!.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom) }; };
+      const h1 = box('#main h1'), friend = box('section[aria-label="Kachhua card"]'), neem = box('section[aria-label="Neem tree"]');
+      return { h1, friend, neem, friendPosition: getComputedStyle(document.querySelector('section[aria-label="Kachhua card"]')!).position };
+    });
+    console.log(`friend view ${t} ${size}%: ${JSON.stringify(at)}`);
+    // The friend's cards sit in the page, one above the other, under the heading (not the home's fixed sheet).
+    expect(at.friendPosition).not.toBe('fixed');
+    expect(at.friend.top).toBeGreaterThanOrEqual(at.h1.bottom);
+    expect(at.friend.bottom).toBeLessThanOrEqual(at.neem.top);
+    await snap(page, `sheet-${t}-${size}-friend-view`, { full: true });
+    await page.context().close();
+  });
+}
