@@ -29,6 +29,7 @@ legacy/        original prototype code, kept for reference until fully ported
 ## Rules for working here
 - Write `src/core` logic test-first with Vitest, from the acceptance tests in the specs. Keep core free of framework code.
 - Screens: run Playwright at 390×844 and 360×800 in light and dark (and once offline). Look at the screenshots before calling a screen done. No horizontal scroll; tap targets ≥ 44 px; respect `prefers-reduced-motion` and the in-app motion toggle.
+- A hide that script sets after measuring (visibility or opacity, keyed by an attribute or class) also sets `transition-property: none` on the element and its children. The global reduced-motion rule turns every property change into a .01 ms transition, and a stalled one shows the hidden thing (P29, 14 Nov).
 - Entity rows use ULID `id`s; state rows use natural keys (see `01-architecture.md` §4). Every row carries `updatedAt`, `deleted` and `deviceId`. Days and due dates use `dayKey()` strings with the 4:00 am boundary.
 - Ledger entries use idempotent IDs (`kind:refId`). Never mutate or delete ledger rows.
 - Timers store absolute timestamps and recompute on `visibilitychange` and `pageshow`.
