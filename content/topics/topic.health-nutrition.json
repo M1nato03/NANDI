@@ -40,7 +40,7 @@
             "hookSourceRefs": [
               "protein"
             ],
-            "rule": "Milk, eggs, fish, meat, pulses and nuts carry protein. Cereals and pulses fill each other's gaps. Healthy adults need about 0.83 g per kg of body weight a day; teens, pregnant women and the ill need more.",
+            "rule": "Milk, eggs, fish, meat, pulses and nuts carry protein. Cereals and pulses fill each other’s gaps. Healthy adults need about 0.83 g per kg of body weight a day; teens, pregnant women and the ill need more.",
             "ruleSourceRefs": [
               "protein"
             ],
@@ -68,14 +68,14 @@
               },
               {
                 "id": "protein-foods-c4",
-                "text": "India's food guide sets a daily protein allowance of 0.83 g per kg of body weight for healthy adults, about 54 g for a 65 kg adult.",
+                "text": "India’s food guide sets a daily protein allowance of 0.83 g per kg of body weight for healthy adults, about 54 g for a 65 kg adult.",
                 "sourceRefs": [
                   "protein"
                 ]
               },
               {
                 "id": "protein-foods-c5",
-                "text": "India's food guide says cereals and pulses in a 3 to 1 ratio by raw weight meet the need for all essential amino acids.",
+                "text": "India’s food guide says cereals and pulses in a 3 to 1 ratio by raw weight meet the need for all essential amino acids.",
                 "sourceRefs": [
                   "protein"
                 ]
@@ -115,7 +115,7 @@
                     "id": "a",
                     "text": "Pulses, milk, nuts and seeds carry protein too.",
                     "correct": true,
-                    "feedback": "India's food guide lists pulses, milk, nuts and seeds as protein sources, so meat is one choice among many.",
+                    "feedback": "India’s food guide lists pulses, milk, nuts and seeds as protein sources, so meat is one choice among many.",
                     "sourceRefs": [
                       "protein"
                     ]
@@ -254,7 +254,7 @@
                 "sourceRefs": [
                   "protein"
                 ],
-                "stem": "Two thalis: roti with egg curry, and roti with aloo sabzi. Which one needs a pulse to fill the roti's gap?",
+                "stem": "Two thalis: roti with egg curry, and roti with aloo sabzi. Which one needs a pulse to fill the roti’s gap?",
                 "options": [
                   {
                     "id": "a",
@@ -269,7 +269,7 @@
                     "id": "b",
                     "text": "The roti with egg curry.",
                     "correct": false,
-                    "feedback": "Eggs already carry all nine building blocks, so the egg thali covers the roti's gap.",
+                    "feedback": "Eggs already carry all nine building blocks, so the egg thali covers the roti’s gap.",
                     "sourceRefs": [
                       "protein"
                     ],
@@ -304,7 +304,7 @@
                 "sourceRefs": [
                   "protein"
                 ],
-                "stem": "A hostel cook plans the day's protein for ten adults from the healthy-adult figure per kg. Two of them are pregnant. Why is that plan incomplete?",
+                "stem": "A hostel cook plans the day’s protein for ten adults from the healthy-adult figure per kg. Two of them are pregnant. Why is that plan incomplete?",
                 "options": [
                   {
                     "id": "a",
@@ -360,7 +360,7 @@
                     "id": "a",
                     "text": "About 0.83 g per kg.",
                     "correct": true,
-                    "feedback": "Right. India's food guide sets about 0.83 g per kg a day for healthy adults, whether or not they exercise.",
+                    "feedback": "Right. India’s food guide sets about 0.83 g per kg a day for healthy adults, whether or not they exercise.",
                     "sourceRefs": [
                       "protein"
                     ]
@@ -574,12 +574,12 @@
                 "example": {
                   "ask": "Tap the protein food on her plate.",
                   "parts": [
-                    "Meera's lunch is plain rice",
+                    "Meera’s lunch is plain rice",
                     "with a katori of rajma",
                     "and a little lemon pickle."
                   ],
                   "spot": "with a katori of rajma",
-                  "feedback": "Rajma is a pulse, and pulses are among the rich protein foods in India's food guide."
+                  "feedback": "Rajma is a pulse, and pulses are among the rich protein foods in India’s food guide."
                 },
                 "guided": [
                   {
@@ -611,7 +611,7 @@
               },
               {
                 "id": "protein-foods-s2",
-                "title": "Cereal and pulse fill each other's gaps",
+                "title": "Cereal and pulse fill each other’s gaps",
                 "claimId": "protein-foods-c2",
                 "sourceRefs": [
                   "protein"
@@ -621,7 +621,7 @@
                   "options": [
                     {
                       "id": "a",
-                      "text": "Each covers the other's gap.",
+                      "text": "Each covers the other’s gap.",
                       "correct": true,
                       "feedback": "Right. Rice brings a building block dal is short of, and dal brings one rice is short of."
                     },
@@ -629,7 +629,7 @@
                       "id": "b",
                       "text": "Rice blocks the protein in the dal.",
                       "correct": false,
-                      "feedback": "Rice does not block anything. The two foods add to each other's building blocks."
+                      "feedback": "Rice does not block anything. The two foods add to each other’s building blocks."
                     },
                     {
                       "id": "c",
@@ -829,7 +829,7 @@
               },
               {
                 "id": "free-sugars-c5",
-                "text": "India's food guide says sugar should give less than 5% of daily energy for adults, and counts jaggery and honey as sugars.",
+                "text": "India’s food guide says sugar should give less than 5% of daily energy for adults, and counts jaggery and honey as sugars.",
                 "sourceRefs": [
                   "icmr-sugar"
                 ]
@@ -851,7 +851,7 @@
                   "sugar",
                   "who-sugars"
                 ],
-                "stem": "In the hostel, Riya swaps a whole banana for a glass of banana juice labelled 'no added sugar'. Which one goes in her free-sugar count?",
+                "stem": "In the hostel, Riya swaps a whole banana for a glass of banana juice labelled ‘no added sugar’. Which one goes in her free-sugar count?",
                 "options": [
                   {
                     "id": "a",
@@ -957,7 +957,7 @@
                 "sourceRefs": [
                   "sugar"
                 ],
-                "stem": "A small eater's free sugar limit works out to about 40 g a day. Estimate how much energy they eat in a day.",
+                "stem": "A small eater’s free sugar limit works out to about 40 g a day. Estimate how much energy they eat in a day.",
                 "options": [
                   {
                     "id": "a",
@@ -1008,7 +1008,7 @@
                   "sugar",
                   "who-sugars"
                 ],
-                "stem": "A friend says, 'I had little sugar today, so I can eat sweets to reach my limit.' What is not quite right?",
+                "stem": "A friend says, ‘I had little sugar today, so I can eat sweets to reach my limit.’ What is not quite right?",
                 "options": [
                   {
                     "id": "a",
@@ -1070,7 +1070,7 @@
                     "id": "a",
                     "text": "The sugar added to sweeten it.",
                     "correct": true,
-                    "feedback": "Added sugar counts, while the milk's own sugar is left out. Drinks like this can hide a lot of it.",
+                    "feedback": "Added sugar counts, while the milk’s own sugar is left out. Drinks like this can hide a lot of it.",
                     "sourceRefs": [
                       "who-sugars",
                       "sugar"
@@ -1078,7 +1078,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "The milk's own sugar as well.",
+                    "text": "The milk’s own sugar as well.",
                     "correct": false,
                     "feedback": "The sugar that is naturally in milk is left out. The sugar added to sweeten the lassi counts.",
                     "sourceRefs": [
@@ -1457,7 +1457,7 @@
                     }
                   ]
                 },
-                "teach": "Free sugars should stay under a tenth of the day's energy, because more is linked to tooth decay and weight gain. On a 2,000 kcal day, that is about 50 g, or 12 teaspoons. Less is even better.",
+                "teach": "Free sugars should stay under a tenth of the day’s energy, because more is linked to tooth decay and weight gain. On a 2,000 kcal day, that is about 50 g, or 12 teaspoons. Less is even better.",
                 "visual": {
                   "kind": "scale",
                   "label": "Free sugar on a 2,000 kcal day",
@@ -1477,7 +1477,7 @@
                 "example": {
                   "ask": "Tap the part that goes past the limit.",
                   "parts": [
-                    "Neha's sweet chai, biscuits and cold drink",
+                    "Neha’s sweet chai, biscuits and cold drink",
                     "add up to about 60 g of free sugar,",
                     "which is past the 50 g mark for her day."
                   ],
@@ -1596,7 +1596,7 @@
                     ]
                   }
                 ],
-                "takeaway": "Drinks and sauces can hide much of a day's free sugar."
+                "takeaway": "Drinks and sauces can hide much of a day’s free sugar."
               }
             ]
           },
@@ -1643,7 +1643,7 @@
               },
               {
                 "id": "iron-and-anaemia-c4",
-                "text": "India's food guide says tannin in tea and coffee gets in the way of iron uptake, and keeps them an hour away from meals.",
+                "text": "India’s food guide says tannin in tea and coffee gets in the way of iron uptake, and keeps them an hour away from meals.",
                 "sourceRefs": [
                   "icmr-iron"
                 ]
@@ -1657,7 +1657,7 @@
               },
               {
                 "id": "iron-and-anaemia-c6",
-                "text": "India's nutrient guide (ICMR-NIN 2020) sets 19 mg of iron a day for adult men and 29 mg for adult women.",
+                "text": "India’s nutrient guide (ICMR-NIN 2020) sets 19 mg of iron a day for adult men and 29 mg for adult women.",
                 "sourceRefs": [
                   "icmr-rda"
                 ]
@@ -1744,7 +1744,7 @@
                 "sourceRefs": [
                   "icmr-rda"
                 ],
-                "stem": "Raj says his sister needs the same iron as him. India's nutrient guide sets 19 mg a day for men and 29 mg for women. Estimate how much more iron a day she needs.",
+                "stem": "Raj says his sister needs the same iron as him. India’s nutrient guide sets 19 mg a day for men and 29 mg for women. Estimate how much more iron a day she needs.",
                 "options": [
                   {
                     "id": "a",
@@ -2175,7 +2175,7 @@
                       "id": "c",
                       "text": "Makes bones hard.",
                       "correct": false,
-                      "feedback": "That is mainly calcium's job. Iron helps build haemoglobin, which carries oxygen."
+                      "feedback": "That is mainly calcium’s job. Iron helps build haemoglobin, which carries oxygen."
                     }
                   ]
                 },
@@ -2191,7 +2191,7 @@
                 "example": {
                   "ask": "Tap what iron helps the body make.",
                   "parts": [
-                    "The iron in Meena's rajma",
+                    "The iron in Meena’s rajma",
                     "helps her make haemoglobin,",
                     "which takes oxygen from her lungs to her legs."
                   ],
@@ -2343,7 +2343,7 @@
                     }
                   ]
                 },
-                "teach": "Low iron is the top food cause of anaemia, but low B12, malaria, heavy periods and thalassaemia can cause it too. So only a blood test can tell. Don't start iron tablets without one.",
+                "teach": "Low iron is the top food cause of anaemia, but low B12, malaria, heavy periods and thalassaemia can cause it too. So only a blood test can tell. Don’t start iron tablets without one.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -2401,7 +2401,7 @@
             "hookSourceRefs": [
               "label"
             ],
-            "rule": "Compare like foods on their per-100-g or per-100-ml lines. Ingredients run from most to least. Front-of-pack marketing claims like 'real fruit' can mislead, so the back label tells more.",
+            "rule": "Compare like foods on their per-100-g or per-100-ml lines. Ingredients run from most to least. Front-of-pack marketing claims like ‘real fruit’ can mislead, so the back label tells more.",
             "ruleSourceRefs": [
               "label",
               "icmr-label"
@@ -2425,7 +2425,7 @@
               },
               {
                 "id": "food-label-reading-c3",
-                "text": "India's food guide says front-of-pack claims can mislead. A 'real fruit' product may hold 10% fruit or less. A 'sugar free' food may carry sweeteners like maltitol, fat or white flour.",
+                "text": "India’s food guide says front-of-pack claims can mislead. A ‘real fruit’ product may hold 10% fruit or less. A ‘sugar free’ food may carry sweeteners like maltitol, fat or white flour.",
                 "sourceRefs": [
                   "icmr-label"
                 ]
@@ -2439,7 +2439,7 @@
               },
               {
                 "id": "food-label-reading-c5",
-                "text": "India's food guide says 'all natural' is often used loosely, so the ingredients on the back should be read to check the claim.",
+                "text": "India’s food guide says ‘all natural’ is often used loosely, so the ingredients on the back should be read to check the claim.",
                 "sourceRefs": [
                   "icmr-label"
                 ]
@@ -2459,7 +2459,7 @@
                 "sourceRefs": [
                   "icmr-label"
                 ],
-                "stem": "A friend says a snack is light because the label shows 'only 80 kcal per serving'. What is missing?",
+                "stem": "A friend says a snack is light because the label shows ‘only 80 kcal per serving’. What is missing?",
                 "options": [
                   {
                     "id": "a",
@@ -2590,7 +2590,7 @@
                     "id": "c",
                     "text": "Fifth place means less salt in every case.",
                     "correct": false,
-                    "feedback": "Fifth place only ranks salt against B's other items. Per 100 g compares packs.",
+                    "feedback": "Fifth place only ranks salt against B’s other items. Per 100 g compares packs.",
                     "sourceRefs": [
                       "label",
                       "icmr-label"
@@ -2676,22 +2676,22 @@
                 "sourceRefs": [
                   "icmr-label"
                 ],
-                "stem": "At the school canteen, a chips pack shouts 'all natural' in big letters. What is the sensible next step?",
+                "stem": "At the school canteen, a chips pack shouts ‘all natural’ in big letters. What is the sensible next step?",
                 "options": [
                   {
                     "id": "a",
                     "text": "Read the ingredients on the back.",
                     "correct": true,
-                    "feedback": "'Natural' is often used loosely to sell, so the back label shows what is really inside.",
+                    "feedback": "‘Natural’ is often used loosely to sell, so the back label shows what is really inside.",
                     "sourceRefs": [
                       "icmr-label"
                     ]
                   },
                   {
                     "id": "b",
-                    "text": "Trust it, since 'natural' is a strict rule.",
+                    "text": "Trust it, since ‘natural’ is a strict rule.",
                     "correct": false,
-                    "feedback": "India's food guide says 'natural' is used loosely. The ingredients tell you more.",
+                    "feedback": "India’s food guide says ‘natural’ is used loosely. The ingredients tell you more.",
                     "misconceptionIds": [
                       "food-label-reading-m3"
                     ],
@@ -2726,7 +2726,7 @@
                 "sourceRefs": [
                   "icmr-label"
                 ],
-                "stem": "In the college canteen, Meera sees a 'sugar free' cookie with 480 kcal per 100 g and a regular one with 490 kcal per 100 g. What will swapping save her?",
+                "stem": "In the college canteen, Meera sees a ‘sugar free’ cookie with 480 kcal per 100 g and a regular one with 490 kcal per 100 g. What will swapping save her?",
                 "options": [
                   {
                     "id": "a",
@@ -2914,7 +2914,7 @@
                     }
                   ]
                 },
-                "teach": "Each brand picks its own serving size, so per-serving numbers can't be compared fairly. The per 100 g or per 100 ml line puts every pack on the same base. A pack may hold several servings.",
+                "teach": "Each brand picks its own serving size, so per-serving numbers can’t be compared fairly. The per 100 g or per 100 ml line puts every pack on the same base. A pack may hold several servings.",
                 "visual": {
                   "kind": "compare",
                   "left": {
@@ -2949,7 +2949,7 @@
                         "id": "a",
                         "text": "Each brand sets its own serving.",
                         "correct": true,
-                        "feedback": "Right. One brand's serving may be far bigger or smaller than another's."
+                        "feedback": "Right. One brand’s serving may be far bigger or smaller than another’s."
                       },
                       {
                         "id": "b",
@@ -2993,7 +2993,7 @@
                     },
                     {
                       "id": "c",
-                      "text": "You can't tell from a list.",
+                      "text": "You can’t tell from a list.",
                       "correct": false,
                       "feedback": "You can. Ingredients run from the most to the least."
                     }
@@ -3055,13 +3055,13 @@
                   "icmr-label"
                 ],
                 "hook": {
-                  "stem": "A drink pack says 'made with real fruit'. How much fruit can that mean?",
+                  "stem": "A drink pack says ‘made with real fruit’. How much fruit can that mean?",
                   "options": [
                     {
                       "id": "a",
                       "text": "10% fruit, or even less.",
                       "correct": true,
-                      "feedback": "Right. India's food guide says a 'real fruit' claim can sit on a drink with 10% fruit or less."
+                      "feedback": "Right. India’s food guide says a ‘real fruit’ claim can sit on a drink with 10% fruit or less."
                     },
                     {
                       "id": "b",
@@ -3077,14 +3077,14 @@
                     }
                   ]
                 },
-                "teach": "The front of a pack is there to sell, so read the back. A 'real fruit' drink can hold 10% fruit or less, and 'sugar free' snacks can still carry sweeteners like maltitol, fat or white flour.",
+                "teach": "The front of a pack is there to sell, so read the back. A ‘real fruit’ drink can hold 10% fruit or less, and ‘sugar free’ snacks can still carry sweeteners like maltitol, fat or white flour.",
                 "visual": {
                   "kind": "compare",
                   "left": {
                     "title": "Front of pack",
                     "lines": [
-                      "'Real fruit'",
-                      "'Sugar free'"
+                      "‘Real fruit’",
+                      "‘Sugar free’"
                     ]
                   },
                   "right": {
@@ -3098,7 +3098,7 @@
                 "example": {
                   "ask": "Tap the line that tells the truth.",
                   "parts": [
-                    "The front says 'made with real mango',",
+                    "The front says ‘made with real mango’,",
                     "the back lists water, sugar, then 10% mango pulp,",
                     "and the picture shows a whole mango."
                   ],
@@ -3107,7 +3107,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "A 'sugar free' cookie lists maltitol near the top. What does that tell you?",
+                    "stem": "A ‘sugar free’ cookie lists maltitol near the top. What does that tell you?",
                     "hint": "Recall what the card said about hidden extras.",
                     "options": [
                       {
@@ -3161,7 +3161,7 @@
             "claims": [
               {
                 "id": "hydration-cues-c1",
-                "text": "India's food guide says a healthy person needs about eight glasses, or 2 litres, of water a day, other drinks included. The body loses water through sweat, pee and stool.",
+                "text": "India’s food guide says a healthy person needs about eight glasses, or 2 litres, of water a day, other drinks included. The body loses water through sweat, pee and stool.",
                 "sourceRefs": [
                   "icmr-water"
                 ]
@@ -3191,7 +3191,7 @@
               },
               {
                 "id": "hydration-cues-c5",
-                "text": "On hot days, India's food guide likes buttermilk, coconut water or lemon water. But it says those with some kidney or heart problems should not drink coconut water.",
+                "text": "On hot days, India’s food guide likes buttermilk, coconut water or lemon water. But it says those with some kidney or heart problems should not drink coconut water.",
                 "sourceRefs": [
                   "icmr-water"
                 ]
@@ -3427,7 +3427,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "Follow his doctor's fluid limit.",
+                    "text": "Follow his doctor’s fluid limit.",
                     "correct": true,
                     "feedback": "A limit set by his doctor comes first, even on hot days, because his heart condition changes what is safe.",
                     "sourceRefs": [
@@ -3436,9 +3436,9 @@
                   },
                   {
                     "id": "b",
-                    "text": "Drink double, since heat raises everyone's need.",
+                    "text": "Drink double, since heat raises everyone’s need.",
                     "correct": false,
-                    "feedback": "Heat raises the need for most people, but a doctor's fluid limit is set for his heart, so it comes first.",
+                    "feedback": "Heat raises the need for most people, but a doctor’s fluid limit is set for his heart, so it comes first.",
                     "misconceptionIds": [
                       "hydration-cues-m3"
                     ],
@@ -3450,7 +3450,7 @@
                     "id": "c",
                     "text": "Switch to plenty of coconut water instead.",
                     "correct": false,
-                    "feedback": "India's food guide warns that people with some heart or kidney problems should avoid coconut water.",
+                    "feedback": "India’s food guide warns that people with some heart or kidney problems should avoid coconut water.",
                     "sourceRefs": [
                       "icmr-water"
                     ],
@@ -3640,7 +3640,7 @@
                   "icmr-water"
                 ],
                 "hook": {
-                  "stem": "What counts towards your day's fluid?",
+                  "stem": "What counts towards your day’s fluid?",
                   "options": [
                     {
                       "id": "a",
@@ -3694,7 +3694,7 @@
                         "id": "a",
                         "text": "Milk counts towards her fluid, like water.",
                         "correct": true,
-                        "feedback": "Right. Milk, like water and lower-sugar tea, adds to the day's fluid."
+                        "feedback": "Right. Milk, like water and lower-sugar tea, adds to the day’s fluid."
                       },
                       {
                         "id": "b",
@@ -3706,7 +3706,7 @@
                         "id": "c",
                         "text": "Milk is a food, so it does not count as fluid.",
                         "correct": false,
-                        "feedback": "Milk is mostly water. Like water and lower-sugar tea, it adds to the day's fluid."
+                        "feedback": "Milk is mostly water. Like water and lower-sugar tea, it adds to the day’s fluid."
                       }
                     ]
                   }
@@ -3892,7 +3892,7 @@
             "id": "sleep-health",
             "title": "Sleep and recovery",
             "prerequisites": [],
-            "hook": "Sleep is active: the brain stores the day's learning while the body carries out repair.",
+            "hook": "Sleep is active: the brain stores the day’s learning while the body carries out repair.",
             "hookSourceRefs": [
               "sleep",
               "cdc-sleep"
@@ -3974,7 +3974,7 @@
                     "id": "a",
                     "text": "Harder to focus and recall what she studied.",
                     "correct": true,
-                    "feedback": "Short sleep makes it hard to focus, and sleep is when the brain stores the day's learning.",
+                    "feedback": "Short sleep makes it hard to focus, and sleep is when the brain stores the day’s learning.",
                     "sourceRefs": [
                       "sleep"
                     ]
@@ -4057,7 +4057,7 @@
                 "sourceRefs": [
                   "sleep"
                 ],
-                "stem": "Riya's train leaves at dawn, so she cuts the last two hours off her night. Which sleep does she lose most of?",
+                "stem": "Riya’s train leaves at dawn, so she cuts the last two hours off her night. Which sleep does she lose most of?",
                 "options": [
                   {
                     "id": "a",
@@ -4189,7 +4189,7 @@
                   "sleep",
                   "cdc-sleep"
                 ],
-                "stem": "Scrolling in bed pushes Sam's sleep from 11 pm to 12:30 am, and his alarm stays the same. Estimate the sleep he loses over a five-day college week.",
+                "stem": "Scrolling in bed pushes Sam’s sleep from 11 pm to 12:30 am, and his alarm stays the same. Estimate the sleep he loses over a five-day college week.",
                 "options": [
                   {
                     "id": "a",
@@ -4348,17 +4348,17 @@
                   "cdc-sleep"
                 ],
                 "hook": {
-                  "stem": "What does a good night's sleep do for the day's learning?",
+                  "stem": "What does a good night’s sleep do for the day’s learning?",
                   "options": [
                     {
                       "id": "a",
                       "text": "Helps store it as memory.",
                       "correct": true,
-                      "feedback": "Right. Sleep helps turn the day's learning into long-term memory."
+                      "feedback": "Right. Sleep helps turn the day’s learning into long-term memory."
                     },
                     {
                       "id": "b",
-                      "text": "Wipes the day's lessons from the brain.",
+                      "text": "Wipes the day’s lessons from the brain.",
                       "correct": false,
                       "feedback": "Sleep does the opposite. It helps the brain keep what you learned."
                     },
@@ -4370,7 +4370,7 @@
                     }
                   ]
                 },
-                "teach": "Sleep is when the brain stores the day's learning and the body repairs itself, so short nights cost you. Adults need 7 or more hours, and losing even one hour can blur focus.",
+                "teach": "Sleep is when the brain stores the day’s learning and the body repairs itself, so short nights cost you. Adults need 7 or more hours, and losing even one hour can blur focus.",
                 "visual": {
                   "kind": "scale",
                   "label": "Hours of sleep a night (adults)",
@@ -4464,7 +4464,7 @@
                 "example": {
                   "ask": "Tap how long one cycle lasts.",
                   "parts": [
-                    "Through the night, Zoya's sleep repeats",
+                    "Through the night, Zoya’s sleep repeats",
                     "in cycles of about 90 minutes each,",
                     "about five times before her alarm."
                   ],
@@ -4647,7 +4647,7 @@
               },
               {
                 "id": "exercise-heart-c6",
-                "text": "India's food guide says to raise effort slowly. See a doctor first after a long break or with a long-term illness. Stop and rest for breathlessness, pain, nausea or headache.",
+                "text": "India’s food guide says to raise effort slowly. See a doctor first after a long break or with a long-term illness. Stop and rest for breathlessness, pain, nausea or headache.",
                 "sourceRefs": [
                   "icmr-activity"
                 ]
@@ -4925,13 +4925,13 @@
                 "sourceRefs": [
                   "icmr-activity"
                 ],
-                "stem": "Arjun's uncle has not exercised for years and has high blood pressure. He wants to start with daily hill runs. What fits better?",
+                "stem": "Arjun’s uncle has not exercised for years and has high blood pressure. He wants to start with daily hill runs. What fits better?",
                 "options": [
                   {
                     "id": "a",
                     "text": "See a doctor first, then build up from walks.",
                     "correct": true,
-                    "feedback": "After a long inactive spell, or with a long-term illness, a doctor's check comes first, and effort should rise slowly.",
+                    "feedback": "After a long inactive spell, or with a long-term illness, a doctor’s check comes first, and effort should rise slowly.",
                     "sourceRefs": [
                       "icmr-activity"
                     ]
@@ -4940,7 +4940,7 @@
                     "id": "b",
                     "text": "Start with hill runs to save time.",
                     "correct": false,
-                    "feedback": "Starting hard after years off is risky. Effort should rise slowly, after a doctor's check.",
+                    "feedback": "Starting hard after years off is risky. Effort should rise slowly, after a doctor’s check.",
                     "misconceptionIds": [
                       "exercise-heart-m3"
                     ],
@@ -4952,7 +4952,7 @@
                     "id": "c",
                     "text": "Do the hill runs, but just at weekends.",
                     "correct": false,
-                    "feedback": "Fewer hard runs still start too hard. A doctor's check and a slow build-up come first.",
+                    "feedback": "Fewer hard runs still start too hard. A doctor’s check and a slow build-up come first.",
                     "sourceRefs": [
                       "icmr-activity"
                     ],
@@ -4984,7 +4984,7 @@
               {
                 "id": "exercise-heart-m3",
                 "name": "Start hard to save time",
-                "correction": "Effort should rise slowly, with a doctor's check first after a long break or with an illness.",
+                "correction": "Effort should rise slowly, with a doctor’s check first after a long break or with an illness.",
                 "sourceRefs": [
                   "icmr-activity"
                 ]
@@ -5258,7 +5258,7 @@
                         "id": "a",
                         "text": "A friendly game of badminton.",
                         "correct": true,
-                        "feedback": "Yes. India's food guide lists badminton as moderate activity."
+                        "feedback": "Yes. India’s food guide lists badminton as moderate activity."
                       },
                       {
                         "id": "b",
@@ -5369,7 +5369,7 @@
             "id": "fad-diet-claims",
             "title": "Fad diet claims",
             "prerequisites": [],
-            "hook": "A juice 'detox' promises 5 kg off in a week. Slow loss of about half a kilo a week is safer, and no single food covers every need.",
+            "hook": "A juice ‘detox’ promises 5 kg off in a week. Slow loss of about half a kilo a week is safer, and no single food covers every need.",
             "hookSourceRefs": [
               "variety",
               "nccih-detox"
@@ -5403,14 +5403,14 @@
               },
               {
                 "id": "fad-diet-claims-c4",
-                "text": "India's food guide says weight loss should be slow. About half a kilogram a week is called safe. Rapid weight-loss plans and diet drugs should be avoided.",
+                "text": "India’s food guide says weight loss should be slow. About half a kilogram a week is called safe. Rapid weight-loss plans and diet drugs should be avoided.",
                 "sourceRefs": [
                   "variety"
                 ]
               },
               {
                 "id": "fad-diet-claims-c5",
-                "text": "In India's food guide plate, vegetables, fruits, greens, roots and tubers make up about half the plate.",
+                "text": "In India’s food guide plate, vegetables, fruits, greens, roots and tubers make up about half the plate.",
                 "sourceRefs": [
                   "variety"
                 ]
@@ -5435,7 +5435,7 @@
                 "sourceRefs": [
                   "who-diet"
                 ],
-                "stem": "Unlike a fad diet that drops vegetables, your family of four plans the day's shopping with at least 400 g of fruit and vegetables each. Estimate the total.",
+                "stem": "Unlike a fad diet that drops vegetables, your family of four plans the day’s shopping with at least 400 g of fruit and vegetables each. Estimate the total.",
                 "options": [
                   {
                     "id": "a",
@@ -5450,7 +5450,7 @@
                     "id": "b",
                     "text": "About 400 g.",
                     "correct": false,
-                    "feedback": "That is one person's share. Four people need four times as much, about 1.6 kg.",
+                    "feedback": "That is one person’s share. Four people need four times as much, about 1.6 kg.",
                     "sourceRefs": [
                       "who-diet"
                     ]
@@ -5491,7 +5491,7 @@
                     "id": "a",
                     "text": "No single food, milk included, has every nutrient.",
                     "correct": true,
-                    "feedback": "Milk is rich in many nutrients, but India's food guide notes it is not a source of iron. A mix of groups is needed.",
+                    "feedback": "Milk is rich in many nutrients, but India’s food guide notes it is not a source of iron. A mix of groups is needed.",
                     "sourceRefs": [
                       "variety"
                     ]
@@ -5585,7 +5585,7 @@
                 "sourceRefs": [
                   "nccih-detox"
                 ],
-                "stem": "During exam week, Kunal plans two no-food 'cleanse' days to feel light. What risk does he take?",
+                "stem": "During exam week, Kunal plans two no-food ‘cleanse’ days to feel light. What risk does he take?",
                 "options": [
                   {
                     "id": "a",
@@ -5664,7 +5664,7 @@
                     "id": "c",
                     "text": "None; overnight loss is the better pace.",
                     "correct": false,
-                    "feedback": "India's food guide calls for slow weight loss. The overnight claim is a red flag.",
+                    "feedback": "India’s food guide calls for slow weight loss. The overnight claim is a red flag.",
                     "sourceRefs": [
                       "variety",
                       "nccih-detox"
@@ -5772,7 +5772,7 @@
               },
               {
                 "id": "nccih-detox",
-                "title": "\"Detoxes\" and \"Cleanses\": What You Need To Know",
+                "title": "“Detoxes” and “Cleanses”: What You Need To Know",
                 "publisher": "National Center for Complementary and Integrative Health, NIH",
                 "year": 2025,
                 "url": "https://www.nccih.nih.gov/health/detoxes-and-cleanses-what-you-need-to-know",
@@ -5849,7 +5849,7 @@
                   "who-diet"
                 ],
                 "hook": {
-                  "stem": "An ad says one 'superfood' powder gives every nutrient you need. What fits better?",
+                  "stem": "An ad says one ‘superfood’ powder gives every nutrient you need. What fits better?",
                   "options": [
                     {
                       "id": "a",
@@ -5875,7 +5875,7 @@
                 "visual": {
                   "kind": "compare",
                   "left": {
-                    "title": "One 'magic' food",
+                    "title": "One ‘magic’ food",
                     "lines": [
                       "Misses many nutrients"
                     ]
@@ -5901,7 +5901,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "About how much of a day's plate should be vegetables and fruit?",
+                    "stem": "About how much of a day’s plate should be vegetables and fruit?",
                     "hint": "Picture the biggest part of the plate.",
                     "options": [
                       {
@@ -5935,7 +5935,7 @@
                   "nccih-detox"
                 ],
                 "hook": {
-                  "stem": "A 3-day juice 'detox' promises quick weight loss. What usually happens?",
+                  "stem": "A 3-day juice ‘detox’ promises quick weight loss. What usually happens?",
                   "options": [
                     {
                       "id": "a",
@@ -6057,10 +6057,10 @@
                   "ask": "Tap the red flag.",
                   "parts": [
                     "The poster shows a smiling model,",
-                    "promises 'lose 8 kg in 7 days',",
+                    "promises ‘lose 8 kg in 7 days’,",
                     "and sells a tea that costs ₹999."
                   ],
-                  "spot": "promises 'lose 8 kg in 7 days',",
+                  "spot": "promises ‘lose 8 kg in 7 days’,",
                   "feedback": "Eight kilos in a week is far beyond the half kilo a week that is called safe."
                 },
                 "guided": [

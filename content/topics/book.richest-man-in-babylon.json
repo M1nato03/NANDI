@@ -4,7 +4,7 @@
   "schema": 1,
   "minAppVersion": "0.1.0",
   "title": "The Richest Man in Babylon",
-  "description": "Fifteen ideas from Clason's Babylon parables, read with care in daily Indian money life.",
+  "description": "Fifteen ideas from Clason’s Babylon parables, read with care in daily Indian money life.",
   "author": "codex",
   "createdAt": "2026-10-27T00:00:00.000Z",
   "kind": "topic",
@@ -38,7 +38,7 @@
             "prerequisites": [],
             "hook": "Salary lands, then bills arrive. Arkad asks what stays with the earner. What if the bills leave no room?",
             "hookSourceRefs": ["clason", "saving"],
-            "rule": "Arkad's first cure is to set aside one coin in ten. That is a story rule, not a rate that fits all homes. Food, rent, and debt can use up the pay.",
+            "rule": "Arkad’s first cure is to set aside one coin in ten. That is a story rule, not a rate that fits all homes. Food, rent, and debt can use up the pay.",
             "ruleSourceRefs": ["clason", "saving"],
             "claims": [
               {
@@ -67,7 +67,7 @@
                 "conceptId": "babylon-keep",
                 "step": "babylon-keep-s1",
                 "job": "transfer",
-                "stem": "At a Delhi office, pay arrives by bank transfer. What part of Arkad's tale can the worker test?",
+                "stem": "At a Delhi office, pay arrives by bank transfer. What part of Arkad’s tale can the worker test?",
                 "difficultySeed": 1,
                 "misconceptionTags": ["babylon-keep-m1"],
                 "sourceRefs": ["clason"],
@@ -166,7 +166,7 @@
                   {
                     "id": "b",
                     "text": "The shop can owe rent to keep one tenth.",
-                    "feedback": "The story's rule does not make rent or repair costs go away.",
+                    "feedback": "The story’s rule does not make rent or repair costs go away.",
                     "correct": false,
                     "misconceptionIds": ["babylon-keep-m2"],
                     "sourceRefs": ["saving"]
@@ -194,7 +194,7 @@
                   {
                     "id": "b",
                     "text": "A low rate shows poor character.",
-                    "feedback": "That turns a cash limit into blame and ignores the study's findings.",
+                    "feedback": "That turns a cash limit into blame and ignores the study’s findings.",
                     "correct": false,
                     "misconceptionIds": ["babylon-keep-m2"],
                     "sourceRefs": ["saving"]
@@ -309,7 +309,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "A worker notes cash left after pay day. What is the tale's key question?",
+                    "stem": "A worker notes cash left after pay day. What is the tale’s key question?",
                     "hint": "Think of the end of the month.",
                     "options": [
                       {
@@ -351,7 +351,7 @@
                     }
                   ]
                 },
-                "teach": "A cash cushion can help because a surprise bill needs money at once. The sum that can stay aside depends on the home's bills.",
+                "teach": "A cash cushion can help because a surprise bill needs money at once. The sum that can stay aside depends on the home’s bills.",
                 "visual": {
                   "kind": "flow",
                   "nodes": ["Small spare sum", "Cash cushion", "Sudden bill"]
@@ -410,7 +410,7 @@
                     }
                   ]
                 },
-                "teach": "Arkad's rule is one tenth. It is too broad because low pay and fixed bills can block saving.",
+                "teach": "Arkad’s rule is one tenth. It is too broad because low pay and fixed bills can block saving.",
                 "visual": {
                   "kind": "compare",
                   "left": { "title": "Tale", "lines": ["One tenth"] },
@@ -449,7 +449,7 @@
                 "takeaway": "A saving rate is not a moral grade."
               }
             ],
-            "askLine": "If a bill eats most of a month's pay, what could still count as a useful first step?",
+            "askLine": "If a bill eats most of a month’s pay, what could still count as a useful first step?",
             "recall": {
               "pieces": [
                 "See what stays,",
@@ -486,7 +486,7 @@
                 }
               ],
               "newDay": {
-                "caption": "New day: a repair bill uses much of this month's spare cash.",
+                "caption": "New day: a repair bill uses much of this month’s spare cash.",
                 "prop": "book",
                 "question": "Will Chiku allow the kept share to change?"
               },
@@ -529,7 +529,7 @@
             "prerequisites": ["babylon-keep"],
             "hook": "A UPI log shows tea, bus fare, rent, and a clinic bill. Which costs can move, and which cannot?",
             "hookSourceRefs": ["clason", "saving"],
-            "rule": "Arkad's second cure sorts needs from wants. A budget can show choices, but low pay and high fixed costs leave less room than the tale suggests.",
+            "rule": "Arkad’s second cure sorts needs from wants. A budget can show choices, but low pay and high fixed costs leave less room than the tale suggests.",
             "ruleSourceRefs": ["clason", "saving"],
             "claims": [
               {
@@ -642,7 +642,7 @@
                 "conceptId": "babylon-budget",
                 "step": "babylon-budget-s2",
                 "job": "edge",
-                "stem": "A worker's rent and care bills rise. Which budget note is fair?",
+                "stem": "A worker’s rent and care bills rise. Which budget note is fair?",
                 "difficultySeed": 2,
                 "misconceptionTags": ["babylon-budget-m2"],
                 "sourceRefs": ["saving"],
@@ -840,7 +840,7 @@
                     },
                     {
                       "id": "b",
-                      "text": "Next year's pay.",
+                      "text": "Next year’s pay.",
                       "correct": false,
                       "feedback": "The list cannot show a sure future."
                     }
@@ -924,7 +924,7 @@
                 "guided": [
                   {
                     "stem": "A clinic bill takes the spare cash. What is a fair reading?",
-                    "hint": "Think of this month's real cost.",
+                    "hint": "Think of this month’s real cost.",
                     "options": [
                       {
                         "id": "a",
@@ -981,7 +981,7 @@
             "prerequisites": ["babylon-keep"],
             "hook": "Arkad lends to a shield maker, then puts the payment back to work. Why does the tale dwell on time?",
             "hookSourceRefs": ["clason", "risk"],
-            "rule": "The third cure shows that retained earnings can add to a sum over time. The tale's high rates are an old example, not a return anyone can count on.",
+            "rule": "The third cure shows that retained earnings can add to a sum over time. The tale’s high rates are an old example, not a return anyone can count on.",
             "ruleSourceRefs": ["clason", "risk"],
             "claims": [
               {
@@ -992,7 +992,7 @@
               },
               {
                 "id": "babylon-growth-c2",
-                "text": "The book's coin tale shows growth on both the first sum and its past gains. Its old rate is not a promise.",
+                "text": "The book’s coin tale shows growth on both the first sum and its past gains. Its old rate is not a promise.",
                 "sourceRefs": ["clason", "risk"],
                 "voice": "research"
               },
@@ -1018,7 +1018,7 @@
                   {
                     "id": "a",
                     "text": "He put it back to work.",
-                    "feedback": "Arkad's story has the payment join the sum that can earn again.",
+                    "feedback": "Arkad’s story has the payment join the sum that can earn again.",
                     "correct": true,
                     "sourceRefs": ["clason"]
                   },
@@ -1233,7 +1233,7 @@
                     }
                   ]
                 },
-                "teach": "Arkad uses a shield maker's loan payment again, so the new cash can take part in later gains. The story rests on a real borrower who pays.",
+                "teach": "Arkad uses a shield maker’s loan payment again, so the new cash can take part in later gains. The story rests on a real borrower who pays.",
                 "visual": {
                   "kind": "flow",
                   "nodes": ["Loan paid back", "Gain joins sum", "New use"]
@@ -1250,7 +1250,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "A lender gets a fee back. What matches Arkad's tale?",
+                    "stem": "A lender gets a fee back. What matches Arkad’s tale?",
                     "hint": "Follow the cash after it comes back.",
                     "options": [
                       {
@@ -1292,7 +1292,7 @@
                     }
                   ]
                 },
-                "teach": "A gain may add to the base, so later gains may use more than the first sum. Clason's old coin rates are an example, not a forecast.",
+                "teach": "A gain may add to the base, so later gains may use more than the first sum. Clason’s old coin rates are an example, not a forecast.",
                 "visual": {
                   "kind": "flow",
                   "nodes": ["First sum", "Gain stays", "New base"]
@@ -1414,14 +1414,14 @@
             "id": "babylon-safety",
             "title": "Safety first",
             "prerequisites": ["babylon-growth"],
-            "hook": "A cousin offers a fast deal for saved cash. Arkad's brickmaker once brought back glass in place of jewels. What went wrong?",
+            "hook": "A cousin offers a fast deal for saved cash. Arkad’s brickmaker once brought back glass in place of jewels. What went wrong?",
             "hookSourceRefs": ["clason", "diversify"],
             "rule": "The fourth cure asks who knows the work and how the first sum can come back. Yet no single deal is risk free; spreading risk can help.",
             "ruleSourceRefs": ["clason", "diversify"],
             "claims": [
               {
                 "id": "babylon-safety-c1",
-                "text": "In Seven Cures, Arkad's first jewel deal goes wrong because he asks a brickmaker to judge jewels.",
+                "text": "In Seven Cures, Arkad’s first jewel deal goes wrong because he asks a brickmaker to judge jewels.",
                 "sourceRefs": ["clason"],
                 "voice": "author"
               },
@@ -1445,7 +1445,7 @@
                 "conceptId": "babylon-safety",
                 "step": "babylon-safety-s1",
                 "job": "transfer",
-                "stem": "A Delhi family shop gets a jewel tip from a trader who knows only cloth. What is the tale's warning?",
+                "stem": "A Delhi family shop gets a jewel tip from a trader who knows only cloth. What is the tale’s warning?",
                 "difficultySeed": 1,
                 "misconceptionTags": ["babylon-safety-m1"],
                 "sourceRefs": ["clason"],
@@ -1473,7 +1473,7 @@
                 "conceptId": "babylon-safety",
                 "step": "babylon-safety-s1",
                 "job": "misconception",
-                "stem": "A friend knows gold prices but not a chit fund's rules. Why ask what they know?",
+                "stem": "A friend knows gold prices but not a chit fund’s rules. Why ask what they know?",
                 "difficultySeed": 1,
                 "misconceptionTags": ["babylon-safety-m1"],
                 "sourceRefs": ["clason"],
@@ -1653,7 +1653,7 @@
                       "id": "a",
                       "text": "A jewel merchant.",
                       "correct": true,
-                      "feedback": "That trade is the person's field."
+                      "feedback": "That trade is the person’s field."
                     },
                     {
                       "id": "b",
@@ -1663,7 +1663,7 @@
                     }
                   ]
                 },
-                "teach": "Arkad's brickmaker cannot judge jewels, so a shiny deal turns bad. Skill in one trade does not grant skill in each trade.",
+                "teach": "Arkad’s brickmaker cannot judge jewels, so a shiny deal turns bad. Skill in one trade does not grant skill in each trade.",
                 "visual": {
                   "kind": "compare",
                   "left": { "title": "Known field", "lines": ["Bricks"] },
@@ -1713,7 +1713,7 @@
                       "id": "a",
                       "text": "Yes, it can.",
                       "correct": true,
-                      "feedback": "The whole pot shares that deal's risk."
+                      "feedback": "The whole pot shares that deal’s risk."
                     },
                     {
                       "id": "b",
@@ -1782,10 +1782,10 @@
                     }
                   ]
                 },
-                "teach": "Arkad wants the first sum back, but no deal can promise that. Care and a spread may limit risk, so the book's sure tone is dated.",
+                "teach": "Arkad wants the first sum back, but no deal can promise that. Care and a spread may limit risk, so the book’s sure tone is dated.",
                 "visual": {
                   "kind": "compare",
-                  "left": { "title": "Book's aim", "lines": ["Keep the sum"] },
+                  "left": { "title": "Book’s aim", "lines": ["Keep the sum"] },
                   "right": {
                     "title": "Real limit",
                     "lines": ["Loss can occur"]
@@ -1839,7 +1839,7 @@
             "prerequisites": ["babylon-budget"],
             "hook": "Arkad wants each family to own a roof. A renter in Bengaluru may move for work soon. What does the old cure leave out?",
             "hookSourceRefs": ["clason", "housing"],
-            "rule": "The fifth cure praises a home of one's own. That is a dated universal rule: buying adds repair, tax, and loan costs, while renting may fit a short stay.",
+            "rule": "The fifth cure praises a home of one’s own. That is a dated universal rule: buying adds repair, tax, and loan costs, while renting may fit a short stay.",
             "ruleSourceRefs": ["clason", "housing"],
             "claims": [
               {
@@ -1868,7 +1868,7 @@
                 "conceptId": "babylon-home",
                 "step": "babylon-home-s1",
                 "job": "transfer",
-                "stem": "A Bengaluru worker may shift cities next year. What cost does Arkad's home cure skip?",
+                "stem": "A Bengaluru worker may shift cities next year. What cost does Arkad’s home cure skip?",
                 "difficultySeed": 1,
                 "misconceptionTags": ["babylon-home-m1"],
                 "sourceRefs": ["housing"],
@@ -2056,7 +2056,7 @@
               },
               {
                 "id": "housing",
-                "title": "Consider whether it's the right time for you to buy",
+                "title": "Consider whether it’s the right time for you to buy",
                 "publisher": "Consumer Financial Protection Bureau",
                 "year": 2024,
                 "url": "https://www.consumerfinance.gov/owning-a-home/prepare/consider-whether-its-the-right-time-for-you-to-buy/"
@@ -2107,13 +2107,13 @@
                     "options": [
                       {
                         "id": "a",
-                        "text": "The owner's cost.",
+                        "text": "The owner’s cost.",
                         "correct": true,
                         "feedback": "The owner may have to pay for upkeep."
                       },
                       {
                         "id": "b",
-                        "text": "No one's cost.",
+                        "text": "No one’s cost.",
                         "correct": false,
                         "feedback": "The work needs cash from someone."
                       }
@@ -2194,7 +2194,7 @@
                       "id": "a",
                       "text": "Very little room.",
                       "correct": true,
-                      "feedback": "He urges a roof of one's own."
+                      "feedback": "He urges a roof of one’s own."
                     },
                     {
                       "id": "b",
@@ -2264,7 +2264,7 @@
             "id": "babylon-future",
             "title": "Future needs",
             "prerequisites": ["babylon-keep"],
-            "hook": "Arkad thinks of old age and a family after an earner is gone. What kind of need sits beyond this month's UPI list?",
+            "hook": "Arkad thinks of old age and a family after an earner is gone. What kind of need sits beyond this month’s UPI list?",
             "hookSourceRefs": ["clason", "liquid"],
             "rule": "The sixth cure calls for care for later years and for dependants. A plan needs cash in reach for near shocks as well as thought for distant needs.",
             "ruleSourceRefs": ["clason", "liquid"],
@@ -2295,7 +2295,7 @@
                 "conceptId": "babylon-future",
                 "step": "babylon-future-s1",
                 "job": "transfer",
-                "stem": "A Mumbai family lists this month's bills and a far-off care need. Which one fits Arkad's sixth cure?",
+                "stem": "A Mumbai family lists this month’s bills and a far-off care need. Which one fits Arkad’s sixth cure?",
                 "difficultySeed": 1,
                 "misconceptionTags": ["babylon-future-m1"],
                 "sourceRefs": ["clason"],
@@ -2303,13 +2303,13 @@
                   {
                     "id": "a",
                     "text": "The far-off need.",
-                    "feedback": "The sixth cure asks a home to look past today's work years.",
+                    "feedback": "The sixth cure asks a home to look past today’s work years.",
                     "correct": true,
                     "sourceRefs": ["clason"]
                   },
                   {
                     "id": "b",
-                    "text": "Just this week's snacks.",
+                    "text": "Just this week’s snacks.",
                     "feedback": "The cure looks to later life and those who may need care.",
                     "correct": false,
                     "misconceptionIds": ["babylon-future-m1"],
@@ -2366,7 +2366,7 @@
                   {
                     "id": "b",
                     "text": "A far plan pays at once.",
-                    "feedback": "A far-off plan may be hard to use for today's bill.",
+                    "feedback": "A far-off plan may be hard to use for today’s bill.",
                     "correct": false,
                     "misconceptionIds": ["babylon-future-m2"],
                     "sourceRefs": ["liquid"]
@@ -2407,7 +2407,7 @@
                 "conceptId": "babylon-future",
                 "step": "babylon-future-s3",
                 "job": "reverse",
-                "stem": "A cousin says later needs make today's cash buffer pointless. Which reply is sound?",
+                "stem": "A cousin says later needs make today’s cash buffer pointless. Which reply is sound?",
                 "difficultySeed": 3,
                 "misconceptionTags": ["babylon-future-m2"],
                 "sourceRefs": ["liquid"],
@@ -2511,7 +2511,7 @@
                     },
                     {
                       "id": "b",
-                      "text": "Just today's buyer.",
+                      "text": "Just today’s buyer.",
                       "correct": false,
                       "feedback": "The cure is about later family needs."
                     }
@@ -2664,9 +2664,9 @@
                       },
                       {
                         "id": "b",
-                        "text": "The tale's age alone.",
+                        "text": "The tale’s age alone.",
                         "correct": false,
-                        "feedback": "The book's date does not settle the family's timing."
+                        "feedback": "The book’s date does not settle the family’s timing."
                       }
                     ]
                   }
@@ -2685,7 +2685,7 @@
                   "text": "See this month alone,",
                   "slot": 0,
                   "misconceptionId": "babylon-future-m1",
-                  "fix": "Later years and family needs may outlast this month's pay."
+                  "fix": "Later years and family needs may outlast this month’s pay."
                 },
                 {
                   "text": "lock all cash away,",
@@ -2709,7 +2709,7 @@
             "id": "babylon-skill",
             "title": "Skill and pay",
             "prerequisites": ["babylon-budget"],
-            "hook": "Arkad's last cure asks an earner to grow at a craft. A shop helper may learn stock counts before asking for more pay. What can a new skill change?",
+            "hook": "Arkad’s last cure asks an earner to grow at a craft. A shop helper may learn stock counts before asking for more pay. What can a new skill change?",
             "hookSourceRefs": ["clason"],
             "rule": "The seventh cure links craft, effort, and better pay. Skill can widen choices, but no lesson can promise a raise when jobs and wages are tight.",
             "ruleSourceRefs": ["clason"],
@@ -2740,7 +2740,7 @@
                 "conceptId": "babylon-skill",
                 "step": "babylon-skill-s1",
                 "job": "transfer",
-                "stem": "A family shop helper learns to check stock errors. What part of Arkad's cure is this?",
+                "stem": "A family shop helper learns to check stock errors. What part of Arkad’s cure is this?",
                 "difficultySeed": 1,
                 "misconceptionTags": ["babylon-skill-m1"],
                 "sourceRefs": ["clason"],
@@ -2867,7 +2867,7 @@
                   {
                     "id": "b",
                     "text": "Ask again with no change in work.",
-                    "feedback": "Arkad's story asks what the young man can learn first.",
+                    "feedback": "Arkad’s story asks what the young man can learn first.",
                     "correct": false,
                     "misconceptionIds": ["babylon-skill-m1"],
                     "sourceRefs": ["clason"]
@@ -3064,7 +3064,7 @@
                       "id": "b",
                       "text": "Yes, sales must rise.",
                       "correct": false,
-                      "feedback": "Demand is not fully in one worker's hands."
+                      "feedback": "Demand is not fully in one worker’s hands."
                     }
                   ]
                 },
@@ -3090,7 +3090,7 @@
                 "guided": [
                   {
                     "stem": "A tailor cuts well but orders are slow. What can be true?",
-                    "hint": "Think beyond the worker's hands.",
+                    "hint": "Think beyond the worker’s hands.",
                     "options": [
                       {
                         "id": "a",
@@ -3153,9 +3153,9 @@
             "id": "babylon-gold",
             "title": "Gold at work",
             "prerequisites": ["babylon-growth"],
-            "hook": "Nomasir starts with his father's coins and a clay tablet. The first two laws join keeping a share with finding a sound use for it.",
+            "hook": "Nomasir starts with his father’s coins and a clay tablet. The first two laws join keeping a share with finding a sound use for it.",
             "hookSourceRefs": ["clason", "risk"],
-            "rule": "The first two laws repeat the book's saving and growth themes. A sum can be put to work, but an outcome is not sure and the old one-tenth rule is not for all homes.",
+            "rule": "The first two laws repeat the book’s saving and growth themes. A sum can be put to work, but an outcome is not sure and the old one-tenth rule is not for all homes.",
             "ruleSourceRefs": ["clason", "risk"],
             "claims": [
               {
@@ -3172,7 +3172,7 @@
               },
               {
                 "id": "babylon-gold-c3",
-                "text": "Nomasir's first bets go badly. The tale itself shows that a chance to gain can also shrink a sum.",
+                "text": "Nomasir’s first bets go badly. The tale itself shows that a chance to gain can also shrink a sum.",
                 "sourceRefs": ["clason", "risk"],
                 "voice": "research"
               }
@@ -3199,7 +3199,7 @@
                   {
                     "id": "b",
                     "text": "The horse wager.",
-                    "feedback": "The wager is Nomasir's early error, not the first law.",
+                    "feedback": "The wager is Nomasir’s early error, not the first law.",
                     "correct": false,
                     "misconceptionIds": ["babylon-gold-m1"],
                     "sourceRefs": ["clason"]
@@ -3212,7 +3212,7 @@
                 "conceptId": "babylon-gold",
                 "step": "babylon-gold-s1",
                 "job": "misconception",
-                "stem": "A shop helper calls Nomasir's wager wise because he hoped to gain. What did he miss?",
+                "stem": "A shop helper calls Nomasir’s wager wise because he hoped to gain. What did he miss?",
                 "difficultySeed": 1,
                 "misconceptionTags": ["babylon-gold-m1"],
                 "sourceRefs": ["clason"],
@@ -3220,7 +3220,7 @@
                   {
                     "id": "a",
                     "text": "He could lose coins.",
-                    "feedback": "The tale has the horse lose, and Nomasir's sum shrinks.",
+                    "feedback": "The tale has the horse lose, and Nomasir’s sum shrinks.",
                     "correct": true,
                     "sourceRefs": ["clason"]
                   },
@@ -3268,7 +3268,7 @@
                 "conceptId": "babylon-gold",
                 "step": "babylon-gold-s2",
                 "job": "edge",
-                "stem": "Put Nomasir's early lesson in order: pay comes in, a share stays, then he seeks a use. Which order fits?",
+                "stem": "Put Nomasir’s early lesson in order: pay comes in, a share stays, then he seeks a use. Which order fits?",
                 "difficultySeed": 2,
                 "misconceptionTags": ["babylon-gold-m2"],
                 "sourceRefs": ["clason"],
@@ -3310,7 +3310,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "Nomasir's bad bets show risk.",
+                    "text": "Nomasir’s bad bets show risk.",
                     "feedback": "The story itself gives a case where a hoped-for gain went wrong.",
                     "correct": true,
                     "sourceRefs": ["clason"]
@@ -3318,7 +3318,7 @@
                   {
                     "id": "b",
                     "text": "The law wipes out a bad bet.",
-                    "feedback": "Nomasir's first sum shrank despite the wish for more gold.",
+                    "feedback": "Nomasir’s first sum shrank despite the wish for more gold.",
                     "correct": false,
                     "misconceptionIds": ["babylon-gold-m2"],
                     "sourceRefs": ["clason"]
@@ -3359,7 +3359,7 @@
               {
                 "id": "babylon-gold-m1",
                 "name": "A bet is a law",
-                "correction": "Nomasir's horse bet is a warning, not one of the five laws.",
+                "correction": "Nomasir’s horse bet is a warning, not one of the five laws.",
                 "sourceRefs": ["clason"]
               },
               {
@@ -3409,7 +3409,7 @@
                     }
                   ]
                 },
-                "teach": "Law one starts with a share kept because later needs will come after today's pay. The law gives one tenth as its old rule.",
+                "teach": "Law one starts with a share kept because later needs will come after today’s pay. The law gives one tenth as its old rule.",
                 "visual": {
                   "kind": "flow",
                   "nodes": ["Pay", "Kept share", "Later need"]
@@ -3511,7 +3511,7 @@
                 "claimId": "babylon-gold-c3",
                 "sourceRefs": ["clason", "risk"],
                 "hook": {
-                  "stem": "What happens to Nomasir's horse wager?",
+                  "stem": "What happens to Nomasir’s horse wager?",
                   "options": [
                     {
                       "id": "a",
@@ -3527,7 +3527,7 @@
                     }
                   ]
                 },
-                "teach": "Nomasir's first bet goes wrong, so the tale itself shows that a chance to gain can hurt a sum. No rule erases risk.",
+                "teach": "Nomasir’s first bet goes wrong, so the tale itself shows that a chance to gain can hurt a sum. No rule erases risk.",
                 "visual": {
                   "kind": "compare",
                   "left": { "title": "Hope", "lines": ["A big gain"] },
@@ -3546,7 +3546,7 @@
                 "guided": [
                   {
                     "stem": "A game seems easy to win. What does the horse tale add?",
-                    "hint": "Look at the wager's result.",
+                    "hint": "Look at the wager’s result.",
                     "options": [
                       {
                         "id": "a",
@@ -3563,7 +3563,7 @@
                     ]
                   }
                 ],
-                "takeaway": "The tale's own bad bet keeps risk in view."
+                "takeaway": "The tale’s own bad bet keeps risk in view."
               }
             ],
             "factCheck": {
@@ -3674,7 +3674,7 @@
                   {
                     "id": "a",
                     "text": "Cash may get stuck.",
-                    "feedback": "The tale's bad shop deal leaves Nomasir with goods he cannot sell.",
+                    "feedback": "The tale’s bad shop deal leaves Nomasir with goods he cannot sell.",
                     "correct": true,
                     "sourceRefs": ["clason"]
                   },
@@ -3906,7 +3906,7 @@
                 "claimId": "babylon-know-c2",
                 "sourceRefs": ["clason"],
                 "hook": {
-                  "stem": "What hurt Nomasir's shop deal?",
+                  "stem": "What hurt Nomasir’s shop deal?",
                   "options": [
                     {
                       "id": "a",
@@ -4035,7 +4035,7 @@
             "prerequisites": ["babylon-know"],
             "hook": "Nomasir is drawn into a horse race by smooth talk. A new pitch can sound just as grand in a family chat. What is the lure?",
             "hookSourceRefs": ["clason", "risk"],
-            "rule": "The fifth law warns of wild gain claims and deals one does not grasp. Time to check the claim matters more than a crowd's thrill.",
+            "rule": "The fifth law warns of wild gain claims and deals one does not grasp. Time to check the claim matters more than a crowd’s thrill.",
             "ruleSourceRefs": ["clason", "risk"],
             "claims": [
               {
@@ -4092,7 +4092,7 @@
                 "conceptId": "babylon-hype",
                 "step": "babylon-hype-s1",
                 "job": "misconception",
-                "stem": "A friend says Nomasir's horse bet was safe since two men backed it. Why is that weak?",
+                "stem": "A friend says Nomasir’s horse bet was safe since two men backed it. Why is that weak?",
                 "difficultySeed": 1,
                 "misconceptionTags": ["babylon-hype-m1"],
                 "sourceRefs": ["clason"],
@@ -4266,7 +4266,7 @@
                 "claimId": "babylon-hype-c2",
                 "sourceRefs": ["clason"],
                 "hook": {
-                  "stem": "Who gains from Nomasir's horse bet?",
+                  "stem": "Who gains from Nomasir’s horse bet?",
                   "options": [
                     {
                       "id": "a",
@@ -4282,7 +4282,7 @@
                     }
                   ]
                 },
-                "teach": "Nomasir trusts smooth talk, so he misses the men's hidden part in the bet. A grand pitch can hide who gains.",
+                "teach": "Nomasir trusts smooth talk, so he misses the men’s hidden part in the bet. A grand pitch can hide who gains.",
                 "visual": {
                   "kind": "flow",
                   "nodes": ["Grand tale", "Hidden link", "Bad bet"]
@@ -4304,15 +4304,15 @@
                     "options": [
                       {
                         "id": "a",
-                        "text": "The friend's stake.",
+                        "text": "The friend’s stake.",
                         "correct": true,
                         "feedback": "It may shape how the pitch is told."
                       },
                       {
                         "id": "b",
-                        "text": "The friend's smile.",
+                        "text": "The friend’s smile.",
                         "correct": false,
-                        "feedback": "A smile does not show the deal's terms."
+                        "feedback": "A smile does not show the deal’s terms."
                       }
                     ]
                   }
@@ -4335,7 +4335,7 @@
                     },
                     {
                       "id": "b",
-                      "text": "The seller's aim.",
+                      "text": "The seller’s aim.",
                       "correct": false,
                       "feedback": "The seller can still want a sale."
                     }
@@ -4463,14 +4463,14 @@
             "id": "babylon-loan",
             "title": "Family loans",
             "prerequisites": ["babylon-know"],
-            "hook": "Rodan loves his sister, who wants a loan for her husband's trade. Mathon asks if the borrower can repay. How can care for kin and clear terms live together?",
+            "hook": "Rodan loves his sister, who wants a loan for her husband’s trade. Mathon asks if the borrower can repay. How can care for kin and clear terms live together?",
             "hookSourceRefs": ["clason"],
-            "rule": "The gold lender's tale asks what a loan is for and how it may come back. With family, a kind talk still needs a clear amount and a plan.",
+            "rule": "The gold lender’s tale asks what a loan is for and how it may come back. With family, a kind talk still needs a clear amount and a plan.",
             "ruleSourceRefs": ["clason"],
             "claims": [
               {
                 "id": "babylon-loan-c1",
-                "text": "In The Gold Lender, Rodan's sister asks for his new gold to help her husband trade.",
+                "text": "In The Gold Lender, Rodan’s sister asks for his new gold to help her husband trade.",
                 "sourceRefs": ["clason"],
                 "voice": "author"
               },
@@ -4482,7 +4482,7 @@
               },
               {
                 "id": "babylon-loan-c3",
-                "text": "Mathon's animal tale warns that help can leave the helper with another person's burden.",
+                "text": "Mathon’s animal tale warns that help can leave the helper with another person’s burden.",
                 "sourceRefs": ["clason"],
                 "voice": "author"
               }
@@ -4494,7 +4494,7 @@
                 "conceptId": "babylon-loan",
                 "step": "babylon-loan-s1",
                 "job": "transfer",
-                "stem": "A Delhi family shop is asked to lend cash for a cousin's new stall. What fits Mathon's first check?",
+                "stem": "A Delhi family shop is asked to lend cash for a cousin’s new stall. What fits Mathon’s first check?",
                 "difficultySeed": 1,
                 "misconceptionTags": ["babylon-loan-m1"],
                 "sourceRefs": ["clason"],
@@ -4606,7 +4606,7 @@
                 "conceptId": "babylon-loan",
                 "step": "babylon-loan-s3",
                 "job": "reverse",
-                "stem": "A cousin says care means taking on any debt for kin. What does Mathon's ox tale add?",
+                "stem": "A cousin says care means taking on any debt for kin. What does Mathon’s ox tale add?",
                 "difficultySeed": 3,
                 "misconceptionTags": ["babylon-loan-m2"],
                 "sourceRefs": ["clason"],
@@ -4614,7 +4614,7 @@
                   {
                     "id": "a",
                     "text": "Help can shift the work.",
-                    "feedback": "The ass ends up doing the ox's hard work after a kind act.",
+                    "feedback": "The ass ends up doing the ox’s hard work after a kind act.",
                     "correct": true,
                     "sourceRefs": ["clason"]
                   },
@@ -4704,7 +4704,7 @@
                     }
                   ]
                 },
-                "teach": "Mathon asks about the work because a loan needs a path back from the borrower's trade. Warm words alone cannot show sales.",
+                "teach": "Mathon asks about the work because a loan needs a path back from the borrower’s trade. Warm words alone cannot show sales.",
                 "visual": {
                   "kind": "flow",
                   "nodes": ["Loan", "Trade", "Cash back"]
@@ -4806,23 +4806,23 @@
                 "claimId": "babylon-loan-c3",
                 "sourceRefs": ["clason"],
                 "hook": {
-                  "stem": "Who pulls the plow in Mathon's tale?",
+                  "stem": "Who pulls the plow in Mathon’s tale?",
                   "options": [
                     {
                       "id": "a",
                       "text": "The ass who meant to help.",
                       "correct": true,
-                      "feedback": "Its help leaves it with the ox's task."
+                      "feedback": "Its help leaves it with the ox’s task."
                     },
                     {
                       "id": "b",
-                      "text": "The farmer's son.",
+                      "text": "The farmer’s son.",
                       "correct": false,
                       "feedback": "The tale puts the ass to work."
                     }
                   ]
                 },
-                "teach": "The ass means well, but it ends up with the ox's task. The tale matters because help can shift a burden.",
+                "teach": "The ass means well, but it ends up with the ox’s task. The tale matters because help can shift a burden.",
                 "visual": {
                   "kind": "flow",
                   "nodes": ["Offer help", "Task shifts", "Helper bears it"]
@@ -4844,7 +4844,7 @@
                     "options": [
                       {
                         "id": "a",
-                        "text": "The helper's own risk.",
+                        "text": "The helper’s own risk.",
                         "correct": true,
                         "feedback": "Backing a debt can move its burden to the helper."
                       },
@@ -5146,7 +5146,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "A storm hits a town with a strong dam. What is the dam's role?",
+                    "stem": "A storm hits a town with a strong dam. What is the dam’s role?",
                     "hint": "Think of what stands in the way.",
                     "options": [
                       {
@@ -5227,7 +5227,7 @@
               },
               {
                 "id": "babylon-walls-s3",
-                "title": "See the wall's limit",
+                "title": "See the wall’s limit",
                 "claimId": "babylon-walls-c3",
                 "sourceRefs": ["saving"],
                 "hook": {
@@ -5301,7 +5301,7 @@
             "prerequisites": ["babylon-loan"],
             "hook": "Dabasir fled Babylon with unpaid debts. He turns back to face the people he owes. Does a hard debt show a bad person?",
             "hookSourceRefs": ["clason", "saving"],
-            "rule": "The camel trader's turn is to name what he owes and speak with lenders. The tale's slave language and shame are dated; debt can follow low pay and shocks.",
+            "rule": "The camel trader’s turn is to name what he owes and speak with lenders. The tale’s slave language and shame are dated; debt can follow low pay and shocks.",
             "ruleSourceRefs": ["clason", "saving"],
             "claims": [
               {
@@ -5330,7 +5330,7 @@
                 "conceptId": "babylon-debt",
                 "step": "babylon-debt-s1",
                 "job": "transfer",
-                "stem": "A Chennai worker opens a UPI log of unpaid bills. What echoes Dabasir's first move on return?",
+                "stem": "A Chennai worker opens a UPI log of unpaid bills. What echoes Dabasir’s first move on return?",
                 "difficultySeed": 1,
                 "misconceptionTags": ["babylon-debt-m1"],
                 "sourceRefs": ["clason"],
@@ -5470,7 +5470,7 @@
                 "conceptId": "babylon-debt",
                 "step": "babylon-debt-s3",
                 "job": "recall",
-                "stem": "In Dabasir's debt talk, he names the sum, what he can earn, and a time plan. How many parts are named?",
+                "stem": "In Dabasir’s debt talk, he names the sum, what he can earn, and a time plan. How many parts are named?",
                 "difficultySeed": 3,
                 "misconceptionTags": ["babylon-debt-m1"],
                 "sourceRefs": ["clason"],
@@ -5696,7 +5696,7 @@
                         "id": "b",
                         "text": "The family lacks worth.",
                         "correct": false,
-                        "feedback": "A debt does not define a person's worth."
+                        "feedback": "A debt does not define a person’s worth."
                       }
                     ]
                   }
@@ -5719,7 +5719,7 @@
             "prerequisites": ["babylon-debt"],
             "hook": "Dabasir writes a plan on clay: a share to keep, a share to live on, and a share for debt. Can a fixed split fit each pay packet?",
             "hookSourceRefs": ["clason", "saving"],
-            "rule": "The clay tablets turn a huge debt into named sums and repeat payments. The book's 10/70/20 split is an old story plan, not a rate for all homes.",
+            "rule": "The clay tablets turn a huge debt into named sums and repeat payments. The book’s 10/70/20 split is an old story plan, not a rate for all homes.",
             "ruleSourceRefs": ["clason", "saving"],
             "claims": [
               {
@@ -5736,7 +5736,7 @@
               },
               {
                 "id": "babylon-tablets-c3",
-                "text": "A US study finds that low pay and fixed bills can block saving. Dabasir's fixed split may be hard for some homes.",
+                "text": "A US study finds that low pay and fixed bills can block saving. Dabasir’s fixed split may be hard for some homes.",
                 "sourceRefs": ["clason", "saving"],
                 "voice": "research"
               }
@@ -5776,7 +5776,7 @@
                 "conceptId": "babylon-tablets",
                 "step": "babylon-tablets-s1",
                 "job": "misconception",
-                "stem": "Why does Dabasir write each lender's sum, not just one grand debt total?",
+                "stem": "Why does Dabasir write each lender’s sum, not just one grand debt total?",
                 "difficultySeed": 1,
                 "misconceptionTags": ["babylon-tablets-m1"],
                 "sourceRefs": ["clason"],
@@ -5860,7 +5860,7 @@
                 "conceptId": "babylon-tablets",
                 "step": "babylon-tablets-s3",
                 "job": "reverse",
-                "stem": "A friend calls Dabasir's split a rule for each family now. What is missing?",
+                "stem": "A friend calls Dabasir’s split a rule for each family now. What is missing?",
                 "difficultySeed": 3,
                 "misconceptionTags": ["babylon-tablets-m2"],
                 "sourceRefs": ["clason", "saving"],
@@ -5875,7 +5875,7 @@
                   {
                     "id": "b",
                     "text": "The old ratio fits each wage.",
-                    "feedback": "A plan in a parable does not set every home's cash room.",
+                    "feedback": "A plan in a parable does not set every home’s cash room.",
                     "correct": false,
                     "misconceptionIds": ["babylon-tablets-m2"],
                     "sourceRefs": ["clason", "saving"]
@@ -5949,7 +5949,7 @@
                 "claimId": "babylon-tablets-c2",
                 "sourceRefs": ["clason"],
                 "hook": {
-                  "stem": "What goes on Dabasir's clay list?",
+                  "stem": "What goes on Dabasir’s clay list?",
                   "options": [
                     {
                       "id": "a",
@@ -5975,9 +5975,9 @@
                   "parts": [
                     "A debt is due.",
                     "A person is owed cash.",
-                    "The person's name and sum are listed."
+                    "The person’s name and sum are listed."
                   ],
-                  "spot": "The person's name and sum are listed.",
+                  "spot": "The person’s name and sum are listed.",
                   "feedback": "The record links the amount to the person."
                 },
                 "guided": [
@@ -6083,7 +6083,7 @@
                     }
                   ]
                 },
-                "teach": "Dabasir's split is fixed, but homes have different cash room. His rates can be hard because pay and bills vary.",
+                "teach": "Dabasir’s split is fixed, but homes have different cash room. His rates can be hard because pay and bills vary.",
                 "visual": {
                   "kind": "compare",
                   "left": { "title": "Clay plan", "lines": ["Fixed shares"] },
@@ -6104,7 +6104,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "A home's pay falls for a month. What can change?",
+                    "stem": "A home’s pay falls for a month. What can change?",
                     "hint": "Look at cash after core bills.",
                     "options": [
                       {
@@ -6115,9 +6115,9 @@
                       },
                       {
                         "id": "b",
-                        "text": "The clay rule's age.",
+                        "text": "The clay rule’s age.",
                         "correct": false,
-                        "feedback": "The rule stays old; the home's cash has changed."
+                        "feedback": "The rule stays old; the home’s cash has changed."
                       }
                     ]
                   }

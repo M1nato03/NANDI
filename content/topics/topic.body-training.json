@@ -782,7 +782,7 @@
             "claims": [
               {
                 "id": "muscle-protein-rest-c1",
-                "text": "India's food guide sets 0.83 g of protein per kg a day for healthy adults. In strength training, more than about 1.6 g per kg a day added no further muscle.",
+                "text": "India’s food guide sets 0.83 g of protein per kg a day for healthy adults. In strength training, more than about 1.6 g per kg a day added no further muscle.",
                 "sourceRefs": [
                   "nin"
                 ]
@@ -1498,7 +1498,7 @@
               "sleep",
               "sport"
             ],
-            "rule": "Much of the body's repair happens in deep sleep, and adults are advised 7 to 9 hours. Short sleep can lower sports performance, most of all when you wake far too early, and it shifts hunger hormones.",
+            "rule": "Much of the body’s repair happens in deep sleep, and adults are advised 7 to 9 hours. Short sleep can lower sports performance, most of all when you wake far too early, and it shifts hunger hormones.",
             "ruleSourceRefs": [
               "sleep",
               "hours",
@@ -1845,7 +1845,7 @@
               {
                 "id": "sleep-recovery-m1",
                 "name": "Sleep is a break from training",
-                "correction": "Much of the body's repair happens in deep sleep, so sleep is part of recovery.",
+                "correction": "Much of the body’s repair happens in deep sleep, so sleep is part of recovery.",
                 "sourceRefs": [
                   "sleep"
                 ]
@@ -1984,7 +1984,7 @@
                       "id": "b",
                       "text": "Sleep burns more energy than a workout.",
                       "correct": false,
-                      "feedback": "Energy is not the reason. Deep sleep is when much of the body's repair happens."
+                      "feedback": "Energy is not the reason. Deep sleep is when much of the body’s repair happens."
                     },
                     {
                       "id": "c",
@@ -2375,7 +2375,7 @@
                 "sourceRefs": [
                   "gardner"
                 ],
-                "stem": "Om ties his push-ups to 'after cricket practice', but practice runs only in the season. Why might the habit fade?",
+                "stem": "Om ties his push-ups to ‘after cricket practice’, but practice runs only in the season. Why might the habit fade?",
                 "options": [
                   {
                     "id": "a",
@@ -2424,7 +2424,7 @@
                   "gardner",
                   "guide"
                 ],
-                "stem": "Meera's stair habit gives her 60 minutes a week, all from 3-minute climbs. About how many climbs is that?",
+                "stem": "Meera’s stair habit gives her 60 minutes a week, all from 3-minute climbs. About how many climbs is that?",
                 "options": [
                   {
                     "id": "a",
@@ -2478,7 +2478,7 @@
                 "sourceRefs": [
                   "gardner"
                 ],
-                "stem": "In exam week, Rhea's after-dinner walk slips twice because of late study. What keeps the habit alive?",
+                "stem": "In exam week, Rhea’s after-dinner walk slips twice because of late study. What keeps the habit alive?",
                 "options": [
                   {
                     "id": "a",
@@ -2583,7 +2583,7 @@
                     "id": "f",
                     "text": "Gains soon pick up again",
                     "correct": true,
-                    "feedback": "After one miss, the habit's gains resumed once people went back to it.",
+                    "feedback": "After one miss, the habit’s gains resumed once people went back to it.",
                     "sourceRefs": [
                       "gardner",
                       "guide"
@@ -2681,7 +2681,7 @@
               },
               {
                 "id": "gardner",
-                "title": "Making health habitual: the psychology of 'habit-formation' and general practice",
+                "title": "Making health habitual: the psychology of ‘habit-formation’ and general practice",
                 "publisher": "Gardner, Lally and Wardle, British Journal of General Practice",
                 "year": 2012,
                 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505409/",
@@ -2801,7 +2801,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "On a packed day, which of these adds to Arav's weekly total?",
+                    "stem": "On a packed day, which of these adds to Arav’s weekly total?",
                     "hint": "Look for real movement, however short.",
                     "options": [
                       {
@@ -2954,7 +2954,7 @@
                 "example": {
                   "ask": "Tap what keeps the habit going.",
                   "parts": [
-                    "Tanya's after-class walk",
+                    "Tanya’s after-class walk",
                     "was missed on Monday for a test,",
                     "and on Tuesday she simply walked again."
                   ],
@@ -3200,7 +3200,7 @@
                 "sourceRefs": [
                   "review"
                 ],
-                "stem": "After a long hold in his warm-up, Om's jump fell by about 2 cm, the usual 4.6% drop. About how high was his jump before?",
+                "stem": "After a long hold in his warm-up, Om’s jump fell by about 2 cm, the usual 4.6% drop. About how high was his jump before?",
                 "options": [
                   {
                     "id": "a",
@@ -3506,7 +3506,7 @@
                 "example": {
                   "ask": "Tap the warm-up.",
                   "parts": [
-                    "Farhan's leg day starts with",
+                    "Farhan’s leg day starts with",
                     "a few squats using just the empty bar,",
                     "then he adds plates for his real sets."
                   ],
@@ -3841,7 +3841,7 @@
                 "sourceRefs": [
                   "cdc-heat-rate"
                 ],
-                "stem": "In a Delhi May, Nisha's usual college run feels much harder, though she is no less fit. What is the likely cause?",
+                "stem": "In a Delhi May, Nisha’s usual college run feels much harder, though she is no less fit. What is the likely cause?",
                 "options": [
                   {
                     "id": "a",
@@ -3937,7 +3937,7 @@
                   "heat",
                   "cdc-heat-rate"
                 ],
-                "stem": "Arjun's team must play at noon in a Chennai summer. Which plan uses both steps?",
+                "stem": "Arjun’s team must play at noon in a Chennai summer. Which plan uses both steps?",
                 "options": [
                   {
                     "id": "a",
@@ -4636,7 +4636,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "Effort depends on each person's fitness.",
+                    "text": "Effort depends on each person’s fitness.",
                     "correct": true,
                     "feedback": "Less fit people need more effort for the same task, so the ratings can differ.",
                     "sourceRefs": [
@@ -4647,7 +4647,7 @@
                     "id": "b",
                     "text": "One of them must be wrong about it.",
                     "correct": false,
-                    "feedback": "Both can be honest. The scale rates each person's own effort.",
+                    "feedback": "Both can be honest. The scale rates each person’s own effort.",
                     "misconceptionIds": [
                       "cardio-talk-test-m1"
                     ],
@@ -4659,7 +4659,7 @@
                     "id": "c",
                     "text": "The same speed must feel equal to both.",
                     "correct": false,
-                    "feedback": "Effort depends on each person's fitness. The same hill and speed can feel different.",
+                    "feedback": "Effort depends on each person’s fitness. The same hill and speed can feel different.",
                     "sourceRefs": [
                       "guide"
                     ],
@@ -4735,7 +4735,7 @@
                   "guide",
                   "nin"
                 ],
-                "stem": "Back at college after a long break, Rohit's first jog leaves him gasping single words. What should he change?",
+                "stem": "Back at college after a long break, Rohit’s first jog leaves him gasping single words. What should he change?",
                 "options": [
                   {
                     "id": "a",
@@ -4995,7 +4995,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "During sprints, Leela can only say 'wait' and 'go'. Which effort is it?",
+                    "stem": "During sprints, Leela can only say ‘wait’ and ‘go’. Which effort is it?",
                     "hint": "Count the words before each breath.",
                     "options": [
                       {
@@ -5256,7 +5256,7 @@
                     "id": "a",
                     "text": "Its total sugars can still be high from fruit or milk.",
                     "correct": true,
-                    "feedback": "Total sugars include the food's own sugars, so no added sugar does not mean no sugar.",
+                    "feedback": "Total sugars include the food’s own sugars, so no added sugar does not mean no sugar.",
                     "sourceRefs": [
                       "fssai"
                     ]
@@ -5300,7 +5300,7 @@
                 "sourceRefs": [
                   "fssai"
                 ],
-                "stem": "A label shows 9 g total sugars and 9 g added sugars. What does that tell you about the food's own sugar?",
+                "stem": "A label shows 9 g total sugars and 9 g added sugars. What does that tell you about the food’s own sugar?",
                 "options": [
                   {
                     "id": "a",
@@ -5401,7 +5401,7 @@
                 "sourceRefs": [
                   "fssai"
                 ],
-                "stem": "In the college canteen, a biscuit pack says 'with real honey' in big letters. What should its label show?",
+                "stem": "In the college canteen, a biscuit pack says ‘with real honey’ in big letters. What should its label show?",
                 "options": [
                   {
                     "id": "a",
@@ -5452,7 +5452,7 @@
                 "sourceRefs": [
                   "fssai"
                 ],
-                "stem": "On a food label, a cereal serving has 18 g total sugars: 4 g are the milk's own, and the rest were added. About what %RDA for added sugar should it show?",
+                "stem": "On a food label, a cereal serving has 18 g total sugars: 4 g are the milk’s own, and the rest were added. About what %RDA for added sugar should it show?",
                 "options": [
                   {
                     "id": "a",
@@ -5550,7 +5550,7 @@
               {
                 "id": "food-labels-m1",
                 "name": "A picture shows the amount",
-                "correction": "A stressed ingredient's % on the label shows how much is really there.",
+                "correction": "A stressed ingredient’s % on the label shows how much is really there.",
                 "sourceRefs": [
                   "fssai"
                 ]
@@ -5558,7 +5558,7 @@
               {
                 "id": "food-labels-m2",
                 "name": "No added sugar means no sugar",
-                "correction": "Total sugars include the food's own sugars, even with no added sugar.",
+                "correction": "Total sugars include the food’s own sugars, even with no added sugar.",
                 "sourceRefs": [
                   "fssai"
                 ]
@@ -5624,7 +5624,7 @@
             ],
             "quest": {
               "title": "Compare two mock packs",
-              "detail": "Read the added sugars, the stressed ingredient's % and the %RDA on two made-up labels.",
+              "detail": "Read the added sugars, the stressed ingredient’s % and the %RDA on two made-up labels.",
               "sourceRefs": [
                 "fssai"
               ]
@@ -5693,7 +5693,7 @@
                       "id": "a",
                       "text": "Yes, from the fruit itself.",
                       "correct": true,
-                      "feedback": "Right. Total sugars count the fruit's own sugars; added sugars are only those put in."
+                      "feedback": "Right. Total sugars count the fruit’s own sugars; added sugars are only those put in."
                     },
                     {
                       "id": "b",
@@ -5705,11 +5705,11 @@
                       "id": "c",
                       "text": "Not unless the label is printed wrong.",
                       "correct": false,
-                      "feedback": "The label can be right. The fruit's own sugars still show under total sugars."
+                      "feedback": "The label can be right. The fruit’s own sugars still show under total sugars."
                     }
                   ]
                 },
-                "teach": "Labels show total sugars and added sugars on separate lines. Total sugars count every sugar, even the fruit's or milk's own. Added sugars are only the ones put in, so total can be high when added is 0.",
+                "teach": "Labels show total sugars and added sugars on separate lines. Total sugars count every sugar, even the fruit’s or milk’s own. Added sugars are only the ones put in, so total can be high when added is 0.",
                 "visual": {
                   "kind": "compare",
                   "left": {
@@ -5745,19 +5745,19 @@
                         "id": "a",
                         "text": "7 g.",
                         "correct": true,
-                        "feedback": "Yes. 12 minus 5 leaves 7 g of the food's own sugar."
+                        "feedback": "Yes. 12 minus 5 leaves 7 g of the food’s own sugar."
                       },
                       {
                         "id": "b",
                         "text": "None; total is added.",
                         "correct": false,
-                        "feedback": "Total sugars count the food's own sugar too. 12 minus 5 leaves 7 g."
+                        "feedback": "Total sugars count the food’s own sugar too. 12 minus 5 leaves 7 g."
                       },
                       {
                         "id": "c",
                         "text": "5 g.",
                         "correct": false,
-                        "feedback": "5 g is the added part. The food's own sugar is 12 minus 5, which is 7 g."
+                        "feedback": "5 g is the added part. The food’s own sugar is 12 minus 5, which is 7 g."
                       }
                     ]
                   }
@@ -5830,7 +5830,7 @@
                         "id": "a",
                         "text": "The almond % on the back.",
                         "correct": true,
-                        "feedback": "Yes. A stressed ingredient's share is printed as a % on the label."
+                        "feedback": "Yes. A stressed ingredient’s share is printed as a % on the label."
                       },
                       {
                         "id": "b",
@@ -5857,11 +5857,11 @@
                   "fssai"
                 ],
                 "hook": {
-                  "stem": "A biscuit serving shows '20%' next to added sugars. What is that 20% of?",
+                  "stem": "A biscuit serving shows ‘20%’ next to added sugars. What is that 20% of?",
                   "options": [
                     {
                       "id": "a",
-                      "text": "A reference day's added sugar for an adult.",
+                      "text": "A reference day’s added sugar for an adult.",
                       "correct": true,
                       "feedback": "Right. The %RDA compares one serving with a reference adult day of 50 g added sugar."
                     },
@@ -5869,13 +5869,13 @@
                       "id": "b",
                       "text": "The weight of the whole biscuit serving.",
                       "correct": false,
-                      "feedback": "It is not a share of the biscuit's weight. It compares the serving with a reference adult day."
+                      "feedback": "It is not a share of the biscuit’s weight. It compares the serving with a reference adult day."
                     },
                     {
                       "id": "c",
-                      "text": "The biscuit's own total sugars.",
+                      "text": "The biscuit’s own total sugars.",
                       "correct": false,
-                      "feedback": "It is not a share of total sugars. It compares the serving's added sugar with a reference day."
+                      "feedback": "It is not a share of total sugars. It compares the serving’s added sugar with a reference day."
                     }
                   ]
                 },
@@ -5909,7 +5909,7 @@
                 "guided": [
                   {
                     "stem": "A serving has 5 g added sugar. What %RDA should the label show?",
-                    "hint": "Compare it with the reference day's amount.",
+                    "hint": "Compare it with the reference day’s amount.",
                     "options": [
                       {
                         "id": "a",

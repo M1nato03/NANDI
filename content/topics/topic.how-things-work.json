@@ -78,7 +78,7 @@
               },
               {
                 "id": "lift-c5",
-                "text": "In steady cruise, a plane's lift equals its weight, so a plane must reach the speed where its lift can equal its weight.",
+                "text": "In steady cruise, a plane’s lift equals its weight, so a plane must reach the speed where its lift can equal its weight.",
                 "sourceRefs": [
                   "cruise"
                 ]
@@ -111,7 +111,7 @@
                     "id": "b",
                     "text": "The Moon pulls harder, so the wing would sink faster.",
                     "correct": false,
-                    "feedback": "The Moon's pull is weaker than Earth's. The real problem is that it has no air to turn.",
+                    "feedback": "The Moon’s pull is weaker than Earth’s. The real problem is that it has no air to turn.",
                     "misconceptionIds": [
                       "lift-m1"
                     ],
@@ -561,10 +561,10 @@
                   "ask": "Tap what makes the lift.",
                   "parts": [
                     "Riya runs across the school ground,",
-                    "so air rushes over her paper glider's wings,",
+                    "so air rushes over her paper glider’s wings,",
                     "and it floats up out of her hand."
                   ],
-                  "spot": "so air rushes over her paper glider's wings,",
+                  "spot": "so air rushes over her paper glider’s wings,",
                   "feedback": "Air moving over the wings makes the lift. Without that flow, the glider just drops."
                 },
                 "guided": [
@@ -625,7 +625,7 @@
                     }
                   ]
                 },
-                "teach": "A tilted wing bends the passing air downward. Push air one way and it pushes back the other way, so the wing is pushed up. That push is lift. The 'air on top must catch up' story is wrong.",
+                "teach": "A tilted wing bends the passing air downward. Push air one way and it pushes back the other way, so the wing is pushed up. That push is lift. The ‘air on top must catch up’ story is wrong.",
                 "visual": {
                   "kind": "compare",
                   "left": {
@@ -776,7 +776,7 @@
               "bird",
               "nasa"
             ],
-            "rule": "A plane's fixed wings make most of its lift, while its engines beat drag. A bird has no engine, so its flapping wings make both lift and forward push, and the downstroke does most of the work.",
+            "rule": "A plane’s fixed wings make most of its lift, while its engines beat drag. A bird has no engine, so its flapping wings make both lift and forward push, and the downstroke does most of the work.",
             "ruleSourceRefs": [
               "nasa",
               "bird"
@@ -791,14 +791,14 @@
               },
               {
                 "id": "birds-and-planes-c2",
-                "text": "A plane's wings make most of its lift, and its engines make thrust.",
+                "text": "A plane’s wings make most of its lift, and its engines make thrust.",
                 "sourceRefs": [
                   "nasa"
                 ]
               },
               {
                 "id": "birds-and-planes-c3",
-                "text": "A plane's engine only has to beat drag, not lift the plane. Gliders fly with no engine at all.",
+                "text": "A plane’s engine only has to beat drag, not lift the plane. Gliders fly with no engine at all.",
                 "sourceRefs": [
                   "nasa"
                 ]
@@ -912,7 +912,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "The push from Arjun's hand keeps lifting it up.",
+                    "text": "The push from Arjun’s hand keeps lifting it up.",
                     "correct": false,
                     "feedback": "His throw gives it speed, but once it leaves his hand the wings make the lift.",
                     "misconceptionIds": [
@@ -1065,7 +1065,7 @@
                     "id": "b",
                     "text": "It uses power for lift while forward push comes for free.",
                     "correct": false,
-                    "feedback": "A bird's flaps can provide lift and forward push. The downstroke does most of that pushing.",
+                    "feedback": "A bird’s flaps can provide lift and forward push. The downstroke does most of that pushing.",
                     "sourceRefs": [
                       "bird"
                     ],
@@ -1103,7 +1103,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "A plane's fixed wing",
+                    "text": "A plane’s fixed wing",
                     "correct": true,
                     "feedback": "The fixed wing makes most of the lift as air flows past it.",
                     "sourceRefs": [
@@ -1132,14 +1132,14 @@
                     "id": "d",
                     "text": "Beating air drag",
                     "correct": true,
-                    "feedback": "That is the engine's whole job; the wings hold the plane up.",
+                    "feedback": "That is the engine’s whole job; the wings hold the plane up.",
                     "sourceRefs": [
                       "nasa"
                     ]
                   },
                   {
                     "id": "e",
-                    "text": "A small parrot's downstroke",
+                    "text": "A small parrot’s downstroke",
                     "correct": true,
                     "feedback": "The downstroke is the hard-working half of each wingbeat.",
                     "sourceRefs": [
@@ -1220,7 +1220,7 @@
               {
                 "id": "birds-and-planes-m5",
                 "name": "Birds flap only to stay up",
-                "correction": "A bird's tilted flaps also push it forward, since it has no engine.",
+                "correction": "A bird’s tilted flaps also push it forward, since it has no engine.",
                 "sourceRefs": [
                   "bird"
                 ]
@@ -1327,7 +1327,7 @@
                   "cruise"
                 ],
                 "hook": {
-                  "stem": "A jet's wings never flap. What keeps it up?",
+                  "stem": "A jet’s wings never flap. What keeps it up?",
                   "options": [
                     {
                       "id": "a",
@@ -1370,7 +1370,7 @@
                 "example": {
                   "ask": "Tap the part that holds the plane up.",
                   "parts": [
-                    "The jet's engines roar,",
+                    "The jet’s engines roar,",
                     "pushing it fast down the runway,",
                     "until air over its wings lifts it off."
                   ],
@@ -1379,7 +1379,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "A plane's engine stops high in the sky. What can its wings still do?",
+                    "stem": "A plane’s engine stops high in the sky. What can its wings still do?",
                     "hint": "Think about whether air still moves past.",
                     "options": [
                       {
@@ -1465,7 +1465,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "Why can't a bird just hold its wings still, like a plane, to take off?",
+                    "stem": "Why can’t a bird just hold its wings still, like a plane, to take off?",
                     "hint": "Where would its forward push come from?",
                     "options": [
                       {
@@ -2240,7 +2240,7 @@
                   "tug"
                 ],
                 "hook": {
-                  "stem": "Why do two of a drone's rotors spin clockwise and two anticlockwise?",
+                  "stem": "Why do two of a drone’s rotors spin clockwise and two anticlockwise?",
                   "options": [
                     {
                       "id": "a",
@@ -2262,7 +2262,7 @@
                     }
                   ]
                 },
-                "teach": "Each spinning rotor twists the drone's body the opposite way. Two spin each way, so the twists cancel. Speed up one pair and slow the other, and the drone turns on the spot.",
+                "teach": "Each spinning rotor twists the drone’s body the opposite way. Two spin each way, so the twists cancel. Speed up one pair and slow the other, and the drone turns on the spot.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -2355,7 +2355,7 @@
               },
               {
                 "id": "battery-flight-time-c4",
-                "text": "In the simple model, flight time rises with battery size only up to a peak, when the battery is about two thirds of the drone's mass. Past that, more battery cuts time.",
+                "text": "In the simple model, flight time rises with battery size only up to a peak, when the battery is about two thirds of the drone’s mass. Past that, more battery cuts time.",
                 "sourceRefs": [
                   "battery"
                 ]
@@ -2380,7 +2380,7 @@
                 "sourceRefs": [
                   "battery"
                 ],
-                "stem": "Kunal's phone battery stores about 15 watt-hours, and a game drains it at about 5 watts. Using the same energy-over-power rule as a drone battery, about how many hours can he play?",
+                "stem": "Kunal’s phone battery stores about 15 watt-hours, and a game drains it at about 5 watts. Using the same energy-over-power rule as a drone battery, about how many hours can he play?",
                 "options": [
                   {
                     "id": "a",
@@ -2584,7 +2584,7 @@
                 "sourceRefs": [
                   "battery"
                 ],
-                "stem": "Why does flight time fall once the battery is more than about two thirds of a drone's mass?",
+                "stem": "Why does flight time fall once the battery is more than about two thirds of a drone’s mass?",
                 "options": [
                   {
                     "id": "a",
@@ -2635,7 +2635,7 @@
                 "sourceRefs": [
                   "battery"
                 ],
-                "stem": "A college team's drone carries a battery that is 80% of its mass. They want the longest hover from the same drone. What should they try?",
+                "stem": "A college team’s drone carries a battery that is 80% of its mass. They want the longest hover from the same drone. What should they try?",
                 "options": [
                   {
                     "id": "a",
@@ -2824,7 +2824,7 @@
                 "example": {
                   "ask": "Tap the rate of use.",
                   "parts": [
-                    "Meera's drone battery holds 60 watt-hours,",
+                    "Meera’s drone battery holds 60 watt-hours,",
                     "its motors draw 120 watts in a hover,",
                     "so it can hover for about half an hour."
                   ],
@@ -2917,7 +2917,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "A drone's weight doubles, then doubles again. About how much more hover power does it need in all?",
+                    "stem": "A drone’s weight doubles, then doubles again. About how much more hover power does it need in all?",
                     "hint": "Apply the nearly-3x jump once for each doubling.",
                     "options": [
                       {
@@ -3038,7 +3038,7 @@
             "id": "flight-sensors",
             "title": "Flight sensors",
             "prerequisites": [],
-            "hook": "A roof can block a drone's GPS signal. Yet the drone still feels a quick tilt.",
+            "hook": "A roof can block a drone’s GPS signal. Yet the drone still feels a quick tilt.",
             "hookSourceRefs": [
               "px4",
               "gps",
@@ -3160,7 +3160,7 @@
                   "px4",
                   "gps"
                 ],
-                "stem": "In a college lab, Neha reads a drone's flight log. The gyroscope shows a fast turn, but GPS shows no change in place. What was the drone doing?",
+                "stem": "In a college lab, Neha reads a drone’s flight log. The gyroscope shows a fast turn, but GPS shows no change in place. What was the drone doing?",
                 "options": [
                   {
                     "id": "a",
@@ -3223,7 +3223,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "The trains confuse her phone's motion sensors.",
+                    "text": "The trains confuse her phone’s motion sensors.",
                     "correct": false,
                     "feedback": "Motion sensors sense turning, not place. The roof is upsetting the GPS signals.",
                     "misconceptionIds": [
@@ -3369,7 +3369,7 @@
                     "id": "a",
                     "text": "Motion sensors give tilt, GPS gives place, and the barometer gives height.",
                     "correct": true,
-                    "feedback": "Each sensor gives one clue, and the drone's computer combines them, since none can do all three.",
+                    "feedback": "Each sensor gives one clue, and the drone’s computer combines them, since none can do all three.",
                     "sourceRefs": [
                       "px4",
                       "gps",
@@ -3574,7 +3574,7 @@
                     }
                   ]
                 },
-                "teach": "The drone's small computer has a gyroscope, which senses how fast it turns, and an accelerometer, which senses speed changes and helps give its tilt. Both sit on board, so they work indoors with no signal.",
+                "teach": "The drone’s small computer has a gyroscope, which senses how fast it turns, and an accelerometer, which senses speed changes and helps give its tilt. Both sit on board, so they work indoors with no signal.",
                 "visual": {
                   "kind": "compare",
                   "left": {
@@ -3644,7 +3644,7 @@
                       "id": "a",
                       "text": "It times radio signals from satellites.",
                       "correct": true,
-                      "feedback": "Right. It turns each signal's travel time into a distance."
+                      "feedback": "Right. It turns each signal’s travel time into a distance."
                     },
                     {
                       "id": "b",
@@ -3654,7 +3654,7 @@
                     },
                     {
                       "id": "c",
-                      "text": "It reads the Earth's magnetism, like a compass.",
+                      "text": "It reads the Earth’s magnetism, like a compass.",
                       "correct": false,
                       "feedback": "That is what a compass does. GPS times satellite radio signals."
                     }
@@ -3769,7 +3769,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "A drone's barometer reads the same pressure as one on the ground beside it. Where is the drone?",
+                    "stem": "A drone’s barometer reads the same pressure as one on the ground beside it. Where is the drone?",
                     "hint": "Equal readings mean equal what?",
                     "options": [
                       {
@@ -3975,7 +3975,7 @@
                   "doe-summer",
                   "doe-guide"
                 ],
-                "stem": "During exam week, Arjun studies in his room but leaves the fan running in the empty common room \"to keep it cool\". What does that fan do?",
+                "stem": "During exam week, Arjun studies in his room but leaves the fan running in the empty common room “to keep it cool”. What does that fan do?",
                 "options": [
                   {
                     "id": "a",
@@ -4078,7 +4078,7 @@
                 "sourceRefs": [
                   "heatindex"
                 ],
-                "stem": "A weather app shows how hot it 'feels'. Two days are both near 38°C. In humid air, sweat and a fan cool you less, so the humid day feels like 51°C and the dry day like 36°C. About how many degrees hotter does the humid day feel?",
+                "stem": "A weather app shows how hot it ‘feels’. Two days are both near 38°C. In humid air, sweat and a fan cool you less, so the humid day feels like 51°C and the dry day like 36°C. About how many degrees hotter does the humid day feel?",
                 "options": [
                   {
                     "id": "a",
@@ -4231,7 +4231,7 @@
               },
               {
                 "id": "doe-summer",
-                "title": "Top 11 Things You Didn't Know About Saving Energy at Home: Summer Edition",
+                "title": "Top 11 Things You Didn’t Know About Saving Energy at Home: Summer Edition",
                 "publisher": "U.S. Department of Energy",
                 "year": 2012,
                 "url": "https://www.energy.gov/articles/top-11-things-you-didnt-know-about-saving-energy-home-summer-edition",
@@ -4322,7 +4322,7 @@
                   "options": [
                     {
                       "id": "a",
-                      "text": "The room's own air, pushed by the blades.",
+                      "text": "The room’s own air, pushed by the blades.",
                       "correct": true,
                       "feedback": "Right. The blades push the air already in the room, so the breeze is room air."
                     },
@@ -4340,7 +4340,7 @@
                     }
                   ]
                 },
-                "teach": "A fan's spinning blades push the room's own air along. They add no cold, because a fan only moves air that is already there. Fans that can reverse even push warm ceiling air down in winter.",
+                "teach": "A fan’s spinning blades push the room’s own air along. They add no cold, because a fan only moves air that is already there. Fans that can reverse even push warm ceiling air down in winter.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -4353,11 +4353,11 @@
                   "ask": "Tap where the breeze comes from.",
                   "parts": [
                     "The fan in the hostel room spins,",
-                    "its blades push the room's own air down,",
+                    "its blades push the room’s own air down,",
                     "so the breeze is as warm as the room."
                   ],
-                  "spot": "its blades push the room's own air down,",
-                  "feedback": "The breeze is just the room's own air on the move, so it is no colder than the room."
+                  "spot": "its blades push the room’s own air down,",
+                  "feedback": "The breeze is just the room’s own air on the move, so it is no colder than the room."
                 },
                 "guided": [
                   {
@@ -4385,7 +4385,7 @@
                     ]
                   }
                 ],
-                "takeaway": "A fan moves the room's own air; it adds no cold."
+                "takeaway": "A fan moves the room’s own air; it adds no cold."
               },
               {
                 "id": "ceiling-fans-s2",
@@ -4571,7 +4571,7 @@
               "rbi-booklet",
               "pib-upi"
             ],
-            "rule": "Your UPI ID points to your bank account. You approve a payment on your own phone, usually with your UPI PIN. NPCI's network carries it, and the two banks move the money, at any hour. If you are tricked, call 1930.",
+            "rule": "Your UPI ID points to your bank account. You approve a payment on your own phone, usually with your UPI PIN. NPCI’s network carries it, and the two banks move the money, at any hour. If you are tricked, call 1930.",
             "ruleSourceRefs": [
               "rbi-booklet",
               "pib-upi",
@@ -4619,7 +4619,7 @@
               },
               {
                 "id": "upi-path-c6",
-                "text": "With a UPI ID, you do not need the other person's account number or IFSC code.",
+                "text": "With a UPI ID, you do not need the other person’s account number or IFSC code.",
                 "sourceRefs": [
                   "pib-upi",
                   "rbi-booklet"
@@ -4744,7 +4744,7 @@
                     "id": "c",
                     "text": "The time of day she sent it.",
                     "correct": false,
-                    "feedback": "UPI works at any hour. The address, her friend's UPI ID, decides where money goes.",
+                    "feedback": "UPI works at any hour. The address, her friend’s UPI ID, decides where money goes.",
                     "sourceRefs": [
                       "rbi-booklet"
                     ]
@@ -4764,7 +4764,7 @@
                 "sourceRefs": [
                   "rbi-booklet"
                 ],
-                "stem": "At midnight, Asha pays ₹30 at the college canteen by UPI. The banks settle up with each other only a few times a day. When does the canteen's account get the money?",
+                "stem": "At midnight, Asha pays ₹30 at the college canteen by UPI. The banks settle up with each other only a few times a day. When does the canteen’s account get the money?",
                 "options": [
                   {
                     "id": "a",
@@ -4812,7 +4812,7 @@
                 "sourceRefs": [
                   "pib-upi"
                 ],
-                "stem": "UPI's network carries payments every hour of every day. In one month of 31 days it carried about 16.58 billion payments. About how many million is that per day?",
+                "stem": "UPI’s network carries payments every hour of every day. In one month of 31 days it carried about 16.58 billion payments. About how many million is that per day?",
                 "options": [
                   {
                     "id": "a",
@@ -4920,7 +4920,7 @@
                   "npci-oc220",
                   "sanchar-chakshu"
                 ],
-                "stem": "A stranger sends Rohan a QR code: 'Scan it and enter your UPI PIN to get your ₹2,000 refund.' Predict what happens if he does.",
+                "stem": "A stranger sends Rohan a QR code: ‘Scan it and enter your UPI PIN to get your ₹2,000 refund.’ Predict what happens if he does.",
                 "options": [
                   {
                     "id": "a",
@@ -4979,7 +4979,7 @@
               {
                 "id": "upi-path-m2",
                 "name": "App alone moves cash",
-                "correction": "The app starts the request while NPCI's network and the banks do the transfer.",
+                "correction": "The app starts the request while NPCI’s network and the banks do the transfer.",
                 "sourceRefs": [
                   "rbi-booklet"
                 ]
@@ -5229,9 +5229,9 @@
                   "options": [
                     {
                       "id": "a",
-                      "text": "Your bank and the payee's bank, linked by NPCI.",
+                      "text": "Your bank and the payee’s bank, linked by NPCI.",
                       "correct": true,
-                      "feedback": "Right. The banks move the money over NPCI's network."
+                      "feedback": "Right. The banks move the money over NPCI’s network."
                     },
                     {
                       "id": "b",
@@ -5247,7 +5247,7 @@
                     }
                   ]
                 },
-                "teach": "Your app only sends the request. NPCI's network carries it between banks, and your bank pays out while the other bank pays in. Since banks link through NPCI, any UPI app works, any bank, any hour.",
+                "teach": "Your app only sends the request. NPCI’s network carries it between banks, and your bank pays out while the other bank pays in. Since banks link through NPCI, any UPI app works, any bank, any hour.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -5261,15 +5261,15 @@
                   "ask": "Tap the part that carries the request.",
                   "parts": [
                     "Ravi pays ₹50 for chai,",
-                    "NPCI's network passes the request between the banks,",
-                    "and the stall's bank account goes up by ₹50."
+                    "NPCI’s network passes the request between the banks,",
+                    "and the stall’s bank account goes up by ₹50."
                   ],
-                  "spot": "NPCI's network passes the request between the banks,",
-                  "feedback": "NPCI's network links the two banks, so the request reaches the stall's bank."
+                  "spot": "NPCI’s network passes the request between the banks,",
+                  "feedback": "NPCI’s network links the two banks, so the request reaches the stall’s bank."
                 },
                 "guided": [
                   {
-                    "stem": "Ravi's UPI app is made by a company that is not his bank. Can he still pay by UPI?",
+                    "stem": "Ravi’s UPI app is made by a company that is not his bank. Can he still pay by UPI?",
                     "hint": "Who really moves the money?",
                     "options": [
                       {
@@ -5348,9 +5348,9 @@
                 "example": {
                   "ask": "Tap the step that lets money leave.",
                   "parts": [
-                    "Meena scans the canteen's QR code,",
+                    "Meena scans the canteen’s QR code,",
                     "types ₹40 and enters her UPI PIN,",
-                    "and the money moves to the canteen's bank."
+                    "and the money moves to the canteen’s bank."
                   ],
                   "spot": "types ₹40 and enters her UPI PIN,",
                   "feedback": "Entering her UPI PIN on her own phone approves the payment, so the ₹40 can leave her account."
@@ -5701,7 +5701,7 @@
                 "sourceRefs": [
                   "nasa-phone"
                 ],
-                "stem": "On a video call from a dim hostel room, Priya's face looks speckled to her friends. What is the webcam doing?",
+                "stem": "On a video call from a dim hostel room, Priya’s face looks speckled to her friends. What is the webcam doing?",
                 "options": [
                   {
                     "id": "a",
@@ -5852,7 +5852,7 @@
                   "nasa-phone"
                 ],
                 "hook": {
-                  "stem": "What does one tiny spot on a phone's camera sensor measure?",
+                  "stem": "What does one tiny spot on a phone’s camera sensor measure?",
                   "options": [
                     {
                       "id": "a",
@@ -5887,7 +5887,7 @@
                 "example": {
                   "ask": "Tap where light becomes a signal.",
                   "parts": [
-                    "Light from Diya's face passes through the lens,",
+                    "Light from Diya’s face passes through the lens,",
                     "hits the tiny sensors on the chip,",
                     "and the phone builds a selfie from their signals."
                   ],
@@ -6113,7 +6113,7 @@
             "claims": [
               {
                 "id": "sky-colours-c1",
-                "text": "Shorter blue wavelengths scatter more easily in Earth's air than red ones.",
+                "text": "Shorter blue wavelengths scatter more easily in Earth’s air than red ones.",
                 "sourceRefs": [
                   "nasa-sky",
                   "hp-blusky"
@@ -6158,7 +6158,7 @@
               },
               {
                 "id": "sky-colours-c7",
-                "text": "In a lunar eclipse, the Moon looks red or orange because the sunlight reaching it is filtered through a thick slice of Earth's air.",
+                "text": "In a lunar eclipse, the Moon looks red or orange because the sunlight reaching it is filtered through a thick slice of Earth’s air.",
                 "sourceRefs": [
                   "nasa-sky"
                 ]
@@ -6433,13 +6433,13 @@
                 "sourceRefs": [
                   "nasa-sky"
                 ],
-                "stem": "In a total lunar eclipse, Earth blocks the direct sunlight, and the only light reaching the Moon skims through the air at Earth's edge. Why does the Moon then look red?",
+                "stem": "In a total lunar eclipse, Earth blocks the direct sunlight, and the only light reaching the Moon skims through the air at Earth’s edge. Why does the Moon then look red?",
                 "options": [
                   {
                     "id": "a",
-                    "text": "Earth's air scatters out the blue, so red light reaches it.",
+                    "text": "Earth’s air scatters out the blue, so red light reaches it.",
                     "correct": true,
-                    "feedback": "Air scatters blue, and the long path through the edge of Earth's air leaves mostly red light for the Moon.",
+                    "feedback": "Air scatters blue, and the long path through the edge of Earth’s air leaves mostly red light for the Moon.",
                     "sourceRefs": [
                       "nasa-sky"
                     ]
@@ -6448,7 +6448,7 @@
                     "id": "b",
                     "text": "The Sun turns red during the eclipse and lights the Moon.",
                     "correct": false,
-                    "feedback": "The Sun has not changed colour. Light reaching the Moon passes through Earth's air, which filters out shorter waves.",
+                    "feedback": "The Sun has not changed colour. Light reaching the Moon passes through Earth’s air, which filters out shorter waves.",
                     "sourceRefs": [
                       "nasa-sky"
                     ],
@@ -6458,9 +6458,9 @@
                   },
                   {
                     "id": "c",
-                    "text": "The light passes through Earth's oceans and turns red.",
+                    "text": "The light passes through Earth’s oceans and turns red.",
                     "correct": false,
-                    "feedback": "Light cannot pass through Earth. It skims through the air at Earth's edge.",
+                    "feedback": "Light cannot pass through Earth. It skims through the air at Earth’s edge.",
                     "sourceRefs": [
                       "nasa-sky"
                     ]
@@ -6875,7 +6875,7 @@
               "gsu-pressure",
               "ncert-thermal"
             ],
-            "rule": "Higher pressure raises water's boiling point. A sealed cooker reaches about 121°C, so food cooks faster. Its vent weight lets out steam to hold the pressure steady. Keep the vent clear and open the lid only once the pressure has dropped.",
+            "rule": "Higher pressure raises water’s boiling point. A sealed cooker reaches about 121°C, so food cooks faster. Its vent weight lets out steam to hold the pressure steady. Keep the vent clear and open the lid only once the pressure has dropped.",
             "ruleSourceRefs": [
               "gsu-pressure",
               "ncert-thermal",
@@ -6929,7 +6929,7 @@
               },
               {
                 "id": "pressure-cooker-c7",
-                "text": "The 2006 Indian standard's instructions say to fill a cooker no more than two thirds full, or half full for foods that swell, and warn that frothy food can block the vent.",
+                "text": "The 2006 Indian standard’s instructions say to fill a cooker no more than two thirds full, or half full for foods that swell, and warn that frothy food can block the vent.",
                 "sourceRefs": [
                   "bis-cooker"
                 ]
@@ -6958,7 +6958,7 @@
                   "csu-altitude",
                   "ncert-thermal"
                 ],
-                "stem": "On a college trek high in the hills, the group's dal takes far longer to soften in an open pot than at home. What best explains it?",
+                "stem": "On a college trek high in the hills, the group’s dal takes far longer to soften in an open pot than at home. What best explains it?",
                 "options": [
                   {
                     "id": "a",
@@ -6972,7 +6972,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "Thin mountain air lets the pot's heat escape much faster.",
+                    "text": "Thin mountain air lets the pot’s heat escape much faster.",
                     "correct": false,
                     "feedback": "Heat loss is not the main issue. The water itself boils cooler up high.",
                     "sourceRefs": [
@@ -7173,7 +7173,7 @@
                   "bis-cooker",
                   "gsu-pressure"
                 ],
-                "stem": "Put the steps of a cooker's whistle in order.",
+                "stem": "Put the steps of a cooker’s whistle in order.",
                 "options": [
                   {
                     "id": "a",
@@ -7491,7 +7491,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "An open pot of water is boiling hard. You turn the flame up. What happens to the water's temperature?",
+                    "stem": "An open pot of water is boiling hard. You turn the flame up. What happens to the water’s temperature?",
                     "hint": "Watch what extra heat does once boiling starts.",
                     "options": [
                       {
@@ -7591,13 +7591,13 @@
                         "id": "b",
                         "text": "The pot, on its big flame.",
                         "correct": false,
-                        "feedback": "A big flame cannot push an open boil past 100°C. The cooker's pressure makes it hotter."
+                        "feedback": "A big flame cannot push an open boil past 100°C. The cooker’s pressure makes it hotter."
                       },
                       {
                         "id": "c",
                         "text": "Both the same.",
                         "correct": false,
-                        "feedback": "The cooker's pressure makes its water hotter than the open pot."
+                        "feedback": "The cooker’s pressure makes its water hotter than the open pot."
                       }
                     ]
                   }
@@ -7613,7 +7613,7 @@
                   "gsu-pressure"
                 ],
                 "hook": {
-                  "stem": "What does the weight on top of a cooker's vent do?",
+                  "stem": "What does the weight on top of a cooker’s vent do?",
                   "options": [
                     {
                       "id": "a",

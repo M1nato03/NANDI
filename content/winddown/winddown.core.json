@@ -11,10 +11,10 @@
   "body": {
     "moves": [
       { "id": "read-five-pages", "text": "Read 5 pages of a book.", "minutes": 10, "kind": "read" },
-      { "id": "lay-out-clothes", "text": "Lay out tomorrow's clothes.", "minutes": 3, "kind": "prepare" },
+      { "id": "lay-out-clothes", "text": "Lay out tomorrow’s clothes.", "minutes": 3, "kind": "prepare" },
       { "id": "window-breaths", "text": "Take 10 slow breaths by the window.", "minutes": 2, "kind": "quiet" },
       { "id": "tidy-desk", "text": "Tidy the desk for 5 minutes.", "minutes": 5, "kind": "tidy" },
-      { "id": "first-step", "text": "Write tomorrow's first step on paper.", "minutes": 3, "kind": "write" },
+      { "id": "first-step", "text": "Write tomorrow’s first step on paper.", "minutes": 3, "kind": "write" },
       { "id": "neck-shoulders", "text": "Stretch your neck and shoulders for 3 minutes.", "minutes": 3, "kind": "body" },
       { "id": "read-poem", "text": "Read a poem aloud.", "minutes": 3, "kind": "read" },
       { "id": "fill-water-bottle", "text": "Fill a water bottle for the morning.", "minutes": 2, "kind": "prepare" },

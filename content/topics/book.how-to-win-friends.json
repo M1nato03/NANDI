@@ -4,7 +4,7 @@
   "schema": 1,
   "minAppVersion": "0.1.0",
   "title": "How to Win Friends and Influence People",
-  "description": "Parts One to Four of Dale Carnegie's 1936 book: handling people, making people like you, winning people over, and changing people kindly. Thirty ideas for meeting people with care.",
+  "description": "Parts One to Four of Dale Carnegie’s 1936 book: handling people, making people like you, winning people over, and changing people kindly. Thirty ideas for meeting people with care.",
   "author": "codex",
   "createdAt": "2026-10-26T00:00:00.000Z",
   "kind": "topic",
@@ -12,7 +12,7 @@
     "topic": {
       "id": "how-to-win-friends",
       "title": "How to Win Friends and Influence People",
-      "description": "Parts One to Four of Dale Carnegie's 1936 book. Practice kind, clear talks in daily life."
+      "description": "Parts One to Four of Dale Carnegie’s 1936 book. Practice kind, clear talks in daily life."
     },
     "book": {
       "title": "How to Win Friends and Influence People",
@@ -44,7 +44,7 @@
               "carnegie",
               "feedback"
             ],
-            "rule": "Carnegie urges us to avoid blame and look for the other person's reasons. When a real error needs fixing, name the task with care; that added step is informed by feedback research.",
+            "rule": "Carnegie urges us to avoid blame and look for the other person’s reasons. When a real error needs fixing, name the task with care; that added step is informed by feedback research.",
             "ruleSourceRefs": [
               "carnegie",
               "feedback"
@@ -52,7 +52,7 @@
             "claims": [
               {
                 "id": "htwf-criticism-c1",
-                "text": "Carnegie's advice in Part One, chapter 1: avoid blame and try to understand why people act as they do.",
+                "text": "Carnegie’s advice in Part One, chapter 1: avoid blame and try to understand why people act as they do.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -237,7 +237,7 @@
                 "conceptId": "htwf-criticism",
                 "step": "htwf-criticism-s3",
                 "job": "reverse",
-                "stem": "A colleague says Carnegie's rule means that a missed safety check cannot be raised. Which reading is sound?",
+                "stem": "A colleague says Carnegie’s rule means that a missed safety check cannot be raised. Which reading is sound?",
                 "difficultySeed": 3,
                 "misconceptionTags": [
                   "htwf-criticism-m2"
@@ -880,7 +880,7 @@
                   {
                     "id": "f",
                     "text": "The invoice has a sound total.",
-                    "feedback": "This result links to the teammate's careful check.",
+                    "feedback": "This result links to the teammate’s careful check.",
                     "correct": true,
                     "sourceRefs": [
                       "gratitude"
@@ -1035,7 +1035,7 @@
               },
               {
                 "id": "praise",
-                "title": "The effects of praise on children's intrinsic motivation",
+                "title": "The effects of praise on children’s intrinsic motivation",
                 "publisher": "Henderlong and Lepper, Psychological Bulletin",
                 "year": 2002,
                 "url": "https://pubmed.ncbi.nlm.nih.gov/12206194/"
@@ -1131,7 +1131,7 @@
                     }
                   ]
                 },
-                "teach": "A clear thank you can show that someone's help mattered. In studies, thanked helpers felt valued, so some chose to help again.",
+                "teach": "A clear thank you can show that someone’s help mattered. In studies, thanked helpers felt valued, so some chose to help again.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -1148,7 +1148,7 @@
                     "Thank you for checking it."
                   ],
                   "spot": "The parcels went to the right desks.",
-                  "feedback": "That result shows why the colleague's time mattered."
+                  "feedback": "That result shows why the colleague’s time mattered."
                 },
                 "guided": [
                   {
@@ -1159,7 +1159,7 @@
                         "id": "a",
                         "text": "It let me get the boxes inside.",
                         "correct": true,
-                        "feedback": "The result shows how the neighbour's act helped you."
+                        "feedback": "The result shows how the neighbour’s act helped you."
                       },
                       {
                         "id": "b",
@@ -1387,7 +1387,7 @@
                 "conceptId": "htwf-shared-interest",
                 "step": "htwf-shared-interest-s1",
                 "job": "transfer",
-                "stem": "At a college club, you need help with a notice board. Which question hears a member's aim first?",
+                "stem": "At a college club, you need help with a notice board. Which question hears a member’s aim first?",
                 "difficultySeed": 1,
                 "misconceptionTags": [
                   "htwf-shared-interest-m1"
@@ -1568,7 +1568,7 @@
                   {
                     "id": "a",
                     "text": "No, their choice still counts.",
-                    "feedback": "Hearing a person's aims can aid a fair plan, but it gives you no claim to their agreement.",
+                    "feedback": "Hearing a person’s aims can aid a fair plan, but it gives you no claim to their agreement.",
                     "correct": true,
                     "sourceRefs": [
                       "carnegie",
@@ -1641,7 +1641,7 @@
               {
                 "id": "htwf-shared-interest-m1",
                 "name": "My goal is enough",
-                "correction": "Ask about the other person's time and aims before a shared plan is made.",
+                "correction": "Ask about the other person’s time and aims before a shared plan is made.",
                 "sourceRefs": [
                   "carnegie",
                   "autonomy"
@@ -1727,7 +1727,7 @@
                 "guided": [
                   {
                     "stem": "A friend may help move a table. What could you ask first?",
-                    "hint": "Learn about the friend's time.",
+                    "hint": "Learn about the friend’s time.",
                     "options": [
                       {
                         "id": "a",
@@ -1744,7 +1744,7 @@
                     ]
                   }
                 ],
-                "takeaway": "Hear the other person's aims first."
+                "takeaway": "Hear the other person’s aims first."
               },
               {
                 "id": "htwf-shared-interest-s2",
@@ -1811,7 +1811,7 @@
                         "id": "b",
                         "text": "Make tea now; I have decided.",
                         "correct": false,
-                        "feedback": "The task is set without hearing the other person's view."
+                        "feedback": "The task is set without hearing the other person’s view."
                       }
                     ]
                   }
@@ -1895,7 +1895,7 @@
                   "text": "Lead with your aim,",
                   "slot": 0,
                   "misconceptionId": "htwf-shared-interest-m1",
-                  "fix": "Hear the other person's aims before you plan together."
+                  "fix": "Hear the other person’s aims before you plan together."
                 },
                 {
                   "text": "offer one fixed route,",
@@ -1934,7 +1934,7 @@
               "guesses": [
                 {
                   "answer": "yes",
-                  "why": "This card asks what fits the friend's day.",
+                  "why": "This card asks what fits the friend’s day.",
                   "act": "open-book"
                 },
                 {
@@ -1944,7 +1944,7 @@
                 },
                 {
                   "answer": "no",
-                  "why": "This card skips the friend's right to choose.",
+                  "why": "This card skips the friend’s right to choose.",
                   "act": "close-book"
                 }
               ],
@@ -2002,7 +2002,7 @@
             "claims": [
               {
                 "id": "htwf-genuine-interest-c1",
-                "text": "Carnegie's advice in Part Two, chapter 1: take a genuine interest in other people and what matters to them.",
+                "text": "Carnegie’s advice in Part Two, chapter 1: take a genuine interest in other people and what matters to them.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -2223,7 +2223,7 @@
                 "conceptId": "htwf-genuine-interest",
                 "step": "htwf-genuine-interest-s3",
                 "job": "recall",
-                "stem": "At a college canteen, how many of four questions show genuine interest if two ask about a friend's project, one asks for a favour, and one changes the subject?",
+                "stem": "At a college canteen, how many of four questions show genuine interest if two ask about a friend’s project, one asks for a favour, and one changes the subject?",
                 "difficultySeed": 3,
                 "misconceptionTags": [
                   "htwf-genuine-interest-m1"
@@ -2235,7 +2235,7 @@
                   {
                     "id": "a",
                     "text": "2 project questions",
-                    "feedback": "Only the two questions about the friend's work invite them to share it.",
+                    "feedback": "Only the two questions about the friend’s work invite them to share it.",
                     "correct": true,
                     "sourceRefs": [
                       "questions"
@@ -2290,7 +2290,7 @@
               },
               {
                 "id": "questions",
-                "title": "It Doesn't Hurt to Ask: Question-Asking Increases Liking",
+                "title": "It Doesn’t Hurt to Ask: Question-Asking Increases Liking",
                 "publisher": "Huang et al., Journal of Personality and Social Psychology",
                 "year": 2017,
                 "url": "https://dash.harvard.edu/entities/publication/73120379-2eb6-6bd4-e053-0100007fdf3b"
@@ -2602,7 +2602,7 @@
             "claims": [
               {
                 "id": "htwf-smile-c1",
-                "text": "Carnegie's advice in Part Two, chapter 2: greet people with a sincere smile when the moment fits.",
+                "text": "Carnegie’s advice in Part Two, chapter 2: greet people with a sincere smile when the moment fits.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -3090,7 +3090,7 @@
                     ]
                   }
                 ],
-                "takeaway": "Let the person's mood guide your smile."
+                "takeaway": "Let the person’s mood guide your smile."
               },
               {
                 "id": "htwf-smile-s3",
@@ -3561,7 +3561,7 @@
               },
               {
                 "id": "nameReview",
-                "title": "Which Information Helps Resolve Recall Failures for Familiar People's Names?",
+                "title": "Which Information Helps Resolve Recall Failures for Familiar People’s Names?",
                 "publisher": "Brédart, Frontiers in Psychology",
                 "year": 2019,
                 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7186800/"
@@ -4167,7 +4167,7 @@
               },
               {
                 "id": "listenField",
-                "title": "Listen for a change? A longitudinal field experiment on listening's potential to enhance persuasion",
+                "title": "Listen for a change? A longitudinal field experiment on listening’s potential to enhance persuasion",
                 "publisher": "Proceedings of the National Academy of Sciences",
                 "year": 2025,
                 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873821/"
@@ -4188,7 +4188,7 @@
                       "id": "a",
                       "text": "Ask what part of the day was hard.",
                       "correct": true,
-                      "feedback": "The question stays with your mate's hard day."
+                      "feedback": "The question stays with your mate’s hard day."
                     },
                     {
                       "id": "b",
@@ -4509,7 +4509,7 @@
                 "conceptId": "htwf-others-interests",
                 "step": "htwf-others-interests-s1",
                 "job": "transfer",
-                "stem": "Your teammate at the cricket club loved last week's match. What can you ask?",
+                "stem": "Your teammate at the cricket club loved last week’s match. What can you ask?",
                 "difficultySeed": 1,
                 "misconceptionTags": [
                   "htwf-others-interests-m1"
@@ -5181,7 +5181,7 @@
                   {
                     "id": "a",
                     "text": "Name the cook’s care with your order.",
-                    "feedback": "Naming the cook's care makes your thanks true.",
+                    "feedback": "Naming the cook’s care makes your thanks true.",
                     "correct": true,
                     "sourceRefs": [
                       "gratitude"
@@ -5443,7 +5443,7 @@
                       "id": "a",
                       "text": "Name the cook’s care with your order.",
                       "correct": true,
-                      "feedback": "You name the cook's care with your order."
+                      "feedback": "You name the cook’s care with your order."
                     },
                     {
                       "id": "b",
@@ -5514,7 +5514,7 @@
                       "id": "b",
                       "text": "Yes, they now owe you a favour.",
                       "correct": false,
-                      "feedback": "The clerk's help does not create a debt to you."
+                      "feedback": "The clerk’s help does not create a debt to you."
                     }
                   ]
                 },
@@ -5602,7 +5602,7 @@
                 }
               ],
               "newDay": {
-                "caption": "New day: a cook takes care with Chiku's order at the canteen.",
+                "caption": "New day: a cook takes care with Chiku’s order at the canteen.",
                 "prop": "book",
                 "question": "Will Chiku thank the clerk sincerely?"
               },
@@ -6281,7 +6281,7 @@
             "hookSourceRefs": [
               "carnegie"
             ],
-            "rule": "Respect the other person's opinion and avoid a blunt declaration that they are wrong. If a fact matters, check it together with care.",
+            "rule": "Respect the other person’s opinion and avoid a blunt declaration that they are wrong. If a fact matters, check it together with care.",
             "ruleSourceRefs": [
               "carnegie",
               "correction"
@@ -6368,7 +6368,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "Ask about the teammate's late shift.",
+                    "text": "Ask about the teammate’s late shift.",
                     "feedback": "The question invites the teammate to explain the timing that affects them.",
                     "correct": true,
                     "sourceRefs": [
@@ -6387,7 +6387,7 @@
                   {
                     "id": "c",
                     "text": "Name your own schedule calmly.",
-                    "feedback": "Your needs can be stated without cutting down the teammate's view.",
+                    "feedback": "Your needs can be stated without cutting down the teammate’s view.",
                     "correct": true,
                     "sourceRefs": [
                       "carnegie"
@@ -6954,7 +6954,7 @@
             "claims": [
               {
                 "id": "htwf-admit-error-c1",
-                "text": "Carnegie's advice in Part Three, chapter 3: when you are wrong, admit it promptly and plainly.",
+                "text": "Carnegie’s advice in Part Three, chapter 3: when you are wrong, admit it promptly and plainly.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -8317,7 +8317,7 @@
                   {
                     "id": "a",
                     "text": "It studied health care, not clubs.",
-                    "feedback": "Right. The review was about health care, not Carnegie's rule.",
+                    "feedback": "Right. The review was about health care, not Carnegie’s rule.",
                     "correct": true,
                     "sourceRefs": [
                       "mi"
@@ -8684,7 +8684,7 @@
               ]
             },
             "chiku": {
-              "ask": "My team can't agree on the college event. Where do I start? Give me one card.",
+              "ask": "My team can’t agree on the college event. Where do I start? Give me one card.",
               "cards": [
                 {
                   "text": "Ask if we both want clear signs.",
@@ -8767,7 +8767,7 @@
             "claims": [
               {
                 "id": "htwf-let-them-talk-c1",
-                "text": "Carnegie's advice in Part Three, chapter 6: give the other person ample time to explain their view before making your case.",
+                "text": "Carnegie’s advice in Part Three, chapter 6: give the other person ample time to explain their view before making your case.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -8930,7 +8930,7 @@
                   {
                     "id": "b",
                     "text": "It made each listener win the point.",
-                    "feedback": "The field test found listening did not add to the listener's sway.",
+                    "feedback": "The field test found listening did not add to the listener’s sway.",
                     "correct": false,
                     "sourceRefs": [
                       "questions"
@@ -9049,14 +9049,14 @@
               },
               {
                 "id": "questions",
-                "title": "It Doesn't Hurt to Ask: Question-Asking Increases Liking",
+                "title": "It Doesn’t Hurt to Ask: Question-Asking Increases Liking",
                 "publisher": "Huang et al., Journal of Personality and Social Psychology",
                 "year": 2017,
                 "url": "https://dash.harvard.edu/entities/publication/73120379-2eb6-6bd4-e053-0100007fdf3b"
               },
               {
                 "id": "listenField",
-                "title": "Listen for a change? A longitudinal field experiment on listening's potential to enhance persuasion",
+                "title": "Listen for a change? A longitudinal field experiment on listening’s potential to enhance persuasion",
                 "publisher": "Proceedings of the National Academy of Sciences",
                 "year": 2025,
                 "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873821/"
@@ -9376,7 +9376,7 @@
             "claims": [
               {
                 "id": "htwf-own-idea-c1",
-                "text": "Carnegie's advice in Part Three, chapter 7: invite the other person to shape the plan.",
+                "text": "Carnegie’s advice in Part Three, chapter 7: invite the other person to shape the plan.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -9513,7 +9513,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "They must accept the manager's original time slot.",
+                    "text": "They must accept the manager’s original time slot.",
                     "feedback": "Inviting input does not oblige the team to endorse a fixed plan.",
                     "correct": false,
                     "misconceptionIds": [
@@ -9746,7 +9746,7 @@
                         "id": "b",
                         "text": "Shall I book my usual restaurant?",
                         "correct": false,
-                        "feedback": "That starts with the cousin's choice, not the family's needs."
+                        "feedback": "That starts with the cousin’s choice, not the family’s needs."
                       }
                     ]
                   }
@@ -9765,7 +9765,7 @@
                   "options": [
                     {
                       "id": "a",
-                      "text": "Let's compare halls with both features.",
+                      "text": "Let’s compare halls with both features.",
                       "correct": true,
                       "feedback": "The group can test options against what members named."
                     },
@@ -9777,7 +9777,7 @@
                     }
                   ]
                 },
-                "teach": "A member's idea matters when it can change the plan, so test it against the group's needs.",
+                "teach": "A member’s idea matters when it can change the plan, so test it against the group’s needs.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -9787,13 +9787,13 @@
                   ]
                 },
                 "example": {
-                  "ask": "Tap the use of the member's idea.",
+                  "ask": "Tap the use of the member’s idea.",
                   "parts": [
                     "One club member needs a projector.",
                     "The library has one available.",
-                    "Let's check its booking slot."
+                    "Let’s check its booking slot."
                   ],
-                  "spot": "Let's check its booking slot.",
+                  "spot": "Let’s check its booking slot.",
                   "feedback": "That turns the suggestion into a practical next check."
                 },
                 "guided": [
@@ -9805,7 +9805,7 @@
                         "id": "a",
                         "text": "Try a twenty-minute agenda.",
                         "correct": true,
-                        "feedback": "The new agenda puts the colleague's idea to work."
+                        "feedback": "The new agenda puts the colleague’s idea to work."
                       },
                       {
                         "id": "b",
@@ -9830,7 +9830,7 @@
                   "options": [
                     {
                       "id": "a",
-                      "text": "Let's check another hall with the same features.",
+                      "text": "Let’s check another hall with the same features.",
                       "correct": true,
                       "feedback": "The need survives even when that room is unavailable."
                     },
@@ -9838,7 +9838,7 @@
                       "id": "b",
                       "text": "Your idea was bad.",
                       "correct": false,
-                      "feedback": "The booking problem does not make the member's need foolish."
+                      "feedback": "The booking problem does not make the member’s need foolish."
                     }
                   ]
                 },
@@ -9985,7 +9985,7 @@
             "hookSourceRefs": [
               "carnegie"
             ],
-            "rule": "Look at the problem from the other person's position before making a request. Their constraints may reveal a workable option, while your own needs still matter.",
+            "rule": "Look at the problem from the other person’s position before making a request. Their constraints may reveal a workable option, while your own needs still matter.",
             "ruleSourceRefs": [
               "carnegie",
               "view"
@@ -9993,7 +9993,7 @@
             "claims": [
               {
                 "id": "htwf-their-view-c1",
-                "text": "Carnegie's advice in Part Three, chapter 8: look at the issue from the other person’s side.",
+                "text": "Carnegie’s advice in Part Three, chapter 8: look at the issue from the other person’s side.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -10023,7 +10023,7 @@
                 "conceptId": "htwf-their-view",
                 "step": "htwf-their-view-s1",
                 "job": "transfer",
-                "stem": "A Chennai shop says your parcel cannot arrive tonight. Which question explores the seller's constraint?",
+                "stem": "A Chennai shop says your parcel cannot arrive tonight. Which question explores the seller’s constraint?",
                 "difficultySeed": 1,
                 "misconceptionTags": [
                   "htwf-their-view-m1"
@@ -10081,7 +10081,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "Explain the group's deadline.",
+                    "text": "Explain the group’s deadline.",
                     "feedback": "Your group needs the slides too, so tell the classmate when they are due.",
                     "correct": true,
                     "sourceRefs": [
@@ -10110,7 +10110,7 @@
                 "conceptId": "htwf-their-view",
                 "step": "htwf-their-view-s2",
                 "job": "combine",
-                "stem": "A manager learns that a teammate's train was cancelled. What might change in the work plan?",
+                "stem": "A manager learns that a teammate’s train was cancelled. What might change in the work plan?",
                 "difficultySeed": 2,
                 "misconceptionTags": [
                   "htwf-their-view-m1"
@@ -10198,7 +10198,7 @@
                   {
                     "id": "a",
                     "text": "Ask whether a deposit or another pickup time works.",
-                    "feedback": "The question tests an option without denying the shop's limit.",
+                    "feedback": "The question tests an option without denying the shop’s limit.",
                     "correct": true,
                     "sourceRefs": [
                       "care"
@@ -10319,7 +10319,7 @@
                       "id": "a",
                       "text": "What held up the parcel?",
                       "correct": true,
-                      "feedback": "The question seeks the seller's actual constraint."
+                      "feedback": "The question seeks the seller’s actual constraint."
                     },
                     {
                       "id": "b",
@@ -10384,17 +10384,17 @@
                       "id": "a",
                       "text": "I need the item for tomorrow morning.",
                       "correct": true,
-                      "feedback": "The buyer's time limit is also relevant."
+                      "feedback": "The buyer’s time limit is also relevant."
                     },
                     {
                       "id": "b",
                       "text": "Then my timing does not matter.",
                       "correct": false,
-                      "feedback": "Hearing one side does not erase the other side's need."
+                      "feedback": "Hearing one side does not erase the other side’s need."
                     }
                   ]
                 },
-                "teach": "Both sides have needs, so state your own deadline after you hear the seller's limit.",
+                "teach": "Both sides have needs, so state your own deadline after you hear the seller’s limit.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -10404,7 +10404,7 @@
                   ]
                 },
                 "example": {
-                  "ask": "Tap the buyer's real need.",
+                  "ask": "Tap the buyer’s real need.",
                   "parts": [
                     "The courier has finished today.",
                     "The buyer needs the item by 9 a.m.",
@@ -10602,7 +10602,7 @@
             "hookSourceRefs": [
               "carnegie"
             ],
-            "rule": "Acknowledge a person's concern in words you mean, then ask what would help. Care does not require a promise you cannot keep or agreement with every request.",
+            "rule": "Acknowledge a person’s concern in words you mean, then ask what would help. Care does not require a promise you cannot keep or agreement with every request.",
             "ruleSourceRefs": [
               "carnegie",
               "care"
@@ -10610,7 +10610,7 @@
             "claims": [
               {
                 "id": "htwf-sympathy-c1",
-                "text": "Carnegie's advice in Part Three, chapter 9: show care for the other person’s ideas and wishes.",
+                "text": "Carnegie’s advice in Part Three, chapter 9: show care for the other person’s ideas and wishes.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -10946,7 +10946,7 @@
                     }
                   ]
                 },
-                "teach": "Name the baby's sleep worry so your neighbour can tell you if you heard it right.",
+                "teach": "Name the baby’s sleep worry so your neighbour can tell you if you heard it right.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -10974,7 +10974,7 @@
                         "id": "a",
                         "text": "Speaking first feels hard for you.",
                         "correct": true,
-                        "feedback": "The words stay close to the friend's stated worry."
+                        "feedback": "The words stay close to the friend’s stated worry."
                       },
                       {
                         "id": "b",
@@ -11025,9 +11025,9 @@
                   "parts": [
                     "The event has music.",
                     "The baby sleeps nearby.",
-                    "Would a nine o'clock finish help?"
+                    "Would a nine o’clock finish help?"
                   ],
-                  "spot": "Would a nine o'clock finish help?",
+                  "spot": "Would a nine o’clock finish help?",
                   "feedback": "The proposed finish responds to the bedtime concern."
                 },
                 "guided": [
@@ -11039,7 +11039,7 @@
                         "id": "a",
                         "text": "What handoff time gives you enough review time?",
                         "correct": true,
-                        "feedback": "The question makes the teammate's concern part of the plan."
+                        "feedback": "The question makes the teammate’s concern part of the plan."
                       },
                       {
                         "id": "b",
@@ -11129,7 +11129,7 @@
                   "text": "Dismiss the worry,",
                   "slot": 0,
                   "misconceptionId": "htwf-sympathy-m1",
-                  "fix": "A sleeping baby's noise concern deserves a hearing."
+                  "fix": "A sleeping baby’s noise concern deserves a hearing."
                 },
                 {
                   "text": "promise the impossible,",
@@ -11227,7 +11227,7 @@
             "claims": [
               {
                 "id": "htwf-better-motives-c1",
-                "text": "Carnegie's advice in Part Three, chapter 10: invite a fair reason to help others.",
+                "text": "Carnegie’s advice in Part Three, chapter 10: invite a fair reason to help others.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -11624,7 +11624,7 @@
                       "id": "b",
                       "text": "Talk about how noble the cause sounds while you hide the extra work time.",
                       "correct": false,
-                      "feedback": "A worthy goal does not erase the worker's time."
+                      "feedback": "A worthy goal does not erase the worker’s time."
                     }
                   ]
                 },
@@ -11707,15 +11707,15 @@
                   "parts": [
                     "One worker must catch a bus.",
                     "They cannot wait for collection.",
-                    "Let's find another pickup helper."
+                    "Let’s find another pickup helper."
                   ],
-                  "spot": "Let's find another pickup helper.",
+                  "spot": "Let’s find another pickup helper.",
                   "feedback": "The plan changes without blaming the worker."
                 },
                 "guided": [
                   {
                     "stem": "A neighbour cannot join the stairwell clean-up. What can follow?",
-                    "hint": "Keep the shared aim without demanding this person's time.",
+                    "hint": "Keep the shared aim without demanding this person’s time.",
                     "options": [
                       {
                         "id": "a",
@@ -11764,7 +11764,7 @@
               "ask": "The shop has safe bread left over. How could I invite staff to help neighbours? Give me one card.",
               "cards": [
                 {
-                  "text": "Explain the food group's pickup plan",
+                  "text": "Explain the food group’s pickup plan",
                   "correct": true
                 },
                 {
@@ -11844,7 +11844,7 @@
             "claims": [
               {
                 "id": "htwf-show-idea-c1",
-                "text": "Carnegie's advice in Part Three, chapter 11: show an idea in a vivid, honest way.",
+                "text": "Carnegie’s advice in Part Three, chapter 11: show an idea in a vivid, honest way.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -11923,7 +11923,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "List each route's fare and duration.",
+                    "text": "List each route’s fare and duration.",
                     "feedback": "These are the facts the family must compare.",
                     "correct": true,
                     "sourceRefs": [
@@ -12149,7 +12149,7 @@
               },
               {
                 "id": "message",
-                "title": "Message Design Choices Don't Make Much Difference to Persuasiveness and Can't Be Counted On-Not Even When Moderating Conditions Are Specified",
+                "title": "Message Design Choices Don’t Make Much Difference to Persuasiveness and Can’t Be Counted On-Not Even When Moderating Conditions Are Specified",
                 "publisher": "Frontiers in Psychology",
                 "year": 2021,
                 "url": "https://pubmed.ncbi.nlm.nih.gov/34267703/"
@@ -12206,7 +12206,7 @@
                     "options": [
                       {
                         "id": "a",
-                        "text": "Show where today's invoice would go.",
+                        "text": "Show where today’s invoice would go.",
                         "correct": true,
                         "feedback": "A real invoice makes the process easier to picture."
                       },
@@ -12304,7 +12304,7 @@
                     },
                     {
                       "id": "b",
-                      "text": "Say the chart has settled the club's needs without asking about access.",
+                      "text": "Say the chart has settled the club’s needs without asking about access.",
                       "correct": false,
                       "feedback": "A clear picture does not answer every need or preference."
                     }
@@ -12338,13 +12338,13 @@
                         "id": "a",
                         "text": "Is one change of train worth the lower fare?",
                         "correct": true,
-                        "feedback": "The question connects the map to the family's choice."
+                        "feedback": "The question connects the map to the family’s choice."
                       },
                       {
                         "id": "b",
                         "text": "A bright map proves that the whole group has to take this route.",
                         "correct": false,
-                        "feedback": "A map does not decide each traveller's preference."
+                        "feedback": "A map does not decide each traveller’s preference."
                       }
                     ]
                   }
@@ -12417,7 +12417,7 @@
               ],
               "truth": {
                 "answer": "yes",
-                "caption": "Chiku shows both figures and asks which hall meets the club's needs.",
+                "caption": "Chiku shows both figures and asks which hall meets the club’s needs.",
                 "act": "open-book"
               },
               "claimIds": [
@@ -12453,7 +12453,7 @@
             "hookSourceRefs": [
               "carnegie"
             ],
-            "rule": "Offer a specific goal people can choose, with a fair way to measure it. Keep the challenge about practice, never about a person's worth.",
+            "rule": "Offer a specific goal people can choose, with a fair way to measure it. Keep the challenge about practice, never about a person’s worth.",
             "ruleSourceRefs": [
               "carnegie",
               "challenge"
@@ -12461,7 +12461,7 @@
             "claims": [
               {
                 "id": "htwf-challenge-c1",
-                "text": "Carnegie's advice in Part Three, chapter 12: offer a challenge people may choose to try.",
+                "text": "Carnegie’s advice in Part Three, chapter 12: offer a challenge people may choose to try.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -12599,7 +12599,7 @@
                   {
                     "id": "b",
                     "text": "That anyone who misses is uncommitted.",
-                    "feedback": "One missed target does not establish a person's motive.",
+                    "feedback": "One missed target does not establish a person’s motive.",
                     "correct": false,
                     "misconceptionIds": [
                       "htwf-challenge-m1"
@@ -12852,7 +12852,7 @@
                       "id": "a",
                       "text": "Practise the catch first, then ask about the target.",
                       "correct": true,
-                      "feedback": "Support answers the player's stated need."
+                      "feedback": "Support answers the player’s stated need."
                     },
                     {
                       "id": "b",
@@ -12941,9 +12941,9 @@
                   "parts": [
                     "The target was ten.",
                     "The team made eight.",
-                    "Let's practise high catches next."
+                    "Let’s practise high catches next."
                   ],
-                  "spot": "Let's practise high catches next.",
+                  "spot": "Let’s practise high catches next.",
                   "feedback": "The review names a specific skill to improve."
                 },
                 "guided": [
@@ -12977,10 +12977,10 @@
               ],
               "decoys": [
                 {
-                  "text": "Rank people's worth,",
+                  "text": "Rank people’s worth,",
                   "slot": 0,
                   "misconceptionId": "htwf-challenge-m1",
-                  "fix": "A challenge belongs to the task, not a person's value."
+                  "fix": "A challenge belongs to the task, not a person’s value."
                 },
                 {
                   "text": "force the contest,",
@@ -13074,7 +13074,7 @@
             "prerequisites": [
               "htwf-challenge"
             ],
-            "hook": "A colleague's report is easy to follow, but its total is wrong. What real strength can you acknowledge before asking for a check?",
+            "hook": "A colleague’s report is easy to follow, but its total is wrong. What real strength can you acknowledge before asking for a check?",
             "hookSourceRefs": [
               "carnegie"
             ],
@@ -13086,7 +13086,7 @@
             "claims": [
               {
                 "id": "htwf-start-praise-c1",
-                "text": "Carnegie's advice in Part Four, chapter 1: start with sincere praise and thanks.",
+                "text": "Carnegie’s advice in Part Four, chapter 1: start with sincere praise and thanks.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -13203,7 +13203,7 @@
                 "conceptId": "htwf-start-praise",
                 "step": "htwf-start-praise-s2",
                 "job": "combine",
-                "stem": "At a college canteen, a cook made a tasty meal but missed a guest's allergy. What must the reply include?",
+                "stem": "At a college canteen, a cook made a tasty meal but missed a guest’s allergy. What must the reply include?",
                 "difficultySeed": 2,
                 "misconceptionTags": [
                   "htwf-start-praise-m1"
@@ -13391,7 +13391,7 @@
               },
               {
                 "id": "praise",
-                "title": "The effects of praise on children's intrinsic motivation: a review and synthesis",
+                "title": "The effects of praise on children’s intrinsic motivation: a review and synthesis",
                 "publisher": "Psychological Bulletin",
                 "year": 2002,
                 "url": "https://pubmed.ncbi.nlm.nih.gov/12206194/"
@@ -13471,7 +13471,7 @@
                   "thanks"
                 ],
                 "hook": {
-                  "stem": "After praising the report's structure, what should you add?",
+                  "stem": "After praising the report’s structure, what should you add?",
                   "options": [
                     {
                       "id": "a",
@@ -13566,15 +13566,15 @@
                   "parts": [
                     "The chart is readable.",
                     "Its safety limit is wrong.",
-                    "Let's correct the limit before sharing."
+                    "Let’s correct the limit before sharing."
                   ],
-                  "spot": "Let's correct the limit before sharing.",
+                  "spot": "Let’s correct the limit before sharing.",
                   "feedback": "The urgent fix stays central."
                 },
                 "guided": [
                   {
                     "stem": "A family recipe card lists an allergen incorrectly. What should you do?",
-                    "hint": "Protect readers while recognising the cook's effort.",
+                    "hint": "Protect readers while recognising the cook’s effort.",
                     "options": [
                       {
                         "id": "a",
@@ -13620,10 +13620,10 @@
               ]
             },
             "chiku": {
-              "ask": "My colleague's report reads well but has a wrong total. What can I say? Give me one card.",
+              "ask": "My colleague’s report reads well but has a wrong total. What can I say? Give me one card.",
               "cards": [
                 {
-                  "text": "Clear headings; let's check the total",
+                  "text": "Clear headings; let’s check the total",
                   "correct": true
                 },
                 {
@@ -13703,7 +13703,7 @@
             "claims": [
               {
                 "id": "htwf-indirect-fix-c1",
-                "text": "Carnegie's advice in Part Four, chapter 2: draw notice to an error without a public sting.",
+                "text": "Carnegie’s advice in Part Four, chapter 2: draw notice to an error without a public sting.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -14313,7 +14313,7 @@
             "claims": [
               {
                 "id": "htwf-own-mistake-first-c1",
-                "text": "Carnegie's advice in Part Four, chapter 3: speak of your own mistakes before you point to another person’s.",
+                "text": "Carnegie’s advice in Part Four, chapter 3: speak of your own mistakes before you point to another person’s.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -14354,7 +14354,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "I entered the wrong figure on Tuesday; let's check the total.",
+                    "text": "I entered the wrong figure on Tuesday; let’s check the total.",
                     "feedback": "You own the entry and invite a repair.",
                     "correct": true,
                     "sourceRefs": [
@@ -14565,7 +14565,7 @@
                   {
                     "id": "b",
                     "text": "3 errors",
-                    "feedback": "Taking blame for the agent's entry obscures who can correct it.",
+                    "feedback": "Taking blame for the agent’s entry obscures who can correct it.",
                     "correct": false,
                     "misconceptionIds": [
                       "htwf-own-mistake-first-m2"
@@ -14587,7 +14587,7 @@
               {
                 "id": "htwf-own-mistake-first-m1",
                 "name": "Admission means taking all blame",
-                "correction": "Own the line you wrote, and keep each person's part clear.",
+                "correction": "Own the line you wrote, and keep each person’s part clear.",
                 "sourceRefs": [
                   "carnegie"
                 ]
@@ -14675,7 +14675,7 @@
                     "options": [
                       {
                         "id": "a",
-                        "text": "I attached yesterday's version.",
+                        "text": "I attached yesterday’s version.",
                         "correct": true,
                         "feedback": "The team can now locate the version problem."
                       },
@@ -14767,13 +14767,13 @@
                   "options": [
                     {
                       "id": "a",
-                      "text": "I own the bill line; let's check the address separately.",
+                      "text": "I own the bill line; let’s check the address separately.",
                       "correct": true,
                       "feedback": "Each error stays tied to its source."
                     },
                     {
                       "id": "b",
-                      "text": "Take the blame for the courier's address entry as well as the bill line you wrote.",
+                      "text": "Take the blame for the courier’s address entry as well as the bill line you wrote.",
                       "correct": false,
                       "feedback": "A false blanket confession hides the address issue."
                     }
@@ -14875,7 +14875,7 @@
                 },
                 {
                   "answer": "no",
-                  "why": "Blame misses Chiku's typing mistake.",
+                  "why": "Blame misses Chiku’s typing mistake.",
                   "act": "close-book"
                 },
                 {
@@ -14918,7 +14918,7 @@
             "prerequisites": [
               "htwf-own-mistake-first"
             ],
-            "hook": "Your classmate's notes are needed for a group summary by Friday. How can you ask for a realistic handoff while making the deadline clear?",
+            "hook": "Your classmate’s notes are needed for a group summary by Friday. How can you ask for a realistic handoff while making the deadline clear?",
             "hookSourceRefs": [
               "carnegie"
             ],
@@ -14930,7 +14930,7 @@
             "claims": [
               {
                 "id": "htwf-ask-not-order-c1",
-                "text": "Carnegie's advice in Part Four, chapter 4: ask a question in place of a blunt order.",
+                "text": "Carnegie’s advice in Part Four, chapter 4: ask a question in place of a blunt order.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -15105,7 +15105,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "You will count everything tonight, won't you?",
+                    "text": "You will count everything tonight, won’t you?",
                     "feedback": "The leading question pressures agreement to a large task.",
                     "correct": false,
                     "misconceptionIds": [
@@ -15348,7 +15348,7 @@
                     "Could your section reach us Thursday?"
                   ],
                   "spot": "Could your section reach us Thursday?",
-                  "feedback": "The request connects the handoff to the group's editing time."
+                  "feedback": "The request connects the handoff to the group’s editing time."
                 },
                 "guided": [
                   {
@@ -15410,9 +15410,9 @@
                   "parts": [
                     "Half the notes are ready.",
                     "The rest needs another day.",
-                    "I'll edit the first half while you finish the rest."
+                    "I’ll edit the first half while you finish the rest."
                   ],
-                  "spot": "I'll edit the first half while you finish the rest.",
+                  "spot": "I’ll edit the first half while you finish the rest.",
                   "feedback": "Both people have a workable next action."
                 },
                 "guided": [
@@ -15424,7 +15424,7 @@
                         "id": "a",
                         "text": "I will call when the meeting starts.",
                         "correct": true,
-                        "feedback": "The plan fits the neighbour's answer."
+                        "feedback": "The plan fits the neighbour’s answer."
                       },
                       {
                         "id": "b",
@@ -15547,7 +15547,7 @@
             "claims": [
               {
                 "id": "htwf-save-face-c1",
-                "text": "Carnegie's advice in Part Four, chapter 5: help the other person keep dignity while an error is set right.",
+                "text": "Carnegie’s advice in Part Four, chapter 5: help the other person keep dignity while an error is set right.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -15588,7 +15588,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "Ask the writer privately to check the contractor's message.",
+                    "text": "Ask the writer privately to check the contractor’s message.",
                     "feedback": "The writer can verify and amend the time without a public rebuke.",
                     "correct": true,
                     "sourceRefs": [
@@ -15597,7 +15597,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "Announce the writer's mistake to the entire building.",
+                    "text": "Announce the writer’s mistake to the entire building.",
                     "feedback": "Public exposure adds shame without first checking the source.",
                     "correct": false,
                     "misconceptionIds": [
@@ -15615,7 +15615,7 @@
                 "conceptId": "htwf-save-face",
                 "step": "htwf-save-face-s1",
                 "job": "misconception",
-                "stem": "A college club omitted a volunteer's name from a poster. In what order can it repair the error?",
+                "stem": "A college club omitted a volunteer’s name from a poster. In what order can it repair the error?",
                 "difficultySeed": 1,
                 "misconceptionTags": [
                   "htwf-save-face-m1"
@@ -16039,7 +16039,7 @@
                     "options": [
                       {
                         "id": "a",
-                        "text": "Here is the corrected total for tomorrow's report.",
+                        "text": "Here is the corrected total for tomorrow’s report.",
                         "correct": true,
                         "feedback": "The team gets the fact it needs."
                       },
@@ -16099,7 +16099,7 @@
               "newDay": {
                 "caption": "New day: residents are planning around the repair.",
                 "prop": "book",
-                "question": "Will Chiku share the corrected hour without naming the error's author?"
+                "question": "Will Chiku share the corrected hour without naming the error’s author?"
               },
               "guesses": [
                 {
@@ -16160,7 +16160,7 @@
             "prerequisites": [
               "htwf-save-face"
             ],
-            "hook": "Your cousin's shop ledger still has errors, but this week's sales column is finally correct. What progress can you name without calling the whole ledger finished?",
+            "hook": "Your cousin’s shop ledger still has errors, but this week’s sales column is finally correct. What progress can you name without calling the whole ledger finished?",
             "hookSourceRefs": [
               "carnegie"
             ],
@@ -16172,7 +16172,7 @@
             "claims": [
               {
                 "id": "htwf-praise-progress-c1",
-                "text": "Carnegie's advice in Part Four, chapter 6: praise each step of real improvement.",
+                "text": "Carnegie’s advice in Part Four, chapter 6: praise each step of real improvement.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -16240,7 +16240,7 @@
                 "conceptId": "htwf-praise-progress",
                 "step": "htwf-praise-progress-s1",
                 "job": "misconception",
-                "stem": "A college draft has a clearer opening than last week's version. In what order should feedback go?",
+                "stem": "A college draft has a clearer opening than last week’s version. In what order should feedback go?",
                 "difficultySeed": 1,
                 "misconceptionTags": [
                   "htwf-praise-progress-m1"
@@ -16338,7 +16338,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "These two aisles are correct; let's check the last shelf together.",
+                    "text": "These two aisles are correct; let’s check the last shelf together.",
                     "feedback": "It marks the gain and identifies the remaining work.",
                     "correct": true,
                     "sourceRefs": [
@@ -16470,14 +16470,14 @@
               },
               {
                 "id": "process",
-                "title": "Parent praise to 1- to 3-year-olds predicts children's motivational frameworks 5 years later",
+                "title": "Parent praise to 1- to 3-year-olds predicts children’s motivational frameworks 5 years later",
                 "publisher": "Child Development",
                 "year": 2013,
                 "url": "https://pubmed.ncbi.nlm.nih.gov/23397904/"
               },
               {
                 "id": "praise",
-                "title": "The effects of praise on children's intrinsic motivation: a review and synthesis",
+                "title": "The effects of praise on children’s intrinsic motivation: a review and synthesis",
                 "publisher": "Psychological Bulletin",
                 "year": 2002,
                 "url": "https://pubmed.ncbi.nlm.nih.gov/12206194/"
@@ -16529,7 +16529,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "A student's draft has a clearer title. What can you say?",
+                    "stem": "A student’s draft has a clearer title. What can you say?",
                     "hint": "Name the change you can see.",
                     "options": [
                       {
@@ -16561,7 +16561,7 @@
                   "options": [
                     {
                       "id": "a",
-                      "text": "Let's check the expense entries next.",
+                      "text": "Let’s check the expense entries next.",
                       "correct": true,
                       "feedback": "The remaining work is named without erasing progress."
                     },
@@ -16587,14 +16587,14 @@
                   "parts": [
                     "Sales entries match.",
                     "Expenses differ by ₹20.",
-                    "Let's review the expense column."
+                    "Let’s review the expense column."
                   ],
-                  "spot": "Let's review the expense column.",
+                  "spot": "Let’s review the expense column.",
                   "feedback": "The request focuses on the remaining discrepancy."
                 },
                 "guided": [
                   {
-                    "stem": "A class poster's layout improved but the date is wrong. What next?",
+                    "stem": "A class poster’s layout improved but the date is wrong. What next?",
                     "hint": "Keep the fix specific.",
                     "options": [
                       {
@@ -16706,7 +16706,7 @@
               ]
             },
             "chiku": {
-              "ask": "My cousin's ledger has one newly correct column. What can I say? Give me one card.",
+              "ask": "My cousin’s ledger has one newly correct column. What can I say? Give me one card.",
               "cards": [
                 {
                   "text": "The sales column matches receipts",
@@ -16789,7 +16789,7 @@
             "claims": [
               {
                 "id": "htwf-good-name-c1",
-                "text": "Carnegie's advice in Part Four, chapter 7: name a strength the person can choose to live up to.",
+                "text": "Carnegie’s advice in Part Four, chapter 7: name a strength the person can choose to live up to.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -17094,7 +17094,7 @@
               },
               {
                 "id": "praise",
-                "title": "The effects of praise on children's intrinsic motivation: a review and synthesis",
+                "title": "The effects of praise on children’s intrinsic motivation: a review and synthesis",
                 "publisher": "Psychological Bulletin",
                 "year": 2002,
                 "url": "https://pubmed.ncbi.nlm.nih.gov/12206194/"
@@ -17142,7 +17142,7 @@
                     "Your careful check caught them."
                   ],
                   "spot": "Your careful check caught them.",
-                  "feedback": "The praise reflects the student's actual work."
+                  "feedback": "The praise reflects the student’s actual work."
                 },
                 "guided": [
                   {
@@ -17153,7 +17153,7 @@
                         "id": "a",
                         "text": "Your labels made the files easy to find.",
                         "correct": true,
-                        "feedback": "The benefit follows from the clerk's work."
+                        "feedback": "The benefit follows from the clerk’s work."
                       },
                       {
                         "id": "b",
@@ -17269,9 +17269,9 @@
                   "parts": [
                     "That teammate takes the page.",
                     "They ask which figures matter.",
-                    "Let's review the key sums together."
+                    "Let’s review the key sums together."
                   ],
-                  "spot": "Let's review the key sums together.",
+                  "spot": "Let’s review the key sums together.",
                   "feedback": "The new role remains feasible with guidance."
                 },
                 "guided": [
@@ -17406,7 +17406,7 @@
             "claims": [
               {
                 "id": "htwf-easy-next-step-c1",
-                "text": "Carnegie's advice in Part Four, chapter 8: use heartening words and show a small way to correct an error.",
+                "text": "Carnegie’s advice in Part Four, chapter 8: use heartening words and show a small way to correct an error.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -17523,7 +17523,7 @@
                 "conceptId": "htwf-easy-next-step",
                 "step": "htwf-easy-next-step-s2",
                 "job": "combine",
-                "stem": "At a Chennai office, a new colleague struggles with a form's first field. What might a small demo do?",
+                "stem": "At a Chennai office, a new colleague struggles with a form’s first field. What might a small demo do?",
                 "difficultySeed": 2,
                 "misconceptionTags": [
                   "htwf-easy-next-step-m1"
@@ -17572,7 +17572,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "Let's find the code for this item, then you can try the next.",
+                    "text": "Let’s find the code for this item, then you can try the next.",
                     "feedback": "The help tackles one barrier and leaves room to practise.",
                     "correct": true,
                     "sourceRefs": [
@@ -17886,9 +17886,9 @@
                   "parts": [
                     "The row is corrected.",
                     "The total has not been recalculated.",
-                    "Let's compare the new total with receipts."
+                    "Let’s compare the new total with receipts."
                   ],
-                  "spot": "Let's compare the new total with receipts.",
+                  "spot": "Let’s compare the new total with receipts.",
                   "feedback": "It verifies whether the correction resolved the total."
                 },
                 "guided": [
@@ -18011,11 +18011,11 @@
             "prerequisites": [
               "htwf-easy-next-step"
             ],
-            "hook": "The college fest needs a welcome-desk volunteer. How can you show the role's real value and workload so someone can decide whether it suits them?",
+            "hook": "The college fest needs a welcome-desk volunteer. How can you show the role’s real value and workload so someone can decide whether it suits them?",
             "hookSourceRefs": [
               "carnegie"
             ],
-            "rule": "Explain how a task serves the person's interests or the group's aim, and state its actual demands. Invite a choice; do not hide dull work to secure a yes.",
+            "rule": "Explain how a task serves the person’s interests or the group’s aim, and state its actual demands. Invite a choice; do not hide dull work to secure a yes.",
             "ruleSourceRefs": [
               "carnegie",
               "autonomy"
@@ -18023,7 +18023,7 @@
             "claims": [
               {
                 "id": "htwf-welcome-task-c1",
-                "text": "Carnegie's advice in Part Four, chapter 9: show how a useful task can fit the other person’s own aims.",
+                "text": "Carnegie’s advice in Part Four, chapter 9: show how a useful task can fit the other person’s own aims.",
                 "sourceRefs": [
                   "carnegie"
                 ],
@@ -18103,7 +18103,7 @@
                   {
                     "id": "a",
                     "text": "Explain why guests need guidance.",
-                    "feedback": "The cousin can see the task's purpose.",
+                    "feedback": "The cousin can see the task’s purpose.",
                     "correct": true,
                     "sourceRefs": [
                       "carnegie"
@@ -18305,7 +18305,7 @@
               {
                 "id": "htwf-welcome-task-m2",
                 "name": "Showing value secures acceptance",
-                "correction": "The task may still conflict with a person's time or interests.",
+                "correction": "The task may still conflict with a person’s time or interests.",
                 "sourceRefs": [
                   "rewards"
                 ]
@@ -18355,7 +18355,7 @@
                       "id": "b",
                       "text": "It gives volunteers an impressive title.",
                       "correct": false,
-                      "feedback": "A title alone does not explain the work's value."
+                      "feedback": "A title alone does not explain the work’s value."
                     }
                   ]
                 },
@@ -18369,7 +18369,7 @@
                   ]
                 },
                 "example": {
-                  "ask": "Tap the task's value.",
+                  "ask": "Tap the task’s value.",
                   "parts": [
                     "Guests arrive at a new campus.",
                     "They need directions to halls.",
@@ -18398,7 +18398,7 @@
                     ]
                   }
                 ],
-                "takeaway": "Explain the task's real benefit."
+                "takeaway": "Explain the task’s real benefit."
               },
               {
                 "id": "htwf-welcome-task-s2",
@@ -18548,7 +18548,7 @@
                   "text": "pressure for yes,",
                   "slot": 1,
                   "misconceptionId": "htwf-welcome-task-m2",
-                  "fix": "A valuable role may still not fit someone's day."
+                  "fix": "A valuable role may still not fit someone’s day."
                 }
               ],
               "claimIds": [

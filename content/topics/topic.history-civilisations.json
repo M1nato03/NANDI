@@ -36,13 +36,13 @@
             "id": "indus-cities",
             "title": "Indus Valley cities",
             "prerequisites": [],
-            "hook": "At Mohenjo-daro, streets meet at right angles and covered drains run along them. No one can read the city's writing yet. So how do we know it was planned?",
+            "hook": "At Mohenjo-daro, streets meet at right angles and covered drains run along them. No one can read the city’s writing yet. So how do we know it was planned?",
             "hookSourceRefs": [
               "unesco-indus",
               "indus",
               "isaw"
             ],
-            "rule": "Mohenjo-daro's lower town has streets that cross at right angles, and every street had a drain. The Indus script is still unread, so we learn about the city from its ruins.",
+            "rule": "Mohenjo-daro’s lower town has streets that cross at right angles, and every street had a drain. The Indus script is still unread, so we learn about the city from its ruins.",
             "ruleSourceRefs": [
               "unesco-indus",
               "indus",
@@ -51,7 +51,7 @@
             "claims": [
               {
                 "id": "indus-cities-c1",
-                "text": "In Mohenjo-daro's lower town, in Sindh in today's Pakistan, buildings line streets that cross at right angles. This shows an early kind of town planning.",
+                "text": "In Mohenjo-daro’s lower town, in Sindh in today’s Pakistan, buildings line streets that cross at right angles. This shows an early kind of town planning.",
                 "sourceRefs": [
                   "unesco-indus",
                   "unesco-eval",
@@ -115,7 +115,7 @@
                     "id": "a",
                     "text": "Planners laid it out first.",
                     "correct": true,
-                    "feedback": "Like Mohenjo-daro's lower town, a neat grid shows someone drew the plan before building.",
+                    "feedback": "Like Mohenjo-daro’s lower town, a neat grid shows someone drew the plan before building.",
                     "sourceRefs": [
                       "unesco-indus"
                     ]
@@ -160,7 +160,7 @@
                   "indus",
                   "ncert-indus"
                 ],
-                "stem": "After monsoon rain, a Mumbai street drain chokes with silt and must be dug out. How did Mohenjo-daro's builders make that job easier?",
+                "stem": "After monsoon rain, a Mumbai street drain chokes with silt and must be dug out. How did Mohenjo-daro’s builders make that job easier?",
                 "options": [
                   {
                     "id": "a",
@@ -214,7 +214,7 @@
                 "sourceRefs": [
                   "indus"
                 ],
-                "stem": "A guide says Mohenjo-daro's drains were open ditches dug in the mud. What is not quite right?",
+                "stem": "A guide says Mohenjo-daro’s drains were open ditches dug in the mud. What is not quite right?",
                 "options": [
                   {
                     "id": "a",
@@ -263,7 +263,7 @@
                   "unesco-indus",
                   "unesco-eval"
                 ],
-                "stem": "Mohenjo-daro's right-angle streets show that the lower town was planned. Do they also tell us who the planners were?",
+                "stem": "Mohenjo-daro’s right-angle streets show that the lower town was planned. Do they also tell us who the planners were?",
                 "options": [
                   {
                     "id": "a",
@@ -377,7 +377,7 @@
                     "id": "b",
                     "text": "People could walk down into the water",
                     "correct": true,
-                    "feedback": "We know this from the steps, even though the pool's exact use is unclear.",
+                    "feedback": "We know this from the steps, even though the pool’s exact use is unclear.",
                     "sourceRefs": [
                       "unesco-indus",
                       "indus",
@@ -478,7 +478,7 @@
               {
                 "id": "indus-cities-m3",
                 "name": "Old towns grew with no plan",
-                "correction": "Mohenjo-daro's right-angle streets show that its lower town was planned.",
+                "correction": "Mohenjo-daro’s right-angle streets show that its lower town was planned.",
                 "sourceRefs": [
                   "unesco-indus"
                 ]
@@ -640,7 +640,7 @@
                     }
                   ]
                 },
-                "teach": "In Mohenjo-daro, now in Sindh, Pakistan, the lower town's streets cross at right angles in neat blocks. A grid like this does not grow by chance, so it shows the town was planned.",
+                "teach": "In Mohenjo-daro, now in Sindh, Pakistan, the lower town’s streets cross at right angles in neat blocks. A grid like this does not grow by chance, so it shows the town was planned.",
                 "visual": {
                   "kind": "compare",
                   "left": {
@@ -705,7 +705,7 @@
                   "ncert-indus"
                 ],
                 "hook": {
-                  "stem": "Where do you think used water from Mohenjo-daro's homes went?",
+                  "stem": "Where do you think used water from Mohenjo-daro’s homes went?",
                   "options": [
                     {
                       "id": "a",
@@ -721,7 +721,7 @@
                     },
                     {
                       "id": "c",
-                      "text": "Into each family's well.",
+                      "text": "Into each family’s well.",
                       "correct": false,
                       "feedback": "Wells gave clean water. Used water went out to the street drains."
                     }
@@ -820,7 +820,7 @@
                   "right": {
                     "title": "What stays unknown",
                     "lines": [
-                      "Rulers' names",
+                      "Rulers’ names",
                       "What the signs say"
                     ]
                   }
@@ -868,7 +868,7 @@
           },
           {
             "id": "ashoka-edicts",
-            "title": "Ashoka's edicts",
+            "title": "Ashoka’s edicts",
             "prerequisites": [
               "indus-cities"
             ],
@@ -900,14 +900,14 @@
               },
               {
                 "id": "ashoka-edicts-c3",
-                "text": "Most of Ashoka's edicts were in Prakrit, mostly in the Brahmi script. Some in the northwest used Kharosthi. Those in Afghanistan used Greek and Aramaic.",
+                "text": "Most of Ashoka’s edicts were in Prakrit, mostly in the Brahmi script. Some in the northwest used Kharosthi. Those in Afghanistan used Greek and Aramaic.",
                 "sourceRefs": [
                   "ncert-kings"
                 ]
               },
               {
                 "id": "ashoka-edicts-c4",
-                "text": "Ashoka's dhamma asked people to respect elders and be kind to servants. It also asked them to respect other faiths.",
+                "text": "Ashoka’s dhamma asked people to respect elders and be kind to servants. It also asked them to respect other faiths.",
                 "sourceRefs": [
                   "ncert-kings"
                 ]
@@ -935,13 +935,13 @@
                   "ashoka",
                   "ncert-kings"
                 ],
-                "stem": "A Delhi school club wants a notice to survive outdoors for centuries. Which choice copies Ashoka's method?",
+                "stem": "A Delhi school club wants a notice to survive outdoors for centuries. Which choice copies Ashoka’s method?",
                 "options": [
                   {
                     "id": "a",
                     "text": "Carve it into stone.",
                     "correct": true,
-                    "feedback": "Ashoka's carved rocks and pillars have lasted over two thousand years outdoors.",
+                    "feedback": "Ashoka’s carved rocks and pillars have lasted over two thousand years outdoors.",
                     "sourceRefs": [
                       "ashoka",
                       "ncert-kings"
@@ -986,7 +986,7 @@
                 "sourceRefs": [
                   "ncert-kings"
                 ],
-                "stem": "A farmer lives in a village far from any town or busy route. Would one of Ashoka's carved rocks be likely to reach him?",
+                "stem": "A farmer lives in a village far from any town or busy route. Would one of Ashoka’s carved rocks be likely to reach him?",
                 "options": [
                   {
                     "id": "a",
@@ -1001,7 +1001,7 @@
                     "id": "b",
                     "text": "No; the carved edicts stayed at court.",
                     "correct": false,
-                    "feedback": "Edicts stood across Ashoka's empire, not at court alone. A distant farmer may not reach a stone easily.",
+                    "feedback": "Edicts stood across Ashoka’s empire, not at court alone. A distant farmer may not reach a stone easily.",
                     "sourceRefs": [
                       "ncert-kings"
                     ],
@@ -1034,7 +1034,7 @@
                 "sourceRefs": [
                   "ncert-kings"
                 ],
-                "stem": "A quiz answer says Ashoka's edicts were meant only for his court, who could read them. What is not quite right?",
+                "stem": "A quiz answer says Ashoka’s edicts were meant only for his court, who could read them. What is not quite right?",
                 "options": [
                   {
                     "id": "a",
@@ -1084,7 +1084,7 @@
                 "sourceRefs": [
                   "ncert-kings"
                 ],
-                "stem": "Ashoka's edicts used Brahmi in most of the empire. Counting the scripts of the northwest and Afghanistan too, about how many scripts were used in all?",
+                "stem": "Ashoka’s edicts used Brahmi in most of the empire. Counting the scripts of the northwest and Afghanistan too, about how many scripts were used in all?",
                 "options": [
                   {
                     "id": "a",
@@ -1190,7 +1190,7 @@
                 "sourceRefs": [
                   "ncert-kings"
                 ],
-                "stem": "A website says Ashoka's edicts just told people to obey the king. What does it miss?",
+                "stem": "A website says Ashoka’s edicts just told people to obey the king. What does it miss?",
                 "options": [
                   {
                     "id": "a",
@@ -1425,13 +1425,13 @@
               },
               {
                 "id": "ashoka-edicts-s2",
-                "title": "Written in the region's own script",
+                "title": "Written in the region’s own script",
                 "claimId": "ashoka-edicts-c3",
                 "sourceRefs": [
                   "ncert-kings"
                 ],
                 "hook": {
-                  "stem": "Ashoka's edicts are found from Afghanistan to Odisha and Andhra Pradesh. Would one script fit them all?",
+                  "stem": "Ashoka’s edicts are found from Afghanistan to Odisha and Andhra Pradesh. Would one script fit them all?",
                   "options": [
                     {
                       "id": "a",
@@ -1479,7 +1479,7 @@
                     "while some in Afghanistan used Greek."
                   ],
                   "spot": "using the Brahmi script,",
-                  "feedback": "Brahmi was the script of most of Ashoka's edicts."
+                  "feedback": "Brahmi was the script of most of Ashoka’s edicts."
                 },
                 "guided": [
                   {
@@ -1496,7 +1496,7 @@
                         "id": "b",
                         "text": "Brahmi, the same as near Patna.",
                         "correct": false,
-                        "feedback": "Brahmi was used in most of the empire, but Afghanistan's edicts used Greek and Aramaic."
+                        "feedback": "Brahmi was used in most of the empire, but Afghanistan’s edicts used Greek and Aramaic."
                       },
                       {
                         "id": "c",
@@ -1507,7 +1507,7 @@
                     ]
                   }
                 ],
-                "takeaway": "Ashoka's edicts changed language and script from region to region."
+                "takeaway": "Ashoka’s edicts changed language and script from region to region."
               },
               {
                 "id": "ashoka-edicts-s3",
@@ -1517,7 +1517,7 @@
                   "ncert-kings"
                 ],
                 "hook": {
-                  "stem": "Ashoka's word dhamma shows up in many edicts. What did it mostly ask for?",
+                  "stem": "Ashoka’s word dhamma shows up in many edicts. What did it mostly ask for?",
                   "options": [
                     {
                       "id": "a",
@@ -1566,11 +1566,11 @@
                     "and to respect religions not their own."
                   ],
                   "spot": "and to respect religions not their own.",
-                  "feedback": "Respect for other people's religions was part of Ashoka's dhamma."
+                  "feedback": "Respect for other people’s religions was part of Ashoka’s dhamma."
                 },
                 "guided": [
                   {
-                    "stem": "Few people could read the edicts. Who else carried dhamma's message out?",
+                    "stem": "Few people could read the edicts. Who else carried dhamma’s message out?",
                     "hint": "Think of people the king chose for the job.",
                     "options": [
                       {
@@ -1622,7 +1622,7 @@
               },
               {
                 "id": "silk-road-ideas-c2",
-                "text": "By about 50 BCE, ships used monsoon winds to cross the Arabian Sea to ports on India's west coast.",
+                "text": "By about 50 BCE, ships used monsoon winds to cross the Arabian Sea to ports on India’s west coast.",
                 "sourceRefs": [
                   "silk"
                 ]
@@ -1661,7 +1661,7 @@
                 "sourceRefs": [
                   "silk"
                 ],
-                "stem": "A bale of Chinese silk heads for a port on India's west coast. Put its trip in order.",
+                "stem": "A bale of Chinese silk heads for a port on India’s west coast. Put its trip in order.",
                 "options": [
                   {
                     "id": "a",
@@ -1694,7 +1694,7 @@
                     "id": "d",
                     "text": "Reaches a west coast port.",
                     "correct": true,
-                    "feedback": "The river trip ends at a port on India's west coast.",
+                    "feedback": "The river trip ends at a port on India’s west coast.",
                     "sourceRefs": [
                       "silk"
                     ]
@@ -1724,7 +1724,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "The right season's winds.",
+                    "text": "The right season’s winds.",
                     "correct": true,
                     "feedback": "Sailors timed trips to the monsoon winds, which crossed the Arabian Sea.",
                     "sourceRefs": [
@@ -1744,7 +1744,7 @@
                     "id": "c",
                     "text": "A road across Asia to open before sailing.",
                     "correct": false,
-                    "feedback": "This is a ship voyage. Sailors used the right season's monsoon winds to cross the sea.",
+                    "feedback": "This is a ship voyage. Sailors used the right season’s monsoon winds to cross the sea.",
                     "sourceRefs": [
                       "silk"
                     ],
@@ -2114,7 +2114,7 @@
                     }
                   ]
                 },
-                "teach": "Monsoon winds carried ships to India's west coast. Goods then went up the Indus to Gandhara, now in northern Pakistan, and over the passes to China. So the Silk Road was many routes.",
+                "teach": "Monsoon winds carried ships to India’s west coast. Goods then went up the Indus to Gandhara, now in northern Pakistan, and over the passes to China. So the Silk Road was many routes.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -2126,7 +2126,7 @@
                 "example": {
                   "ask": "Tap the river part of the trip.",
                   "parts": [
-                    "Cloth lands at a port on India's west coast,",
+                    "Cloth lands at a port on India’s west coast,",
                     "travels up the Indus River to Gandhara,",
                     "then crosses the mountains toward China."
                   ],
@@ -2205,7 +2205,7 @@
                     "title": "Wealth paid for",
                     "lines": [
                       "Buddhist art",
-                      "Buddhism's growth"
+                      "Buddhism’s growth"
                     ]
                   }
                 },
@@ -2217,7 +2217,7 @@
                     "and that wealth paid for Buddhist art."
                   ],
                   "spot": "and that wealth paid for Buddhist art.",
-                  "feedback": "Trade wealth is what paid for Gandhara's Buddhist art."
+                  "feedback": "Trade wealth is what paid for Gandhara’s Buddhist art."
                 },
                 "guided": [
                   {
@@ -2245,7 +2245,7 @@
                     ]
                   }
                 ],
-                "takeaway": "Trade wealth paid for Gandhara's Buddhist art for centuries."
+                "takeaway": "Trade wealth paid for Gandhara’s Buddhist art for centuries."
               },
               {
                 "id": "silk-road-ideas-s3",
@@ -2277,7 +2277,7 @@
                     }
                   ]
                 },
-                "teach": "Ideas move with people. Hun invasions seem to have driven Gandhara's monks into Central Asia, so their art style took root at Buddhist sites there. Many sites stood at oases where traders rested.",
+                "teach": "Ideas move with people. Hun invasions seem to have driven Gandhara’s monks into Central Asia, so their art style took root at Buddhist sites there. Many sites stood at oases where traders rested.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -2357,7 +2357,7 @@
               },
               {
                 "id": "indian-place-value-c3",
-                "text": "A scholar wrote in Arabic about India's digits 1 to 9 and 0. His name was al-Khwarizmi. Later, Fibonacci took them to Europe.",
+                "text": "A scholar wrote in Arabic about India’s digits 1 to 9 and 0. His name was al-Khwarizmi. Later, Fibonacci took them to Europe.",
                 "sourceRefs": [
                   "zero"
                 ]
@@ -2474,7 +2474,7 @@
                 "sourceRefs": [
                   "zero"
                 ],
-                "stem": "In a maths exam, Neha writes 6 − 6 = 6. Which of Brahmagupta's rules shows her slip?",
+                "stem": "In a maths exam, Neha writes 6 − 6 = 6. Which of Brahmagupta’s rules shows her slip?",
                 "options": [
                   {
                     "id": "a",
@@ -2574,7 +2574,7 @@
                 "sourceRefs": [
                   "zero"
                 ],
-                "stem": "Put these steps in the story of India's digits in order.",
+                "stem": "Put these steps in the story of India’s digits in order.",
                 "options": [
                   {
                     "id": "a",
@@ -2623,7 +2623,7 @@
                 "sourceRefs": [
                   "zero"
                 ],
-                "stem": "Fibonacci's book showed Europe the digits. Did all of Europe switch at once?",
+                "stem": "Fibonacci’s book showed Europe the digits. Did all of Europe switch at once?",
                 "options": [
                   {
                     "id": "a",
@@ -2889,11 +2889,11 @@
                     "and 12 minus 12 leaves zero."
                   ],
                   "spot": "and 12 minus 12 leaves zero.",
-                  "feedback": "A number minus itself is zero, one of Brahmagupta's rules."
+                  "feedback": "A number minus itself is zero, one of Brahmagupta’s rules."
                 },
                 "guided": [
                   {
-                    "stem": "Using Brahmagupta's rule, what is 45 times 0?",
+                    "stem": "Using Brahmagupta’s rule, what is 45 times 0?",
                     "hint": "Picture 45 empty bags.",
                     "options": [
                       {
@@ -2949,12 +2949,12 @@
                     }
                   ]
                 },
-                "teach": "India's digits spread west. A scholar, al-Khwarizmi, wrote of them in Arabic. Then, around 1200, Fibonacci took them to Europe, where they caught on slowly. That is why we call them Hindu-Arabic.",
+                "teach": "India’s digits spread west. A scholar, al-Khwarizmi, wrote of them in Arabic. Then, around 1200, Fibonacci took them to Europe, where they caught on slowly. That is why we call them Hindu-Arabic.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
                     "Indian digits",
-                    "Al-Khwarizmi's Arabic book",
+                    "Al-Khwarizmi’s Arabic book",
                     "Fibonacci in Europe"
                   ]
                 },
@@ -2966,7 +2966,7 @@
                     "and Fibonacci then took them to Europe."
                   ],
                   "spot": "and Fibonacci then took them to Europe.",
-                  "feedback": "Fibonacci's book brought the Indian digits to Europe."
+                  "feedback": "Fibonacci’s book brought the Indian digits to Europe."
                 },
                 "guided": [
                   {
@@ -2994,7 +2994,7 @@
                     ]
                   }
                 ],
-                "takeaway": "India's digits went west through Arabic books to Europe."
+                "takeaway": "India’s digits went west through Arabic books to Europe."
               }
             ]
           }
@@ -3012,12 +3012,12 @@
             "prerequisites": [
               "indian-place-value"
             ],
-            "hook": "A Korean book printed with metal type came nearly 80 years before Gutenberg's Bible. So who really invented printing?",
+            "hook": "A Korean book printed with metal type came nearly 80 years before Gutenberg’s Bible. So who really invented printing?",
             "hookSourceRefs": [
               "print",
               "loc-jikji"
             ],
-            "rule": "Movable type uses separate pieces that can be reset for each page. Bi Sheng made clay type in China, Korea printed with metal type, and Gutenberg's metal type spread print in Europe.",
+            "rule": "Movable type uses separate pieces that can be reset for each page. Bi Sheng made clay type in China, Korea printed with metal type, and Gutenberg’s metal type spread print in Europe.",
             "ruleSourceRefs": [
               "print",
               "loc-asia",
@@ -3192,7 +3192,7 @@
                     "id": "b",
                     "text": "Gutenberg invented printing before Bi Sheng.",
                     "correct": false,
-                    "feedback": "Bi Sheng made movable type centuries earlier. Gutenberg's Bible came around 1455.",
+                    "feedback": "Bi Sheng made movable type centuries earlier. Gutenberg’s Bible came around 1455.",
                     "sourceRefs": [
                       "loc-asia",
                       "loc-jikji",
@@ -3206,7 +3206,7 @@
                     "id": "c",
                     "text": "Printing began with Gutenberg in Europe.",
                     "correct": false,
-                    "feedback": "Bi Sheng's movable type and Korea's Jikji came earlier. Gutenberg was not the first anywhere.",
+                    "feedback": "Bi Sheng’s movable type and Korea’s Jikji came earlier. Gutenberg was not the first anywhere.",
                     "sourceRefs": [
                       "loc-asia",
                       "loc-jikji",
@@ -3232,7 +3232,7 @@
                   "loc-jikji",
                   "print"
                 ],
-                "stem": "Jikji was printed in Korea. In printing history, about how many years did it come before Gutenberg's Bible?",
+                "stem": "Jikji was printed in Korea. In printing history, about how many years did it come before Gutenberg’s Bible?",
                 "options": [
                   {
                     "id": "a",
@@ -3258,7 +3258,7 @@
                     "id": "c",
                     "text": "About 400 years.",
                     "correct": false,
-                    "feedback": "That is far too long. Jikji was printed in 1377, nearly 80 years before Gutenberg's Bible.",
+                    "feedback": "That is far too long. Jikji was printed in 1377, nearly 80 years before Gutenberg’s Bible.",
                     "sourceRefs": [
                       "loc-jikji",
                       "print"
@@ -3352,7 +3352,7 @@
                     "id": "b",
                     "text": "Clay pieces in China",
                     "correct": true,
-                    "feedback": "This was Bi Sheng's work in the 1040s.",
+                    "feedback": "This was Bi Sheng’s work in the 1040s.",
                     "sourceRefs": [
                       "loc-asia",
                       "loc-jikji",
@@ -3654,19 +3654,19 @@
                     },
                     {
                       "id": "b",
-                      "text": "Gutenberg's Bible from Mainz.",
+                      "text": "Gutenberg’s Bible from Mainz.",
                       "correct": false,
-                      "feedback": "Gutenberg's Bible came nearly 80 years after Jikji."
+                      "feedback": "Gutenberg’s Bible came nearly 80 years after Jikji."
                     },
                     {
                       "id": "c",
                       "text": "A Roman law book.",
                       "correct": false,
-                      "feedback": "No Roman book holds this record. Korea's Jikji does."
+                      "feedback": "No Roman book holds this record. Korea’s Jikji does."
                     }
                   ]
                 },
-                "teach": "Koreans used metal movable type in the 1200s. Jikji, from 1377, is the oldest such book still around. So metal type was used in Asia well before Gutenberg's Bible.",
+                "teach": "Koreans used metal movable type in the 1200s. Jikji, from 1377, is the oldest such book still around. So metal type was used in Asia well before Gutenberg’s Bible.",
                 "visual": {
                   "kind": "scale",
                   "label": "Printing firsts",
@@ -3690,7 +3690,7 @@
                 "example": {
                   "ask": "Tap the oldest metal-type book.",
                   "parts": [
-                    "Gutenberg's Bible came from Mainz,",
+                    "Gutenberg’s Bible came from Mainz,",
                     "Jikji came from Cheongju nearly 80 years earlier,",
                     "and both used movable metal type."
                   ],
@@ -3723,7 +3723,7 @@
                     ]
                   }
                 ],
-                "takeaway": "Korea's Jikji is the oldest metal-type book still around."
+                "takeaway": "Korea’s Jikji is the oldest metal-type book still around."
               },
               {
                 "id": "printing-and-reading-s3",
@@ -3800,7 +3800,7 @@
                     ]
                   }
                 ],
-                "takeaway": "Gutenberg's matching metal type spread print; reading still had to be learned."
+                "takeaway": "Gutenberg’s matching metal type spread print; reading still had to be learned."
               }
             ]
           },
@@ -3810,11 +3810,11 @@
             "prerequisites": [
               "printing-and-reading"
             ],
-            "hook": "Akbar's revenue minister studied ten years of crop yields and prices before setting a tax. Why go to all that trouble?",
+            "hook": "Akbar’s revenue minister studied ten years of crop yields and prices before setting a tax. Why go to all that trouble?",
             "hookSourceRefs": [
               "ncert-mughals"
             ],
-            "rule": "Mughal nobles held ranks called mansabs and were mostly paid through jagirs, rights to an area's revenue. Zabt set crop taxes from a ten-year survey, but only where land could be surveyed.",
+            "rule": "Mughal nobles held ranks called mansabs and were mostly paid through jagirs, rights to an area’s revenue. Zabt set crop taxes from a ten-year survey, but only where land could be surveyed.",
             "ruleSourceRefs": [
               "ncert-mughals",
               "mughal"
@@ -3852,7 +3852,7 @@
               },
               {
                 "id": "mughal-revenue-c5",
-                "text": "Under Akbar, 29 mansabdars held a rank of 5,000 zat. By Aurangzeb's reign there were 79.",
+                "text": "Under Akbar, 29 mansabdars held a rank of 5,000 zat. By Aurangzeb’s reign there were 79.",
                 "sourceRefs": [
                   "ncert-mughals"
                 ]
@@ -3878,7 +3878,7 @@
                     "id": "a",
                     "text": "The zat number of a mansabdar.",
                     "correct": true,
-                    "feedback": "Zat set a noble's rank and pay, much like this level number. His horsemen came with a separate army duty.",
+                    "feedback": "Zat set a noble’s rank and pay, much like this level number. His horsemen came with a separate army duty.",
                     "sourceRefs": [
                       "ncert-mughals"
                     ]
@@ -3887,7 +3887,7 @@
                     "id": "b",
                     "text": "A mansab title with no pay tied to it.",
                     "correct": false,
-                    "feedback": "A mansabdar's zat number set rank and pay. That matches the club's level number.",
+                    "feedback": "A mansabdar’s zat number set rank and pay. That matches the club’s level number.",
                     "sourceRefs": [
                       "ncert-mughals"
                     ],
@@ -3897,7 +3897,7 @@
                   },
                   {
                     "id": "c",
-                    "text": "A palace guard's uniform.",
+                    "text": "A palace guard’s uniform.",
                     "correct": false,
                     "feedback": "A uniform sets no pay or duties. The level number is like zat.",
                     "sourceRefs": [
@@ -3917,7 +3917,7 @@
                 "sourceRefs": [
                   "ncert-mughals"
                 ],
-                "stem": "By Aurangzeb's reign, 79 Mughal nobles held 5,000 zat, about 2.7 times as many as under Akbar. About how many held it under Akbar?",
+                "stem": "By Aurangzeb’s reign, 79 Mughal nobles held 5,000 zat, about 2.7 times as many as under Akbar. About how many held it under Akbar?",
                 "options": [
                   {
                     "id": "a",
@@ -3968,13 +3968,13 @@
                 "sourceRefs": [
                   "ncert-mughals"
                 ],
-                "stem": "Your cousin's notes say a jagir made a Mughal noble the owner of that land. What is not quite right?",
+                "stem": "Your cousin’s notes say a jagir made a Mughal noble the owner of that land. What is not quite right?",
                 "options": [
                   {
                     "id": "a",
-                    "text": "It gave rights to the area's revenue, not the land.",
+                    "text": "It gave rights to the area’s revenue, not the land.",
                     "correct": true,
-                    "feedback": "Right. A jagir let a noble take an area's revenue as pay. He did not own the land, and most never lived there.",
+                    "feedback": "Right. A jagir let a noble take an area’s revenue as pay. He did not own the land, and most never lived there.",
                     "sourceRefs": [
                       "ncert-mughals"
                     ]
@@ -3983,7 +3983,7 @@
                     "id": "b",
                     "text": "Jagirs were paid in coins from the treasury.",
                     "correct": false,
-                    "feedback": "Cash pay was the other method. A jagir was a right to an area's revenue, not coins or land.",
+                    "feedback": "Cash pay was the other method. A jagir was a right to an area’s revenue, not coins or land.",
                     "sourceRefs": [
                       "ncert-mughals"
                     ],
@@ -4023,7 +4023,7 @@
                     "id": "a",
                     "text": "Mansab",
                     "correct": true,
-                    "feedback": "This was a position or rank in the emperor's service.",
+                    "feedback": "This was a position or rank in the emperor’s service.",
                     "sourceRefs": [
                       "ncert-mughals",
                       "mughal"
@@ -4043,7 +4043,7 @@
                     "id": "c",
                     "text": "Zat",
                     "correct": true,
-                    "feedback": "This number set a noble's place at court and his pay.",
+                    "feedback": "This number set a noble’s place at court and his pay.",
                     "sourceRefs": [
                       "ncert-mughals",
                       "mughal"
@@ -4174,7 +4174,7 @@
                 "sourceRefs": [
                   "ncert-mughals"
                 ],
-                "stem": "A noble's jagir lay where zabt worked. His servants would collect tax at rates set for each ___.",
+                "stem": "A noble’s jagir lay where zabt worked. His servants would collect tax at rates set for each ___.",
                 "options": [
                   {
                     "id": "a",
@@ -4230,7 +4230,7 @@
               {
                 "id": "mughal-revenue-m3",
                 "name": "A jagir was land to own",
-                "correction": "A jagir was a right to collect an area's revenue, and holders were moved.",
+                "correction": "A jagir was a right to collect an area’s revenue, and holders were moved.",
                 "sourceRefs": [
                   "ncert-mughals",
                   "mughal"
@@ -4239,7 +4239,7 @@
               {
                 "id": "mughal-revenue-m4",
                 "name": "Jagirs paid treasury coins",
-                "correction": "A jagir gave a mansabdar rights to an area's revenue.",
+                "correction": "A jagir gave a mansabdar rights to an area’s revenue.",
                 "sourceRefs": [
                   "ncert-mughals",
                   "mughal"
@@ -4328,7 +4328,7 @@
                   "ncert-mughals"
                 ],
                 "hook": {
-                  "stem": "In Mughal service, each noble's rank came with a number. What did that number set?",
+                  "stem": "In Mughal service, each noble’s rank came with a number. What did that number set?",
                   "options": [
                     {
                       "id": "a",
@@ -4350,7 +4350,7 @@
                     }
                   ]
                 },
-                "teach": "A mansab was a rank. A number called zat set a noble's place at court and his pay, so a higher zat meant more pay. He also kept horsemen.",
+                "teach": "A mansab was a rank. A number called zat set a noble’s place at court and his pay, so a higher zat meant more pay. He also kept horsemen.",
                 "visual": {
                   "kind": "scale",
                   "label": "Zat rank",
@@ -4436,7 +4436,7 @@
                     }
                   ]
                 },
-                "teach": "Most nobles were paid through jagirs. A jagir was a right to an area's revenue, not land to own. Most served far away, so servants collected it.",
+                "teach": "Most nobles were paid through jagirs. A jagir was a right to an area’s revenue, not land to own. Most served far away, so servants collected it.",
                 "visual": {
                   "kind": "compare",
                   "left": {
@@ -4449,7 +4449,7 @@
                     "title": "Jagir",
                     "lines": [
                       "Most mansabdars",
-                      "Right to an area's revenue"
+                      "Right to an area’s revenue"
                     ]
                   }
                 },
@@ -4457,11 +4457,11 @@
                   "ask": "Tap how his pay was raised.",
                   "parts": [
                     "The mansabdar served with the army far from home,",
-                    "while his servants collected his jagir's revenue,",
+                    "while his servants collected his jagir’s revenue,",
                     "which paid his salary."
                   ],
-                  "spot": "while his servants collected his jagir's revenue,",
-                  "feedback": "His servants collected the jagir's revenue, and that paid him."
+                  "spot": "while his servants collected his jagir’s revenue,",
+                  "feedback": "His servants collected the jagir’s revenue, and that paid him."
                 },
                 "guided": [
                   {
@@ -4515,9 +4515,9 @@
                     },
                     {
                       "id": "c",
-                      "text": "Set the tax by the ruler's needs that year.",
+                      "text": "Set the tax by the ruler’s needs that year.",
                       "correct": false,
-                      "feedback": "A steady rate comes from the land's own yields, so zabt used years of records."
+                      "feedback": "A steady rate comes from the land’s own yields, so zabt used years of records."
                     }
                   ]
                 },
@@ -4542,7 +4542,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "How many years did Todar Mal's survey cover?",
+                    "stem": "How many years did Todar Mal’s survey cover?",
                     "hint": "Think of a decade.",
                     "options": [
                       {
@@ -4581,7 +4581,7 @@
               "company",
               "ncert-trade"
             ],
-            "rule": "The Company began in 1600 with a charter to trade. After Plassey and Buxar, the 1765 diwani gave it Bengal's revenue. In 1858 a new Act moved its powers to the British Crown.",
+            "rule": "The Company began in 1600 with a charter to trade. After Plassey and Buxar, the 1765 diwani gave it Bengal’s revenue. In 1858 a new Act moved its powers to the British Crown.",
             "ruleSourceRefs": [
               "company",
               "ncert-trade",
@@ -4621,14 +4621,14 @@
               },
               {
                 "id": "company-trade-rule-c5",
-                "text": "After the diwani, money from India paid for the Company's cloth, troops and buildings. Gold from Britain stopped flowing in.",
+                "text": "After the diwani, money from India paid for the Company’s cloth, troops and buildings. Gold from Britain stopped flowing in.",
                 "sourceRefs": [
                   "ncert-trade"
                 ]
               },
               {
                 "id": "company-trade-rule-c6",
-                "text": "In 1858 a law passed in Britain moved the Company's powers to the British Crown. The Governor-General was now called the Viceroy.",
+                "text": "In 1858 a law passed in Britain moved the Company’s powers to the British Crown. The Governor-General was now called the Viceroy.",
                 "sourceRefs": [
                   "ncert-revolt"
                 ]
@@ -4702,7 +4702,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "An English charter had no power over other countries' traders.",
+                    "text": "An English charter had no power over other countries’ traders.",
                     "correct": true,
                     "feedback": "The charter was an English rule, so it could not stop other European powers.",
                     "sourceRefs": [
@@ -4713,7 +4713,7 @@
                     "id": "b",
                     "text": "They could not; the charter granted rule there.",
                     "correct": false,
-                    "feedback": "The charter gave the Company an English trade right, not rule over other countries' traders.",
+                    "feedback": "The charter gave the Company an English trade right, not rule over other countries’ traders.",
                     "sourceRefs": [
                       "ncert-trade"
                     ],
@@ -4744,7 +4744,7 @@
                   "ncert-trade",
                   "company"
                 ],
-                "stem": "How many years passed between the Company's charter and its grant of the diwani?",
+                "stem": "How many years passed between the Company’s charter and its grant of the diwani?",
                 "options": [
                   {
                     "id": "a",
@@ -4848,11 +4848,11 @@
                 "sourceRefs": [
                   "ncert-revolt"
                 ],
-                "stem": "An old letter is addressed to 'the Viceroy, who stands for the Queen'. Working back, what must already have happened?",
+                "stem": "An old letter is addressed to ‘the Viceroy, who stands for the Queen’. Working back, what must already have happened?",
                 "options": [
                   {
                     "id": "a",
-                    "text": "An Act had moved the Company's powers to the Crown.",
+                    "text": "An Act had moved the Company’s powers to the Crown.",
                     "correct": true,
                     "feedback": "Right. Only after that Act did the Governor-General become the Viceroy, standing for the Crown.",
                     "sourceRefs": [
@@ -5225,7 +5225,7 @@
                     }
                   ]
                 },
-                "teach": "The Company won at Plassey in 1757 and at Buxar in 1764. In 1765 the Mughal emperor gave it the diwani, the right to collect Bengal's tax. So Indian revenue, not British gold, now paid for its trade.",
+                "teach": "The Company won at Plassey in 1757 and at Buxar in 1764. In 1765 the Mughal emperor gave it the diwani, the right to collect Bengal’s tax. So Indian revenue, not British gold, now paid for its trade.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -5237,7 +5237,7 @@
                 "example": {
                   "ask": "Tap the step that gave tax rights.",
                   "parts": [
-                    "At Plassey, Mir Jafar's men did not fight,",
+                    "At Plassey, Mir Jafar’s men did not fight,",
                     "the Company won again at Buxar,",
                     "and next it got the diwani of Bengal."
                   ],
@@ -5246,7 +5246,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "After the diwani, what paid for the Company's cloth buying in India?",
+                    "stem": "After the diwani, what paid for the Company’s cloth buying in India?",
                     "hint": "Think about the new money it now gathered.",
                     "options": [
                       {
@@ -5265,7 +5265,7 @@
                         "id": "c",
                         "text": "Profits from its new trade licence.",
                         "correct": false,
-                        "feedback": "The diwani was the right to collect Bengal's tax, not a trade licence. That tax paid for the cloth."
+                        "feedback": "The diwani was the right to collect Bengal’s tax, not a trade licence. That tax paid for the cloth."
                       }
                     ]
                   }
@@ -5287,13 +5287,13 @@
                       "id": "a",
                       "text": "The British Crown.",
                       "correct": true,
-                      "feedback": "Right. An Act of 1858 moved the Company's powers to the British Crown."
+                      "feedback": "Right. An Act of 1858 moved the Company’s powers to the British Crown."
                     },
                     {
                       "id": "b",
                       "text": "The Company, just as before.",
                       "correct": false,
-                      "feedback": "The 1858 Act ended the Company's hold on those powers."
+                      "feedback": "The 1858 Act ended the Company’s hold on those powers."
                     },
                     {
                       "id": "c",
@@ -5303,7 +5303,7 @@
                     }
                   ]
                 },
-                "teach": "After the revolt of 1857, Britain passed a new law in 1858. It moved the Company's powers to the Crown, so a Viceroy now stood for the Crown.",
+                "teach": "After the revolt of 1857, Britain passed a new law in 1858. It moved the Company’s powers to the Crown, so a Viceroy now stood for the Crown.",
                 "visual": {
                   "kind": "scale",
                   "label": "From trade to Crown rule",
@@ -5343,7 +5343,7 @@
                         "id": "a",
                         "text": "Viceroy.",
                         "correct": true,
-                        "feedback": "Yes. The Governor-General became the Viceroy, the Crown's own representative."
+                        "feedback": "Yes. The Governor-General became the Viceroy, the Crown’s own representative."
                       },
                       {
                         "id": "b",
@@ -5355,12 +5355,12 @@
                         "id": "c",
                         "text": "Chairman of the East India Company.",
                         "correct": false,
-                        "feedback": "In 1858 the Company's powers moved to the Crown, so the new title, Viceroy, stood for the Crown."
+                        "feedback": "In 1858 the Company’s powers moved to the Crown, so the new title, Viceroy, stood for the Crown."
                       }
                     ]
                   }
                 ],
-                "takeaway": "In 1858 the Crown took over the Company's powers."
+                "takeaway": "In 1858 the Crown took over the Company’s powers."
               }
             ]
           },
@@ -5370,7 +5370,7 @@
             "prerequisites": [
               "company-trade-rule"
             ],
-            "hook": "India's Constitution was adopted on 26 November 1949 but came into force on 26 January 1950. Why two dates, two months apart?",
+            "hook": "India’s Constitution was adopted on 26 November 1949 but came into force on 26 January 1950. Why two dates, two months apart?",
             "hookSourceRefs": [
               "assembly",
               "pib-nis"
@@ -5474,7 +5474,7 @@
                     "id": "c",
                     "text": "British officials to write its rules.",
                     "correct": false,
-                    "feedback": "India's own Assembly wrote the Constitution. Its members came from the provinces and the princely states.",
+                    "feedback": "India’s own Assembly wrote the Constitution. Its members came from the provinces and the princely states.",
                     "sourceRefs": [
                       "assembly"
                     ],
@@ -5496,7 +5496,7 @@
                   "assembly",
                   "pib-nis"
                 ],
-                "stem": "From its first sitting before independence, the Assembly's work took two years, eleven months and seventeen days. About how many months is that in all?",
+                "stem": "From its first sitting before independence, the Assembly’s work took two years, eleven months and seventeen days. About how many months is that in all?",
                 "options": [
                   {
                     "id": "a",
@@ -5580,7 +5580,7 @@
                     "id": "c",
                     "text": "It had to wait for British approval of each line.",
                     "correct": false,
-                    "feedback": "The time went on the Assembly's own long debate over the draft and thousands of proposed changes.",
+                    "feedback": "The time went on the Assembly’s own long debate over the draft and thousands of proposed changes.",
                     "sourceRefs": [
                       "assembly",
                       "pib-nis"
@@ -5603,7 +5603,7 @@
                   "assembly",
                   "pib-nis"
                 ],
-                "stem": "In a school quiz, Meera must name who chaired the team that wrote the Constitution's first draft. What is the right answer?",
+                "stem": "In a school quiz, Meera must name who chaired the team that wrote the Constitution’s first draft. What is the right answer?",
                 "options": [
                   {
                     "id": "a",
@@ -5632,7 +5632,7 @@
                     "id": "c",
                     "text": "A British official in London.",
                     "correct": false,
-                    "feedback": "India's own Assembly made it. Its Drafting Committee was chaired by Dr B.R. Ambedkar.",
+                    "feedback": "India’s own Assembly made it. Its Drafting Committee was chaired by Dr B.R. Ambedkar.",
                     "misconceptionIds": [
                       "independence-constitution-m4"
                     ],
@@ -5791,8 +5791,8 @@
               },
               {
                 "id": "independence-constitution-m4",
-                "name": "Britain wrote India's Constitution",
-                "correction": "India's own Assembly, meeting in New Delhi, made it.",
+                "name": "Britain wrote India’s Constitution",
+                "correction": "India’s own Assembly, meeting in New Delhi, made it.",
                 "sourceRefs": [
                   "assembly"
                 ]
@@ -5808,7 +5808,7 @@
               },
               {
                 "id": "pib-nis",
-                "title": "Making of the world's longest Constitution, New India Samachar",
+                "title": "Making of the world’s longest Constitution, New India Samachar",
                 "publisher": "Press Information Bureau, Government of India",
                 "year": 2019,
                 "url": "https://newindiasamachar.pib.gov.in/archive/nov2/english/files/basic-html/page11.html",
@@ -5914,7 +5914,7 @@
                   "samvidhan-sadan"
                 ],
                 "hook": {
-                  "stem": "Who do you think wrote India's Constitution?",
+                  "stem": "Who do you think wrote India’s Constitution?",
                   "options": [
                     {
                       "id": "a",
@@ -5932,7 +5932,7 @@
                       "id": "c",
                       "text": "The British Parliament.",
                       "correct": false,
-                      "feedback": "It was made in New Delhi by India's own Constituent Assembly."
+                      "feedback": "It was made in New Delhi by India’s own Constituent Assembly."
                     }
                   ]
                 },
@@ -6031,9 +6031,9 @@
                   ]
                 },
                 "example": {
-                  "ask": "Tap the Assembly's part in the work.",
+                  "ask": "Tap the Assembly’s part in the work.",
                   "parts": [
-                    "Ambedkar's team wrote the draft,",
+                    "Ambedkar’s team wrote the draft,",
                     "the whole Assembly then argued over it and changed it,",
                     "and at last the final text was passed."
                   ],
@@ -6143,7 +6143,7 @@
                         "id": "b",
                         "text": "It was the day India won independence.",
                         "correct": false,
-                        "feedback": "Independence came on 15 August 1947. The January date came from Congress's call of 1929."
+                        "feedback": "Independence came on 15 August 1947. The January date came from Congress’s call of 1929."
                       },
                       {
                         "id": "c",

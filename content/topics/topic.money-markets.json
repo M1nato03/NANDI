@@ -28,7 +28,7 @@
     "modules": [
       {
         "id": "money-markets-ch1",
-        "title": "Money's value",
+        "title": "Money’s value",
         "minutes": 10,
         "check": "recall",
         "concepts": [
@@ -36,13 +36,13 @@
             "id": "inflation",
             "title": "Inflation",
             "prerequisites": [],
-            "askLine": "What yearly rise in prices do you think India's central bank aims for?",
+            "askLine": "What yearly rise in prices do you think India’s central bank aims for?",
             "hook": "Five ₹20 idlis fit a ₹100 note; after each idli becomes ₹25, only four fit. The note has not changed. What did?",
             "hookSourceRefs": [
               "inflation",
               "cpi"
             ],
-            "rule": "Inflation is the yearly rise in prices across a basket of everyday goods. When prices rise faster than your money, it buys less. India's central bank aims for about 4%.",
+            "rule": "Inflation is the yearly rise in prices across a basket of everyday goods. When prices rise faster than your money, it buys less. India’s central bank aims for about 4%.",
             "ruleSourceRefs": [
               "inflation",
               "cpi",
@@ -68,7 +68,7 @@
               },
               {
                 "id": "inflation-c3",
-                "text": "India's inflation rate compares prices in one month with the same month a year earlier. Survey staff record prices in markets across India every month.",
+                "text": "India’s inflation rate compares prices in one month with the same month a year earlier. Survey staff record prices in markets across India every month.",
                 "sourceRefs": [
                   "cpi"
                 ]
@@ -82,7 +82,7 @@
               },
               {
                 "id": "inflation-c5",
-                "text": "India's inflation target is 4%, with a low limit of 2% and a top limit of 6%, set until March 2031. Falling prices can make people put off buying.",
+                "text": "India’s inflation target is 4%, with a low limit of 2% and a top limit of 6%, set until March 2031. Falling prices can make people put off buying.",
                 "sourceRefs": [
                   "rbi",
                   "inflation"
@@ -151,7 +151,7 @@
                   "inflation",
                   "rbi"
                 ],
-                "stem": "Prices rise at the RBI's target rate for years. Your ₹20,000 savings account pays 3% a year. What happens to what it buys?",
+                "stem": "Prices rise at the RBI’s target rate for years. Your ₹20,000 savings account pays 3% a year. What happens to what it buys?",
                 "options": [
                   {
                     "id": "a",
@@ -214,9 +214,9 @@
                   },
                   {
                     "id": "b",
-                    "text": "About ₹994, which is 8% off this year's price.",
+                    "text": "About ₹994, which is 8% off this year’s price.",
                     "correct": false,
-                    "feedback": "Taking 8% off the new price uses the wrong base. The 8% was added to last year's price, so divide by 1.08.",
+                    "feedback": "Taking 8% off the new price uses the wrong base. The 8% was added to last year’s price, so divide by 1.08.",
                     "sourceRefs": [
                       "cpi"
                     ]
@@ -353,7 +353,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "Find this month's bill and the bill for the same month last year.",
+                    "text": "Find this month’s bill and the bill for the same month last year.",
                     "correct": true,
                     "feedback": "You compare the same month a year apart, just as the inflation figure does.",
                     "sourceRefs": [
@@ -371,7 +371,7 @@
                   },
                   {
                     "id": "c",
-                    "text": "Divide the rise by last year's bill, then multiply by 100.",
+                    "text": "Divide the rise by last year’s bill, then multiply by 100.",
                     "correct": true,
                     "feedback": "Dividing by the older bill turns the rupee rise into a yearly percent rise.",
                     "sourceRefs": [
@@ -416,7 +416,7 @@
               {
                 "id": "inflation-m4",
                 "name": "The goal is zero inflation",
-                "correction": "A little inflation is normal, since falling prices make people wait to buy. India's target is about 4%, inside a band of 2% to 6%.",
+                "correction": "A little inflation is normal, since falling prices make people wait to buy. India’s target is about 4%, inside a band of 2% to 6%.",
                 "sourceRefs": [
                   "rbi",
                   "inflation"
@@ -672,13 +672,13 @@
                   "inflation"
                 ],
                 "hook": {
-                  "stem": "What inflation rate do you think India's central bank aims for?",
+                  "stem": "What inflation rate do you think India’s central bank aims for?",
                   "options": [
                     {
                       "id": "a",
                       "text": "About 4%.",
                       "correct": true,
-                      "feedback": "Right. The RBI's target is 4%, with a band from 2% to 6% around it."
+                      "feedback": "Right. The RBI’s target is 4%, with a band from 2% to 6% around it."
                     },
                     {
                       "id": "b",
@@ -694,10 +694,10 @@
                     }
                   ]
                 },
-                "teach": "A little inflation is normal. If prices fell every year, people would wait to buy and businesses would slow. So India's central bank aims for about 4%, inside a band of 2% to 6%.",
+                "teach": "A little inflation is normal. If prices fell every year, people would wait to buy and businesses would slow. So India’s central bank aims for about 4%, inside a band of 2% to 6%.",
                 "visual": {
                   "kind": "scale",
-                  "label": "India's inflation target",
+                  "label": "India’s inflation target",
                   "min": "0%",
                   "max": "8%",
                   "marks": [
@@ -727,7 +727,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "Inflation comes in at 7% this year. Where is that against the RBI's band?",
+                    "stem": "Inflation comes in at 7% this year. Where is that against the RBI’s band?",
                     "hint": "Picture where the band starts and stops.",
                     "options": [
                       {
@@ -843,7 +843,7 @@
                 "sourceRefs": [
                   "compound"
                 ],
-                "stem": "A club's page has 2,000 followers and grows 10% a month. Each month's gain is worked on the new total, like compound interest. About how many followers after two months?",
+                "stem": "A club’s page has 2,000 followers and grows 10% a month. Each month’s gain is worked on the new total, like compound interest. About how many followers after two months?",
                 "options": [
                   {
                     "id": "a",
@@ -1060,7 +1060,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "the fund's investments can fall in price",
+                    "text": "the fund’s investments can fall in price",
                     "correct": true,
                     "feedback": "Yes. A SIP sets the sum and the dates, but what the fund holds can still drop in value.",
                     "sourceRefs": [
@@ -1308,7 +1308,7 @@
                       "id": "b",
                       "text": "Both have ₹1,200.",
                       "correct": false,
-                      "feedback": "Om has ₹1,000 plus ₹200 spent. Sana's kept gain earned extra, so she has ₹1,210."
+                      "feedback": "Om has ₹1,000 plus ₹200 spent. Sana’s kept gain earned extra, so she has ₹1,210."
                     },
                     {
                       "id": "c",
@@ -1318,7 +1318,7 @@
                     }
                   ]
                 },
-                "teach": "With compound interest, you earn on your savings and on the interest they already made. So each year's gain is a bit bigger.",
+                "teach": "With compound interest, you earn on your savings and on the interest they already made. So each year’s gain is a bit bigger.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -1328,14 +1328,14 @@
                   ]
                 },
                 "example": {
-                  "ask": "Tap the balance on which year two's interest is worked out.",
+                  "ask": "Tap the balance on which year two’s interest is worked out.",
                   "parts": [
                     "Meera saved ₹1,000, and it earned ₹100 in year one.",
-                    "Year two's interest was worked out on ₹1,100,",
+                    "Year two’s interest was worked out on ₹1,100,",
                     "so her balance grew to ₹1,210."
                   ],
-                  "spot": "Year two's interest was worked out on ₹1,100,",
-                  "feedback": "Year two's 10% worked on ₹1,100: her first ₹1,000 plus the ₹100 gain she left in."
+                  "spot": "Year two’s interest was worked out on ₹1,100,",
+                  "feedback": "Year two’s 10% worked on ₹1,100: her first ₹1,000 plus the ₹100 gain she left in."
                 },
                 "guided": [
                   {
@@ -1358,7 +1358,7 @@
                         "id": "c",
                         "text": "₹10.",
                         "correct": false,
-                        "feedback": "That is only the gain on last year's gain. The full gain is 10% of ₹550, or ₹55."
+                        "feedback": "That is only the gain on last year’s gain. The full gain is 10% of ₹550, or ₹55."
                       }
                     ]
                   }
@@ -1396,7 +1396,7 @@
                     }
                   ]
                 },
-                "teach": "Growth on growth is slow at first and fast later, because each year's gain is worked out on a bigger pot. Saved at 5%, ₹365 is about ₹466 after five years, but about ₹1,578 after thirty.",
+                "teach": "Growth on growth is slow at first and fast later, because each year’s gain is worked out on a bigger pot. Saved at 5%, ₹365 is about ₹466 after five years, but about ₹1,578 after thirty.",
                 "visual": {
                   "kind": "scale",
                   "label": "₹365 saved at 5% a year",
@@ -1477,7 +1477,7 @@
                       "id": "b",
                       "text": "The return you will earn.",
                       "correct": false,
-                      "feedback": "A SIP does not fix the return. The fund's value moves with the market."
+                      "feedback": "A SIP does not fix the return. The fund’s value moves with the market."
                     },
                     {
                       "id": "c",
@@ -1487,7 +1487,7 @@
                     }
                   ]
                 },
-                "teach": "A SIP (systematic investment plan) puts in the same sum at set times, like ₹500 each month. It gives money years to compound, but it cannot set the growth, because the fund's investments rise and fall in price.",
+                "teach": "A SIP (systematic investment plan) puts in the same sum at set times, like ₹500 each month. It gives money years to compound, but it cannot set the growth, because the fund’s investments rise and fall in price.",
                 "visual": {
                   "kind": "compare",
                   "left": {
@@ -1510,10 +1510,10 @@
                   "parts": [
                     "Ravi sets up a ₹1,000 SIP each month,",
                     "the money goes in on the 5th,",
-                    "and the fund's value moves with the market."
+                    "and the fund’s value moves with the market."
                   ],
-                  "spot": "and the fund's value moves with the market.",
-                  "feedback": "Ravi controls the sum and the date. The market decides how the fund's value moves."
+                  "spot": "and the fund’s value moves with the market.",
+                  "feedback": "Ravi controls the sum and the date. The market decides how the fund’s value moves."
                 },
                 "guided": [
                   {
@@ -1536,7 +1536,7 @@
                         "id": "c",
                         "text": "The 12% a year that SIPs give.",
                         "correct": false,
-                        "feedback": "No SIP fixes a return. Only the sum and the date stay set; the fund's price moves."
+                        "feedback": "No SIP fixes a return. Only the sum and the date stay set; the fund’s price moves."
                       }
                     ]
                   }
@@ -1678,7 +1678,7 @@
                 "sourceRefs": [
                   "rbi-loan"
                 ],
-                "stem": "A ₹30,000 phone is sold on \"0% EMI\" for 6 months, plus a ₹1,500 processing fee. Is the loan free?",
+                "stem": "A ₹30,000 phone is sold on “0% EMI” for 6 months, plus a ₹1,500 processing fee. Is the loan free?",
                 "options": [
                   {
                     "id": "a",
@@ -1728,7 +1728,7 @@
                 "sourceRefs": [
                   "rbi-loan"
                 ],
-                "stem": "This month's EMI is ₹9,000, and ₹6,500 of it cuts the principal. So the interest part is ___.",
+                "stem": "This month’s EMI is ₹9,000, and ₹6,500 of it cuts the principal. So the interest part is ___.",
                 "options": [
                   {
                     "id": "a",
@@ -2032,7 +2032,7 @@
                       "id": "a",
                       "text": "Some interest and some of the loan.",
                       "correct": true,
-                      "feedback": "Right. Each EMI covers that month's interest, and the rest brings the loan down."
+                      "feedback": "Right. Each EMI covers that month’s interest, and the rest brings the loan down."
                     },
                     {
                       "id": "b",
@@ -2048,12 +2048,12 @@
                     }
                   ]
                 },
-                "teach": "EMI means equated monthly instalment: on a fixed-rate loan, the same payment each month. Each EMI first pays that month's interest, so only the rest cuts the principal, the amount you borrowed.",
+                "teach": "EMI means equated monthly instalment: on a fixed-rate loan, the same payment each month. Each EMI first pays that month’s interest, so only the rest cuts the principal, the amount you borrowed.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
                     "Fixed EMI",
-                    "Pays month's interest",
+                    "Pays month’s interest",
                     "Rest cuts the loan"
                   ]
                 },
@@ -2069,7 +2069,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "What does the word 'equated' in EMI tell you?",
+                    "stem": "What does the word ‘equated’ in EMI tell you?",
                     "hint": "Look inside the word itself.",
                     "options": [
                       {
@@ -2093,7 +2093,7 @@
                     ]
                   }
                 ],
-                "takeaway": "Each EMI pays the month's interest; the rest cuts the loan."
+                "takeaway": "Each EMI pays the month’s interest; the rest cuts the loan."
               },
               {
                 "id": "loan-emi-s2",
@@ -2155,7 +2155,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "You owe ₹50,000 at 1% interest a month. What is this month's interest?",
+                    "stem": "You owe ₹50,000 at 1% interest a month. What is this month’s interest?",
                     "hint": "Find 1% of what you still owe.",
                     "options": [
                       {
@@ -2794,7 +2794,7 @@
                 "example": {
                   "ask": "Tap the shortcut sum.",
                   "parts": [
-                    "Nisha's savings grow at a steady 4% a year.",
+                    "Nisha’s savings grow at a steady 4% a year.",
                     "She works out 72 ÷ 4 = 18,",
                     "so they double in about 18 years."
                   ],
@@ -2931,13 +2931,13 @@
                       "id": "a",
                       "text": "Not much, as the rate did not stay steady.",
                       "correct": true,
-                      "feedback": "Right. The rule needs one rate that holds. This fund's return jumped around."
+                      "feedback": "Right. The rule needs one rate that holds. This fund’s return jumped around."
                     },
                     {
                       "id": "b",
                       "text": "It will double in 3.6 years.",
                       "correct": false,
-                      "feedback": "That would need 20% every year. Last year's gain is no promise."
+                      "feedback": "That would need 20% every year. Last year’s gain is no promise."
                     },
                     {
                       "id": "c",
@@ -2968,7 +2968,7 @@
                 "example": {
                   "ask": "Tap the part that breaks the shortcut.",
                   "parts": [
-                    "Jaya's fund rose 15% one year,",
+                    "Jaya’s fund rose 15% one year,",
                     "then dropped 10% the next,",
                     "so 72 ÷ 15 cannot give its doubling time."
                   ],
@@ -3212,7 +3212,7 @@
                     "id": "b",
                     "text": "The fixed-pay job, since it cannot pay more.",
                     "correct": false,
-                    "feedback": "Missing out on a bigger amount is not the risk here. The fixed job's result is known in advance.",
+                    "feedback": "Missing out on a bigger amount is not the risk here. The fixed job’s result is known in advance.",
                     "sourceRefs": [
                       "risk",
                       "what-risk"
@@ -3247,7 +3247,7 @@
                   "risk",
                   "what-risk"
                 ],
-                "stem": "A college friend's crypto app is up 40% this month. What does that tell you about next month?",
+                "stem": "A college friend’s crypto app is up 40% this month. What does that tell you about next month?",
                 "options": [
                   {
                     "id": "a",
@@ -3511,7 +3511,7 @@
                   "what-risk"
                 ],
                 "hook": {
-                  "stem": "You put ₹1,000 into one company's shares. What could it be worth in a year?",
+                  "stem": "You put ₹1,000 into one company’s shares. What could it be worth in a year?",
                   "options": [
                     {
                       "id": "a",
@@ -3545,7 +3545,7 @@
                 "example": {
                   "ask": "Tap the risk.",
                   "parts": [
-                    "Sahil buys ₹2,000 of one company's shares,",
+                    "Sahil buys ₹2,000 of one company’s shares,",
                     "hoping for a gain by Diwali,",
                     "but its price could drop below what he paid."
                   ],
@@ -3565,7 +3565,7 @@
                       },
                       {
                         "id": "b",
-                        "text": "One company's shares.",
+                        "text": "One company’s shares.",
                         "correct": false,
                         "feedback": "A single share can drop a lot, so it carries more risk."
                       },
@@ -3678,7 +3678,7 @@
                   "risk"
                 ],
                 "hook": {
-                  "stem": "Money for next month's college fee: where does it fit best?",
+                  "stem": "Money for next month’s college fee: where does it fit best?",
                   "options": [
                     {
                       "id": "a",
@@ -3898,7 +3898,7 @@
                   "risk",
                   "diversify"
                 ],
-                "stem": "At the college canteen, Rohan's stall sells cold drinks, tea and snacks. Which trouble does his mix of goods soften: a cold week, or a strike that shuts the canteen?",
+                "stem": "At the college canteen, Rohan’s stall sells cold drinks, tea and snacks. Which trouble does his mix of goods soften: a cold week, or a strike that shuts the canteen?",
                 "options": [
                   {
                     "id": "a",
@@ -4009,7 +4009,7 @@
                     "id": "a",
                     "text": "firms in one industry rise and fall together",
                     "correct": true,
-                    "feedback": "Right. One industry's slump hits every firm in it, so many names in one industry still share one fate.",
+                    "feedback": "Right. One industry’s slump hits every firm in it, so many names in one industry still share one fate.",
                     "sourceRefs": [
                       "risk"
                     ]
@@ -4104,13 +4104,13 @@
                   "risk",
                   "diversify"
                 ],
-                "stem": "Your college fest has stalls run by twelve different clubs. A cyclone warning cancels the whole fest. What happens to the stalls' sales?",
+                "stem": "Your college fest has stalls run by twelve different clubs. A cyclone warning cancels the whole fest. What happens to the stalls’ sales?",
                 "options": [
                   {
                     "id": "a",
                     "text": "Nearly all of them drop together.",
                     "correct": true,
-                    "feedback": "Right. Many stalls protect against one stall's bad day, not a shock that shuts the whole fest.",
+                    "feedback": "Right. Many stalls protect against one stall’s bad day, not a shock that shuts the whole fest.",
                     "sourceRefs": [
                       "risk",
                       "diversify"
@@ -4256,7 +4256,7 @@
                   "risk"
                 ],
                 "hook": {
-                  "stem": "All your savings sit in one company's shares, and it has a terrible year. What happens to your savings?",
+                  "stem": "All your savings sit in one company’s shares, and it has a terrible year. What happens to your savings?",
                   "options": [
                     {
                       "id": "a",
@@ -4307,7 +4307,7 @@
                 "guided": [
                   {
                     "stem": "Meera puts ₹10,000 into one firm. Om splits ₹10,000 over five firms. One firm in each mix halves. Who has more left?",
-                    "hint": "Work out how much of each person's money sat in the weak firm.",
+                    "hint": "Work out how much of each person’s money sat in the weak firm.",
                     "options": [
                       {
                         "id": "a",
@@ -4396,13 +4396,13 @@
                     "options": [
                       {
                         "id": "a",
-                        "text": "Riya's.",
+                        "text": "Riya’s.",
                         "correct": true,
                         "feedback": "Yes. She has a dozen firms spread across several industries, which is a real spread."
                       },
                       {
                         "id": "b",
-                        "text": "Sana's, since tech grows fastest.",
+                        "text": "Sana’s, since tech grows fastest.",
                         "correct": false,
                         "feedback": "Fast growth is not a spread. Five firms in one industry can all fall together."
                       },
@@ -4438,7 +4438,7 @@
                       "id": "b",
                       "text": "Thirty firms keep you fully safe.",
                       "correct": false,
-                      "feedback": "A spread guards against one firm's trouble, not a fall that hits almost every firm."
+                      "feedback": "A spread guards against one firm’s trouble, not a fall that hits almost every firm."
                     },
                     {
                       "id": "c",
@@ -4448,11 +4448,11 @@
                     }
                   ]
                 },
-                "teach": "A spread guards against one firm's bad luck, because the others carry on. It cannot stop a shock that hits nearly all firms at once, like a big market fall.",
+                "teach": "A spread guards against one firm’s bad luck, because the others carry on. It cannot stop a shock that hits nearly all firms at once, like a big market fall.",
                 "visual": {
                   "kind": "compare",
                   "left": {
-                    "title": "One firm's bad news",
+                    "title": "One firm’s bad news",
                     "lines": [
                       "Others hold steady",
                       "Mix barely moves"
@@ -4469,7 +4469,7 @@
                 "example": {
                   "ask": "Tap the shock a spread cannot stop.",
                   "parts": [
-                    "Neel's twenty shares cover many industries,",
+                    "Neel’s twenty shares cover many industries,",
                     "yet a sharp fall across the whole market",
                     "pulls almost all of them down together."
                   ],
@@ -4483,7 +4483,7 @@
                     "options": [
                       {
                         "id": "a",
-                        "text": "A fire at one firm's factory.",
+                        "text": "A fire at one firm’s factory.",
                         "correct": true,
                         "feedback": "Yes. Only one holding is hurt, so the rest of the mix carries on."
                       },
@@ -4502,7 +4502,7 @@
                     ]
                   }
                 ],
-                "takeaway": "A spread softens one firm's fall, not a fall of everything."
+                "takeaway": "A spread softens one firm’s fall, not a fall of everything."
               }
             ],
             "recall": {
@@ -4568,7 +4568,7 @@
               },
               {
                 "id": "shares-c4",
-                "text": "Owners of shares can vote on big decisions at the firm's general meeting.",
+                "text": "Owners of shares can vote on big decisions at the firm’s general meeting.",
                 "sourceRefs": [
                   "shares"
                 ]
@@ -4638,7 +4638,7 @@
                 "sourceRefs": [
                   "shares"
                 ],
-                "stem": "Your school friend owns 40 of a firm's 160 shares, a quarter. The firm then makes 160 new shares for other people. What happens to her slice?",
+                "stem": "Your school friend owns 40 of a firm’s 160 shares, a quarter. The firm then makes 160 new shares for other people. What happens to her slice?",
                 "options": [
                   {
                     "id": "a",
@@ -4837,9 +4837,9 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "This year's dividend may be lower or zero.",
+                    "text": "This year’s dividend may be lower or zero.",
                     "correct": true,
-                    "feedback": "Dividends are not promised, so a plan built on last year's payout could leave him short.",
+                    "feedback": "Dividends are not promised, so a plan built on last year’s payout could leave him short.",
                     "sourceRefs": [
                       "shares"
                     ]
@@ -4887,7 +4887,7 @@
                     "id": "a",
                     "text": "The company has profit to share.",
                     "correct": true,
-                    "feedback": "Dividends come out of profits, this year's or ones saved from past years, so this comes first.",
+                    "feedback": "Dividends come out of profits, this year’s or ones saved from past years, so this comes first.",
                     "sourceRefs": [
                       "shares"
                     ]
@@ -4954,7 +4954,7 @@
               {
                 "id": "shares-m6",
                 "name": "Small owners cannot vote",
-                "correction": "Owners of shares can vote on big decisions at the firm's general meeting.",
+                "correction": "Owners of shares can vote on big decisions at the firm’s general meeting.",
                 "sourceRefs": [
                   "shares"
                 ]
@@ -5059,7 +5059,7 @@
                 "example": {
                   "ask": "Tap what sets the size of his piece.",
                   "parts": [
-                    "Pooja's family firm is split into 50 shares,",
+                    "Pooja’s family firm is split into 50 shares,",
                     "her cousin buys 5 of them,",
                     "so he now owns a tenth of the firm."
                   ],
@@ -5069,13 +5069,13 @@
                 "guided": [
                   {
                     "stem": "A firm has 200 shares. Asha owns 20 and Vikram owns 50. Who owns more of the firm?",
-                    "hint": "Compare each count with the firm's total.",
+                    "hint": "Compare each count with the firm’s total.",
                     "options": [
                       {
                         "id": "a",
                         "text": "Vikram, with a quarter.",
                         "correct": true,
-                        "feedback": "Yes. 50 out of 200 is a quarter, while Asha's 20 is a tenth."
+                        "feedback": "Yes. 50 out of 200 is a quarter, while Asha’s 20 is a tenth."
                       },
                       {
                         "id": "b",
@@ -5085,7 +5085,7 @@
                       },
                       {
                         "id": "c",
-                        "text": "Can't tell without the price each paid.",
+                        "text": "Can’t tell without the price each paid.",
                         "correct": false,
                         "feedback": "Price paid does not set the slice. 50 of 200 shares is a quarter; 20 is a tenth."
                       }
@@ -5102,7 +5102,7 @@
                   "shares"
                 ],
                 "hook": {
-                  "stem": "You own a few shares. What can you do at the firm's general meeting?",
+                  "stem": "You own a few shares. What can you do at the firm’s general meeting?",
                   "options": [
                     {
                       "id": "a",
@@ -5114,7 +5114,7 @@
                       "id": "b",
                       "text": "Take cash from the till.",
                       "correct": false,
-                      "feedback": "Owning shares gives no right to the firm's cash box. It gives a vote."
+                      "feedback": "Owning shares gives no right to the firm’s cash box. It gives a vote."
                     },
                     {
                       "id": "c",
@@ -5124,7 +5124,7 @@
                     }
                   ]
                 },
-                "teach": "Owning shares makes you a part owner, so you get a say: you can vote on big decisions at the company's general meeting. Buying its products gives you no vote.",
+                "teach": "Owning shares makes you a part owner, so you get a say: you can vote on big decisions at the company’s general meeting. Buying its products gives you no vote.",
                 "visual": {
                   "kind": "compare",
                   "left": {
@@ -5206,7 +5206,7 @@
                       "id": "c",
                       "text": "Yes, the same as last year.",
                       "correct": false,
-                      "feedback": "Last year's payout sets no rule. This year it could be more, less or nothing."
+                      "feedback": "Last year’s payout sets no rule. This year it could be more, less or nothing."
                     }
                   ]
                 },
@@ -5228,7 +5228,7 @@
                     "so its owners got no dividend."
                   ],
                   "spot": "but this year it kept its profit to grow,",
-                  "feedback": "Last year's payout set no rule. The company chose to keep this year's profit."
+                  "feedback": "Last year’s payout set no rule. The company chose to keep this year’s profit."
                 },
                 "guided": [
                   {
@@ -5239,7 +5239,7 @@
                         "id": "a",
                         "text": "No set payout; it may pay less, or nothing.",
                         "correct": true,
-                        "feedback": "Right. The company decides each year, so last year's ₹3 sets no promise."
+                        "feedback": "Right. The company decides each year, so last year’s ₹3 sets no promise."
                       },
                       {
                         "id": "b",
@@ -5811,7 +5811,7 @@
                     },
                     {
                       "id": "c",
-                      "text": "This month's phone recharge.",
+                      "text": "This month’s phone recharge.",
                       "correct": false,
                       "feedback": "A recharge comes every month, so it belongs in your budget, not the fund."
                     }
@@ -5860,7 +5860,7 @@
                       },
                       {
                         "id": "b",
-                        "text": "Next term's fee money.",
+                        "text": "Next term’s fee money.",
                         "correct": false,
                         "feedback": "Fee money is for a planned cost. Using it now leaves a gap when the fees fall due."
                       },
@@ -6002,7 +6002,7 @@
                 "example": {
                   "ask": "Tap the part that slows her down.",
                   "parts": [
-                    "Fatima's savings sit in gold jewellery,",
+                    "Fatima’s savings sit in gold jewellery,",
                     "so when the hospital bill comes,",
                     "she must first find a buyer for the gold."
                   ],
@@ -6073,7 +6073,7 @@
             "hookSourceRefs": [
               "sebi-index"
             ],
-            "rule": "An index fund copies an index's firms in the same mix, with low fees. It rises and falls with that index, a little behind after costs.",
+            "rule": "An index fund copies an index’s firms in the same mix, with low fees. It rises and falls with that index, a little behind after costs.",
             "ruleSourceRefs": [
               "sebi-index"
             ],
@@ -6178,7 +6178,7 @@
                   "sebi-index",
                   "nse-nifty"
                 ],
-                "stem": "A college friend thinks a Nifty index fund's manager picks the best firms each month. What actually decides what it holds?",
+                "stem": "A college friend thinks a Nifty index fund’s manager picks the best firms each month. What actually decides what it holds?",
                 "options": [
                   {
                     "id": "a",
@@ -6192,7 +6192,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "The manager's own research.",
+                    "text": "The manager’s own research.",
                     "correct": false,
                     "feedback": "That is how an active fund works. An index fund just follows its list.",
                     "misconceptionIds": [
@@ -6282,7 +6282,7 @@
                   "sebi-index",
                   "cafemutual-spiva"
                 ],
-                "stem": "Your friend's active fund beat its index last year. What does that tell you about next year?",
+                "stem": "Your friend’s active fund beat its index last year. What does that tell you about next year?",
                 "options": [
                   {
                     "id": "a",
@@ -6311,7 +6311,7 @@
                     "id": "c",
                     "text": "Index funds have stopped working.",
                     "correct": false,
-                    "feedback": "One active fund's good year says little about index funds, which still follow their list.",
+                    "feedback": "One active fund’s good year says little about index funds, which still follow their list.",
                     "misconceptionIds": [
                       "index-funds-m2"
                     ],
@@ -6411,7 +6411,7 @@
                   },
                   {
                     "id": "c",
-                    "text": "The gap comes from the manager's picks.",
+                    "text": "The gap comes from the manager’s picks.",
                     "correct": false,
                     "feedback": "No one picks in an index fund. The small gap comes from fees and running costs.",
                     "misconceptionIds": [
@@ -6453,7 +6453,7 @@
               {
                 "id": "index-funds-m4",
                 "name": "Someone picks the holdings",
-                "correction": "The index list decides what the fund holds, not a manager's picks.",
+                "correction": "The index list decides what the fund holds, not a manager’s picks.",
                 "sourceRefs": [
                   "sebi-index"
                 ]
@@ -6577,7 +6577,7 @@
                     },
                     {
                       "id": "b",
-                      "text": "A manager's ten favourite picks.",
+                      "text": "A manager’s ten favourite picks.",
                       "correct": false,
                       "feedback": "No one picks favourites. The fund simply copies the list."
                     },
@@ -6599,9 +6599,9 @@
                   ]
                 },
                 "example": {
-                  "ask": "Tap what decides the fund's holdings.",
+                  "ask": "Tap what decides the fund’s holdings.",
                   "parts": [
-                    "Mahi's fund follows a big index,",
+                    "Mahi’s fund follows a big index,",
                     "so it holds the firms on that list in the same mix,",
                     "and no one picks favourites."
                   ],
@@ -6634,7 +6634,7 @@
                     ]
                   }
                 ],
-                "takeaway": "An index fund holds the index's firms in the index's mix."
+                "takeaway": "An index fund holds the index’s firms in the index’s mix."
               },
               {
                 "id": "index-funds-s2",
@@ -6691,7 +6691,7 @@
                 "example": {
                   "ask": "Tap why the fee is lower.",
                   "parts": [
-                    "Kunal's index fund rarely trades,",
+                    "Kunal’s index fund rarely trades,",
                     "because it only follows its list,",
                     "so it charges a lower fee."
                   ],
@@ -6700,14 +6700,14 @@
                 },
                 "guided": [
                   {
-                    "stem": "Fund X charges 1% a year and Fund Y charges 0.2%. Both follow the same index. Which keeps more of the index's return?",
+                    "stem": "Fund X charges 1% a year and Fund Y charges 0.2%. Both follow the same index. Which keeps more of the index’s return?",
                     "hint": "The fee comes out of the return.",
                     "options": [
                       {
                         "id": "a",
                         "text": "Fund Y.",
                         "correct": true,
-                        "feedback": "Yes. Its lower fee takes less out, so more of the index's return stays with you."
+                        "feedback": "Yes. Its lower fee takes less out, so more of the index’s return stays with you."
                       },
                       {
                         "id": "b",
@@ -6777,10 +6777,10 @@
                   "ask": "Tap what shows it falls with the index.",
                   "parts": [
                     "The index fell 8% this year,",
-                    "and Lata's index fund fell about 8.2%,",
+                    "and Lata’s index fund fell about 8.2%,",
                     "a small gap left by its fees."
                   ],
-                  "spot": "and Lata's index fund fell about 8.2%,",
+                  "spot": "and Lata’s index fund fell about 8.2%,",
                   "feedback": "An index fund copies its index both ways, so a falling index pulls it down too, plus fees."
                 },
                 "guided": [
@@ -6953,7 +6953,7 @@
                   },
                   {
                     "id": "e",
-                    "text": "Scanning a stranger's QR code",
+                    "text": "Scanning a stranger’s QR code",
                     "correct": true,
                     "feedback": "A QR scan sets up a payment from you to whoever made the code.",
                     "sourceRefs": [
@@ -7014,7 +7014,7 @@
                   "npci-fraud",
                   "rbi-fraud"
                 ],
-                "stem": "You buy groceries and scan the shop's UPI QR code to pay the bill. Is entering your PIN right here?",
+                "stem": "You buy groceries and scan the shop’s UPI QR code to pay the bill. Is entering your PIN right here?",
                 "options": [
                   {
                     "id": "a",
@@ -7069,7 +7069,7 @@
                   "rbi-fraud",
                   "collect-end"
                 ],
-                "stem": "Three links each ask for your UPI PIN to claim ₹1,500 'cashback'. If you enter your PIN on all three, about how much leaves you?",
+                "stem": "Three links each ask for your UPI PIN to claim ₹1,500 ‘cashback’. If you enter your PIN on all three, about how much leaves you?",
                 "options": [
                   {
                     "id": "a",
@@ -7400,7 +7400,7 @@
                   "rbi-fraud"
                 ],
                 "hook": {
-                  "stem": "A buyer on a resale site says, 'Scan my QR code and enter your PIN to get paid.' What will happen?",
+                  "stem": "A buyer on a resale site says, ‘Scan my QR code and enter your PIN to get paid.’ What will happen?",
                   "options": [
                     {
                       "id": "a",
@@ -7515,7 +7515,7 @@
                     "title": "Safe",
                     "lines": [
                       "Keep your PIN to yourself",
-                      "Call your bank's own number"
+                      "Call your bank’s own number"
                     ]
                   },
                   "right": {
@@ -7530,7 +7530,7 @@
                 "example": {
                   "ask": "Tap the mistake.",
                   "parts": [
-                    "Manav finds a 'bank helpline' through a web search,",
+                    "Manav finds a ‘bank helpline’ through a web search,",
                     "the man who answers asks for his OTP,",
                     "and Manav reads it out to him."
                   ],
@@ -7539,7 +7539,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "A caller asks you to install a screen-sharing app to 'fix' your refund. What is the safe move?",
+                    "stem": "A caller asks you to install a screen-sharing app to ‘fix’ your refund. What is the safe move?",
                     "hint": "Think about what he could watch on your phone.",
                     "options": [
                       {
@@ -7556,9 +7556,9 @@
                       },
                       {
                         "id": "c",
-                        "text": "Install it if he calls from the bank's number.",
+                        "text": "Install it if he calls from the bank’s number.",
                         "correct": false,
-                        "feedback": "A caller's number can be faked, and real bank staff never ask you to install apps."
+                        "feedback": "A caller’s number can be faked, and real bank staff never ask you to install apps."
                       }
                     ]
                   }

@@ -36,11 +36,11 @@
             "id": "habits",
             "title": "Habits",
             "prerequisites": [],
-            "hook": "Missing one day did not undo a new habit in Lally's 12-week study. Habits were estimated to take from 18 to 254 days to settle in.",
+            "hook": "Missing one day did not undo a new habit in Lally’s 12-week study. Habits were estimated to take from 18 to 254 days to settle in.",
             "hookSourceRefs": [
               "lally"
             ],
-            "rule": "A cue can start a learned act. Repeating it in the same place makes the link stronger. In Lally's study, habits took very different times to settle, and one missed day did not undo them.",
+            "rule": "A cue can start a learned act. Repeating it in the same place makes the link stronger. In Lally’s study, habits took very different times to settle, and one missed day did not undo them.",
             "ruleSourceRefs": [
               "lally",
               "wood"
@@ -56,7 +56,7 @@
               },
               {
                 "id": "habits-c2",
-                "text": "In Lally's 84-day study, the estimated time to near full habit strength ranged from 18 to 254 days, and one missed chance did not undo habit growth.",
+                "text": "In Lally’s 84-day study, the estimated time to near full habit strength ranged from 18 to 254 days, and one missed chance did not undo habit growth.",
                 "sourceRefs": [
                   "lally"
                 ]
@@ -84,7 +84,7 @@
               },
               {
                 "id": "habits-c6",
-                "text": "Lally's team notes that in an earlier study, missing a whole week, unlike one day, made later practice less likely.",
+                "text": "Lally’s team notes that in an earlier study, missing a whole week, unlike one day, made later practice less likely.",
                 "sourceRefs": [
                   "lally"
                 ]
@@ -213,7 +213,7 @@
                   "lally",
                   "wood"
                 ],
-                "stem": "Put the growth of Rehan's after-dinner guitar habit in order.",
+                "stem": "Put the growth of Rehan’s after-dinner guitar habit in order.",
                 "options": [
                   {
                     "id": "a",
@@ -276,11 +276,11 @@
                 "sourceRefs": [
                   "lally"
                 ],
-                "stem": "In the hostel, Pia's new push-up habit still gets easier each day. Raj's push-ups barely change any more. Working back from that, whose habit is likely older?",
+                "stem": "In the hostel, Pia’s new push-up habit still gets easier each day. Raj’s push-ups barely change any more. Working back from that, whose habit is likely older?",
                 "options": [
                   {
                     "id": "a",
-                    "text": "Raj's, since gains level off later on.",
+                    "text": "Raj’s, since gains level off later on.",
                     "correct": true,
                     "feedback": "Right. Early repeats bring big jumps and later ones add little, so a habit that barely changes is further along.",
                     "sourceRefs": [
@@ -289,7 +289,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "Pia's, since big daily gains mean a long run.",
+                    "text": "Pia’s, since big daily gains mean a long run.",
                     "correct": false,
                     "feedback": "Big daily gains come early. A habit that still jumps each day is most likely the newer one.",
                     "misconceptionIds": [
@@ -303,7 +303,7 @@
                     "id": "c",
                     "text": "Neither; gains look the same at any age.",
                     "correct": false,
-                    "feedback": "Repeats add the most early and less later, so the size of the daily gain hints at a habit's age.",
+                    "feedback": "Repeats add the most early and less later, so the size of the daily gain hints at a habit’s age.",
                     "misconceptionIds": [
                       "habits-m4"
                     ],
@@ -326,7 +326,7 @@
                 "sourceRefs": [
                   "lally"
                 ],
-                "stem": "In Lally's 12-week habit study, about what was the middle estimated time, in days, for an act to feel automatic?",
+                "stem": "In Lally’s 12-week habit study, about what was the middle estimated time, in days, for an act to feel automatic?",
                 "options": [
                   {
                     "id": "a",
@@ -379,7 +379,7 @@
                 "sourceRefs": [
                   "lally"
                 ],
-                "stem": "Missing one day did little harm to Neel's morning jog. Then exams make him skip a full week. Why could this gap matter more?",
+                "stem": "Missing one day did little harm to Neel’s morning jog. Then exams make him skip a full week. Why could this gap matter more?",
                 "options": [
                   {
                     "id": "a",
@@ -667,16 +667,16 @@
                 "example": {
                   "ask": "Tap the biggest jump.",
                   "parts": [
-                    "In week one, Sana's morning walk goes from hard to fairly easy,",
+                    "In week one, Sana’s morning walk goes from hard to fairly easy,",
                     "in week six it gets a little easier,",
                     "and by week ten it barely changes."
                   ],
-                  "spot": "In week one, Sana's morning walk goes from hard to fairly easy,",
+                  "spot": "In week one, Sana’s morning walk goes from hard to fairly easy,",
                   "feedback": "The first week brings the biggest change, because early repeats add the most."
                 },
                 "guided": [
                   {
-                    "stem": "Asha's rope routine now starts without effort. She wants a new stretching habit. Should she expect that one to begin fully automatic?",
+                    "stem": "Asha’s rope routine now starts without effort. She wants a new stretching habit. Should she expect that one to begin fully automatic?",
                     "hint": "Ask where a brand-new act sits on the curve.",
                     "options": [
                       {
@@ -824,7 +824,7 @@
               ],
               "truth": {
                 "answer": "no",
-                "caption": "On the bus, Noor's phone stayed in her pocket. She forgot the app.",
+                "caption": "On the bus, Noor’s phone stayed in her pocket. She forgot the app.",
                 "act": "pat-pocket"
               },
               "claimIds": [
@@ -1053,7 +1053,7 @@
                     "id": "c",
                     "text": "20%, the same as one swipe.",
                     "correct": false,
-                    "feedback": "More swipes give more chances, so the total rises above one swipe's chance.",
+                    "feedback": "More swipes give more chances, so the total rises above one swipe’s chance.",
                     "sourceRefs": [
                       "operant"
                     ]
@@ -1850,7 +1850,7 @@
                     "id": "a",
                     "text": "About 16 terms.",
                     "correct": true,
-                    "feedback": "Right. 60% more than 10 is 6 more, so about 16, if the pilot's gap held for chemistry terms.",
+                    "feedback": "Right. 60% more than 10 is 6 more, so about 16, if the pilot’s gap held for chemistry terms.",
                     "sourceRefs": [
                       "sleep-study"
                     ]
@@ -2611,7 +2611,7 @@
                 "sourceRefs": [
                   "prospect"
                 ],
-                "stem": "Tanmay can swap his ₹500 match ticket for a friend's ticket to another match he would enjoy just as much. He refuses, in case the swap turns out worse. What is pulling on him?",
+                "stem": "Tanmay can swap his ₹500 match ticket for a friend’s ticket to another match he would enjoy just as much. He refuses, in case the swap turns out worse. What is pulling on him?",
                 "options": [
                   {
                     "id": "a",
@@ -3068,7 +3068,7 @@
                 },
                 "guided": [
                   {
-                    "stem": "Before a friendly cricket match, Anjali's captain offers a side bet on a coin toss: win 5 bonus runs or lose 5 runs. Will she likely take it?",
+                    "stem": "Before a friendly cricket match, Anjali’s captain offers a side bet on a coin toss: win 5 bonus runs or lose 5 runs. Will she likely take it?",
                     "hint": "Think about how people treat fair bets.",
                     "options": [
                       {
@@ -3614,7 +3614,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "Neha, who first lists the bat's dents and worn grip.",
+                    "text": "Neha, who first lists the bat’s dents and worn grip.",
                     "correct": true,
                     "feedback": "Listing reasons the price is too high brings the other side to mind, which shrinks the pull.",
                     "sourceRefs": [
@@ -3623,7 +3623,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "Om, who treats the first price as the bat's fair value.",
+                    "text": "Om, who treats the first price as the bat’s fair value.",
                     "correct": false,
                     "feedback": "A first price is a starting point, not proof of fair value. Listing reasons against it can shrink its pull.",
                     "sourceRefs": [
@@ -3665,7 +3665,7 @@
                 "options": [
                   {
                     "id": "a",
-                    "text": "It removes the anchor's pull for good.",
+                    "text": "It removes the anchor’s pull for good.",
                     "correct": false,
                     "feedback": "It reduced the pull, but did not remove it, so some pull stays.",
                     "misconceptionIds": [
@@ -3677,7 +3677,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "It shrinks the anchor's pull, but some pull stays.",
+                    "text": "It shrinks the anchor’s pull, but some pull stays.",
                     "correct": true,
                     "feedback": "In studies the trick reduced the effect. It did not make the anchor vanish.",
                     "sourceRefs": [
@@ -3761,7 +3761,7 @@
               },
               {
                 "id": "judges",
-                "title": "Playing dice with criminal sentences: the influence of irrelevant anchors on experts' judicial decision making",
+                "title": "Playing dice with criminal sentences: the influence of irrelevant anchors on experts’ judicial decision making",
                 "publisher": "Englich, Mussweiler and Strack, Personality and Social Psychology Bulletin",
                 "year": 2006,
                 "url": "https://pubmed.ncbi.nlm.nih.gov/16382081/",
@@ -3963,7 +3963,7 @@
                     "though they knew it was chance."
                   ],
                   "spot": "then gave sentences that leaned toward the dice number,",
-                  "feedback": "The dice number was pure chance, yet the experts' sentences leaned toward it."
+                  "feedback": "The dice number was pure chance, yet the experts’ sentences leaned toward it."
                 },
                 "guided": [
                   {
@@ -4061,7 +4061,7 @@
                       },
                       {
                         "id": "c",
-                        "text": "The anchor's pull is gone for good after one try.",
+                        "text": "The anchor’s pull is gone for good after one try.",
                         "correct": false,
                         "feedback": "Her guess did not get all the way, so some pull remained."
                       }
@@ -4151,7 +4151,7 @@
             "prerequisites": [
               "anchoring"
             ],
-            "hook": "In Wason's card task, most people turned a card that could prove the rule right and skipped the one that could prove it wrong.",
+            "hook": "In Wason’s card task, most people turned a card that could prove the rule right and skipped the one that could prove it wrong.",
             "hookSourceRefs": [
               "wason"
             ],
@@ -4171,14 +4171,14 @@
               },
               {
                 "id": "confirmation-bias-c2",
-                "text": "A rule of the form 'if p then q' is tested properly by checking the cases that could prove it false.",
+                "text": "A rule of the form ‘if p then q’ is tested properly by checking the cases that could prove it false.",
                 "sourceRefs": [
                   "wason"
                 ]
               },
               {
                 "id": "confirmation-bias-c3",
-                "text": "In Wason's number puzzle, only 6 of 29 people found the rule without first naming a wrong one, since cases that fit a guess can fit other rules too.",
+                "text": "In Wason’s number puzzle, only 6 of 29 people found the rule without first naming a wrong one, since cases that fit a guess can fit other rules too.",
                 "sourceRefs": [
                   "wason-246"
                 ]
@@ -4224,7 +4224,7 @@
                     "id": "b",
                     "text": "He will give good and bad meals the same weight.",
                     "correct": false,
-                    "feedback": "People tend to notice evidence that fits their view. Kabir is more likely to discuss this term's bad meals.",
+                    "feedback": "People tend to notice evidence that fits their view. Kabir is more likely to discuss this term’s bad meals.",
                     "sourceRefs": [
                       "bias"
                     ],
@@ -4351,7 +4351,7 @@
                 "sourceRefs": [
                   "wason-246"
                 ],
-                "stem": "In Wason's number test, about what percent of people found the rule without first naming a wrong one?",
+                "stem": "In Wason’s number test, about what percent of people found the rule without first naming a wrong one?",
                 "options": [
                   {
                     "id": "a",
@@ -4759,7 +4759,7 @@
                   "wason-246"
                 ],
                 "hook": {
-                  "stem": "A friend's secret rule fits 2, 4, 8. You test 16, 32 and she says it fits. Is the rule surely doubling?",
+                  "stem": "A friend’s secret rule fits 2, 4, 8. You test 16, 32 and she says it fits. Is the rule surely doubling?",
                   "options": [
                     {
                       "id": "a",
@@ -4781,7 +4781,7 @@
                     }
                   ]
                 },
-                "teach": "Cases that fit your guess can fit many other rules too, so they prove little. In Wason's number puzzle, only 6 of 29 people found the rule without naming a wrong one first.",
+                "teach": "Cases that fit your guess can fit many other rules too, so they prove little. In Wason’s number puzzle, only 6 of 29 people found the rule without naming a wrong one first.",
                 "visual": {
                   "kind": "flow",
                   "nodes": [
@@ -4937,7 +4937,7 @@
               "guesses": [
                 {
                   "answer": "no",
-                  "why": "Your card says watch for an early bus. One came, so 'every bus is late' does not hold.",
+                  "why": "Your card says watch for an early bus. One came, so ‘every bus is late’ does not hold.",
                   "act": "close-book"
                 },
                 {
@@ -5000,12 +5000,12 @@
             "prerequisites": [
               "confirmation-bias"
             ],
-            "hook": "In Asch's line test, a group giving a plainly wrong answer still pulled some people away from what they could see.",
+            "hook": "In Asch’s line test, a group giving a plainly wrong answer still pulled some people away from what they could see.",
             "hookSourceRefs": [
               "asch",
               "asch-original"
             ],
-            "rule": "When we are unsure, a crowd's choice can act as a clue and pull our own. Even when we are sure, a group can pull us to fit in. Group agreement is not proof.",
+            "rule": "When we are unsure, a crowd’s choice can act as a clue and pull our own. Even when we are sure, a group can pull us to fit in. Group agreement is not proof.",
             "ruleSourceRefs": [
               "asch",
               "asch-original"
@@ -5013,7 +5013,7 @@
             "claims": [
               {
                 "id": "social-proof-c1",
-                "text": "In Asch's line test, people went along with a wrong group in 36.8% of answers, against under 1% of mistakes when alone. The group was wrong on 12 of each 18 trials.",
+                "text": "In Asch’s line test, people went along with a wrong group in 36.8% of answers, against under 1% of mistakes when alone. The group was wrong on 12 of each 18 trials.",
                 "sourceRefs": [
                   "asch-original"
                 ]
@@ -5035,14 +5035,14 @@
               },
               {
                 "id": "social-proof-c5",
-                "text": "People differed a lot: about a quarter of Asch's subjects never went along with the wrong group.",
+                "text": "People differed a lot: about a quarter of Asch’s subjects never went along with the wrong group.",
                 "sourceRefs": [
                   "asch-original"
                 ]
               },
               {
                 "id": "social-proof-c6",
-                "text": "In Asch's test the right answer was plain, so people who went along mostly did it to fit in and avoid ridicule; some decided they must be wrong.",
+                "text": "In Asch’s test the right answer was plain, so people who went along mostly did it to fit in and avoid ridicule; some decided they must be wrong.",
                 "sourceRefs": [
                   "asch",
                   "asch-original"
@@ -5107,7 +5107,7 @@
                 "sourceRefs": [
                   "asch"
                 ],
-                "stem": "A new snack stall's owner asks friends to stand in a queue on opening day. What is she counting on?",
+                "stem": "A new snack stall’s owner asks friends to stand in a queue on opening day. What is she counting on?",
                 "options": [
                   {
                     "id": "a",
@@ -5155,7 +5155,7 @@
                 "sourceRefs": [
                   "asch-original"
                 ],
-                "stem": "In Asch's line test, when the group gave a plainly wrong answer, about what percent of answers went along with it?",
+                "stem": "In Asch’s line test, when the group gave a plainly wrong answer, about what percent of answers went along with it?",
                 "options": [
                   {
                     "id": "a",
@@ -5170,7 +5170,7 @@
                     "id": "b",
                     "text": "About 5%.",
                     "correct": false,
-                    "feedback": "Far more went along than that. About a third of answers followed the group's wrong call.",
+                    "feedback": "Far more went along than that. About a third of answers followed the group’s wrong call.",
                     "misconceptionIds": [
                       "social-proof-m2"
                     ],
@@ -5228,7 +5228,7 @@
                   },
                   {
                     "id": "b",
-                    "text": "No; about a quarter of Asch's people never gave in.",
+                    "text": "No; about a quarter of Asch’s people never gave in.",
                     "correct": true,
                     "feedback": "People differed a lot, and many stayed with what they saw, so Ira fits the finding.",
                     "sourceRefs": [
@@ -5239,7 +5239,7 @@
                     "id": "c",
                     "text": "Yes; school quizzes are far too easy for the effect to show.",
                     "correct": false,
-                    "feedback": "Asch's lines were easy too. The effect is about some answers, not everyone.",
+                    "feedback": "Asch’s lines were easy too. The effect is about some answers, not everyone.",
                     "sourceRefs": [
                       "asch-original"
                     ],
@@ -5293,9 +5293,9 @@
                   },
                   {
                     "id": "d",
-                    "text": "Look at the school's official site",
+                    "text": "Look at the school’s official site",
                     "correct": true,
-                    "feedback": "The school's own site is the place to check if the holiday is real.",
+                    "feedback": "The school’s own site is the place to check if the holiday is real.",
                     "sourceRefs": [
                       "asch"
                     ]
@@ -5311,7 +5311,7 @@
                   },
                   {
                     "id": "f",
-                    "text": "Watch the third umpire's replay",
+                    "text": "Watch the third umpire’s replay",
                     "correct": true,
                     "feedback": "The replay is a fresh check that does not depend on the crowd.",
                     "sourceRefs": [
@@ -5374,7 +5374,7 @@
                     "id": "b",
                     "text": "A crore people cannot be wrong together.",
                     "correct": false,
-                    "feedback": "A big group can agree on a wrong answer, as Asch's test showed.",
+                    "feedback": "A big group can agree on a wrong answer, as Asch’s test showed.",
                     "misconceptionIds": [
                       "social-proof-m1"
                     ],
@@ -5417,7 +5417,7 @@
               {
                 "id": "social-proof-m3",
                 "name": "Crowds sway the weak",
-                "correction": "Anyone can take a crowd's choice as a clue; it is not a sign of a weak person.",
+                "correction": "Anyone can take a crowd’s choice as a clue; it is not a sign of a weak person.",
                 "sourceRefs": [
                   "asch"
                 ]
@@ -5425,7 +5425,7 @@
               {
                 "id": "social-proof-m4",
                 "name": "Everyone follows the crowd",
-                "correction": "People differed in Asch's test; about a quarter never followed the wrong group.",
+                "correction": "People differed in Asch’s test; about a quarter never followed the wrong group.",
                 "sourceRefs": [
                   "asch-original"
                 ]
@@ -5605,7 +5605,7 @@
                       "id": "a",
                       "text": "About a third of the time.",
                       "correct": true,
-                      "feedback": "Right. In Asch's test, people went along in about 37% of answers."
+                      "feedback": "Right. In Asch’s test, people went along in about 37% of answers."
                     },
                     {
                       "id": "b",
@@ -5621,7 +5621,7 @@
                     }
                   ]
                 },
-                "teach": "In Asch's line test, a group gave a plainly wrong answer, and people went along in about a third of answers. The answer was plain, so most did it to fit in. A quarter never gave in.",
+                "teach": "In Asch’s line test, a group gave a plainly wrong answer, and people went along in about a third of answers. The answer was plain, so most did it to fit in. A quarter never gave in.",
                 "visual": {
                   "kind": "scale",
                   "label": "Wrong answers in Asch’s line test",
@@ -5657,13 +5657,13 @@
                         "id": "a",
                         "text": "No, some stay with what they hear.",
                         "correct": true,
-                        "feedback": "Right. People differed: some went along to fit in, but about a quarter in Asch's test never did."
+                        "feedback": "Right. People differed: some went along to fit in, but about a quarter in Asch’s test never did."
                       },
                       {
                         "id": "b",
                         "text": "Yes, everyone goes along in the end.",
                         "correct": false,
-                        "feedback": "Not in Asch's test. Many answers stayed right, and some people never gave in."
+                        "feedback": "Not in Asch’s test. Many answers stayed right, and some people never gave in."
                       },
                       {
                         "id": "c",
@@ -5824,10 +5824,10 @@
                   "fix": "Group answers can pull some people in some settings."
                 },
                 {
-                  "text": "only a weak person's pick.",
+                  "text": "only a weak person’s pick.",
                   "slot": 2,
                   "misconceptionId": "social-proof-m3",
-                  "fix": "Anyone can take a crowd's choice as a clue; it is not a sign of a weak person."
+                  "fix": "Anyone can take a crowd’s choice as a clue; it is not a sign of a weak person."
                 }
               ],
               "claimIds": [
@@ -6004,7 +6004,7 @@
                 "sourceRefs": [
                   "spotlight-paper"
                 ],
-                "stem": "In an online college class, Varsha's video freezes on a funny face for a few seconds. Because it felt huge to her, she says the whole class must have noticed. What is not quite right?",
+                "stem": "In an online college class, Varsha’s video freezes on a funny face for a few seconds. Because it felt huge to her, she says the whole class must have noticed. What is not quite right?",
                 "options": [
                   {
                     "id": "a",
@@ -6581,7 +6581,7 @@
               "newDay": {
                 "caption": "New day: Zoya wears a bright shirt to another six-person workshop, then asks who recalls it.",
                 "prop": "notebook",
-                "question": "Will she write 'some noticed' in her notebook?"
+                "question": "Will she write ‘some noticed’ in her notebook?"
               },
               "guesses": [
                 {
@@ -6591,18 +6591,18 @@
                 },
                 {
                   "answer": "no",
-                  "why": "Your card says all six noticed it. She writes 'all noticed'.",
+                  "why": "Your card says all six noticed it. She writes ‘all noticed’.",
                   "act": "close-book"
                 },
                 {
                   "answer": "no",
-                  "why": "Your card says nobody notices. She writes 'none noticed'.",
+                  "why": "Your card says nobody notices. She writes ‘none noticed’.",
                   "act": "close-book"
                 }
               ],
               "truth": {
                 "answer": "yes",
-                "caption": "One classmate recalled the shirt, so Zoya wrote 'some noticed'.",
+                "caption": "One classmate recalled the shirt, so Zoya wrote ‘some noticed’.",
                 "act": "open-book"
               },
               "claimIds": [
@@ -6641,7 +6641,7 @@
             "prerequisites": [
               "social-proof"
             ],
-            "hook": "In a study, people's guesses for their own tasks ran too short. When they linked past tasks to the new plan, the gap went away.",
+            "hook": "In a study, people’s guesses for their own tasks ran too short. When they linked past tasks to the new plan, the gap went away.",
             "hookSourceRefs": [
               "planning"
             ],
@@ -6652,7 +6652,7 @@
             "claims": [
               {
                 "id": "planning-fallacy-c1",
-                "text": "People's guesses of how long their own tasks would take were too short, for school tasks and other tasks alike.",
+                "text": "People’s guesses of how long their own tasks would take were too short, for school tasks and other tasks alike.",
                 "sourceRefs": [
                   "planning"
                 ]
@@ -6673,7 +6673,7 @@
               },
               {
                 "id": "planning-fallacy-c5",
-                "text": "People guessing how long someone else's task would take guessed long, not short, and used past cases more.",
+                "text": "People guessing how long someone else’s task would take guessed long, not short, and used past cases more.",
                 "sourceRefs": [
                   "planning"
                 ]
@@ -6750,11 +6750,11 @@
                 "sourceRefs": [
                   "planning"
                 ],
-                "stem": "Arya guesses how long her hostel roommate's room clean-up will take, and how long her own will take. Which guess is more likely to run short?",
+                "stem": "Arya guesses how long her hostel roommate’s room clean-up will take, and how long her own will take. Which guess is more likely to run short?",
                 "options": [
                   {
                     "id": "a",
-                    "text": "Her guess for her roommate's room.",
+                    "text": "Her guess for her roommate’s room.",
                     "correct": false,
                     "feedback": "When people guess for others, they tend to guess long and lean on past cases.",
                     "sourceRefs": [
@@ -6768,7 +6768,7 @@
                     "id": "b",
                     "text": "Both equally, since the rooms are alike.",
                     "correct": false,
-                    "feedback": "The rooms match, but people guess differently for their own task and a friend's.",
+                    "feedback": "The rooms match, but people guess differently for their own task and a friend’s.",
                     "sourceRefs": [
                       "planning"
                     ]
@@ -6777,7 +6777,7 @@
                     "id": "c",
                     "text": "Her guess for her own room.",
                     "correct": true,
-                    "feedback": "People tend to guess short for their own tasks, but not for someone else's.",
+                    "feedback": "People tend to guess short for their own tasks, but not for someone else’s.",
                     "sourceRefs": [
                       "planning"
                     ]
@@ -6857,7 +6857,7 @@
                 "sourceRefs": [
                   "planning"
                 ],
-                "stem": "Neha's model took 3 hours, not the 1 she planned. Working back, her plan most likely left out ___.",
+                "stem": "Neha’s model took 3 hours, not the 1 she planned. Working back, her plan most likely left out ___.",
                 "options": [
                   {
                     "id": "a",
@@ -6960,7 +6960,7 @@
                 "sourceRefs": [
                   "planning"
                 ],
-                "stem": "Last term Rhea's project ran late. She says it was just a printer jam, a one-off. Why does this make her next guess short again?",
+                "stem": "Last term Rhea’s project ran late. She says it was just a printer jam, a one-off. Why does this make her next guess short again?",
                 "options": [
                   {
                     "id": "a",
@@ -7033,8 +7033,8 @@
               },
               {
                 "id": "planning-fallacy-m5",
-                "name": "Others' tasks take less time",
-                "correction": "People in the study guessed longer times for others' tasks and used past cases more.",
+                "name": "Others’ tasks take less time",
+                "correction": "People in the study guessed longer times for others’ tasks and used past cases more.",
                 "sourceRefs": [
                   "planning"
                 ]
@@ -7121,7 +7121,7 @@
                       "id": "a",
                       "text": "They guessed too little time.",
                       "correct": true,
-                      "feedback": "Right. In the studies, people's guesses for their own tasks were too optimistic."
+                      "feedback": "Right. In the studies, people’s guesses for their own tasks were too optimistic."
                     },
                     {
                       "id": "b",
@@ -7137,7 +7137,7 @@
                     }
                   ]
                 },
-                "teach": "Our guesses for our own tasks often run short, at school and outside it. Yet people guessing a friend's task did not guess short, so the slip is about our own plans.",
+                "teach": "Our guesses for our own tasks often run short, at school and outside it. Yet people guessing a friend’s task did not guess short, so the slip is about our own plans.",
                 "visual": {
                   "kind": "compare",
                   "left": {
@@ -7147,7 +7147,7 @@
                     ]
                   },
                   "right": {
-                    "title": "A friend's task",
+                    "title": "A friend’s task",
                     "lines": [
                       "Guess runs long",
                       "Uses past cases"
@@ -7544,7 +7544,7 @@
                 "sourceRefs": [
                   "plan-meta"
                 ],
-                "stem": "Tanya's diary says: every time the 6 p.m. temple bell rings, she waters the plants. Turned into an if-then line, the if part is ___.",
+                "stem": "Tanya’s diary says: every time the 6 p.m. temple bell rings, she waters the plants. Turned into an if-then line, the if part is ___.",
                 "options": [
                   {
                     "id": "a",
@@ -7588,7 +7588,7 @@
                 "sourceRefs": [
                   "plan-study"
                 ],
-                "stem": "Isha's plan: “If the 8 p.m. hostel bell rings, then I revise.” One evening her room is free and quiet at 6, long before the bell. What might the plan make her do?",
+                "stem": "Isha’s plan: “If the 8 p.m. hostel bell rings, then I revise.” One evening her room is free and quiet at 6, long before the bell. What might the plan make her do?",
                 "options": [
                   {
                     "id": "a",
@@ -7924,7 +7924,7 @@
                   ]
                 },
                 "example": {
-                  "ask": "Tap the \"if\" moment.",
+                  "ask": "Tap the “if” moment.",
                   "parts": [
                     "Ananya decides that",
                     "when the school bell rings at 4,",

@@ -22,7 +22,7 @@
         "short": "Friendly spy"
       },
       "19": {
-        "name": "Know who you're dealing with",
+        "name": "Know who you’re dealing with",
         "short": "Know the type"
       },
       "40": {
@@ -62,7 +62,7 @@
         "id": "l4-3",
         "topic": "4",
         "order": 3,
-        "front": "Picture: a king saying \"I shall see.\" Why does silence work?",
+        "front": "Picture: a king saying “I shall see.” Why does silence work?",
         "back": "People need to know what you think. A short answer plus a pause makes them rush to fill it, and they reveal their aims and weak spots."
       },
       {
@@ -70,7 +70,7 @@
         "topic": "4",
         "order": 4,
         "front": "Picture: a broken rope (Ryleyev). Which point?",
-        "back": "Words can't be taken back. Be most careful with sarcasm."
+        "back": "Words can’t be taken back. Be most careful with sarcasm."
       },
       {
         "id": "l4-5",
@@ -83,8 +83,8 @@
         "id": "l4-6",
         "topic": "4",
         "order": 6,
-        "front": "Picture: a court jester. What's the reversal of Law 4?",
-        "back": "Silence can backfire. With seniors it can look suspicious or insecure, and vague answers invite wrong guesses. It's a dial, not a vow of silence."
+        "front": "Picture: a court jester. What’s the reversal of Law 4?",
+        "back": "Silence can backfire. With seniors it can look suspicious or insecure, and vague answers invite wrong guesses. It’s a dial, not a vow of silence."
       },
       {
         "id": "l4-7",
@@ -98,7 +98,7 @@
         "topic": "4",
         "order": 8,
         "front": "Someone goes quiet after your answer and you feel the itch to add more. Your move?",
-        "back": "Notice the itch: it's the trap. Answer briefly, ask one question back, and sit through the pause."
+        "back": "Notice the itch: it’s the trap. Answer briefly, ask one question back, and sit through the pause."
       },
       {
         "id": "l12-1",
@@ -112,7 +112,7 @@
         "topic": "12",
         "order": 2,
         "front": "What did Victor Lustig do to Al Capone?",
-        "back": "Borrowed $50,000, locked it away, then returned it untouched: \"the deal fell through.\" Capone, stunned by the honesty, gave him $5,000, which was the con all along."
+        "back": "Borrowed $50,000, locked it away, then returned it untouched: “the deal fell through.” Capone, stunned by the honesty, gave him $5,000, which was the con all along."
       },
       {
         "id": "l12-3",
@@ -125,22 +125,22 @@
         "id": "l12-4",
         "topic": "12",
         "order": 4,
-        "front": "Law 12 · Someone you met yesterday shares a big secret. What's the pull, and your move?",
-        "back": "Disclosure pulls disclosure: you feel close and want to share back. Listen kindly, keep it private, and don't match it with a big secret of your own yet."
+        "front": "Law 12 · Someone you met yesterday shares a big secret. What’s the pull, and your move?",
+        "back": "Disclosure pulls disclosure: you feel close and want to share back. Listen kindly, keep it private, and don’t match it with a big secret of your own yet."
       },
       {
         "id": "l12-5",
         "topic": "12",
         "order": 5,
         "front": "Law 12 · What is the halo?",
-        "back": "Once you label someone \"honest\", you read everything they do after that through the label. One honest act colours the next ten."
+        "back": "Once you label someone “honest”, you read everything they do after that through the label. One honest act colours the next ten."
       },
       {
         "id": "l12-6",
         "topic": "12",
         "order": 6,
-        "front": "Law 12 · What's the real test of someone's generosity?",
-        "back": "How they handle your no. Same warmth: probably genuine. Sulking or \"after everything I did\": the gifts were a down payment."
+        "front": "Law 12 · What’s the real test of someone’s generosity?",
+        "back": "How they handle your no. Same warmth: probably genuine. Sulking or “after everything I did”: the gifts were a down payment."
       },
       {
         "id": "l12-7",
@@ -154,7 +154,7 @@
         "topic": "12",
         "order": 8,
         "front": "You say no, and they guilt-trip you about past favours. Your exact line?",
-        "back": "\"I'm grateful for the help, and my answer is still no.\" Keep the gift and the ask separate."
+        "back": "“I’m grateful for the help, and my answer is still no.” Keep the gift and the ask separate."
       },
       {
         "id": "l14-1",
@@ -175,42 +175,42 @@
         "topic": "14",
         "order": 3,
         "front": "Law 14 · Why do relaxed settings matter?",
-        "back": "In formal settings people filter what they say. In a canteen or hostel room, with someone laughing at their jokes, they don't."
+        "back": "In formal settings people filter what they say. In a canteen or hostel room, with someone laughing at their jokes, they don’t."
       },
       {
         "id": "l14-4",
         "topic": "14",
         "order": 4,
-        "front": "\"Your leader looks stressed, is he okay?\" from a rival. What's really happening?",
-        "back": "A question dressed as concern. You answer the feeling and forget it's a question about your team's weak spot."
+        "front": "“Your leader looks stressed, is he okay?” from a rival. What’s really happening?",
+        "back": "A question dressed as concern. You answer the feeling and forget it’s a question about your team’s weak spot."
       },
       {
         "id": "l14-5",
         "topic": "14",
         "order": 5,
         "front": "Law 14 · Why do people overshare to a good listener?",
-        "back": "Talking about yourself activates the brain's reward system; people even gave up money to do it. A good listener gets more than a good talker."
+        "back": "Talking about yourself activates the brain’s reward system; people even gave up money to do it. A good listener gets more than a good talker."
       },
       {
         "id": "l14-6",
         "topic": "14",
         "order": 6,
-        "front": "Law 14 · What's the tell after a conversation?",
+        "front": "Law 14 · What’s the tell after a conversation?",
         "back": "One-way flow. If they now know your plans, stack and marks, and you know nothing about them, you were the source."
       },
       {
         "id": "l14-7",
         "topic": "14",
         "order": 7,
-        "front": "Law 14 · Where's the ethical line?",
-        "back": "Asking good questions and listening is fine; it's how you read people. Faking friendship to extract things is the line. Curious and real."
+        "front": "Law 14 · Where’s the ethical line?",
+        "back": "Asking good questions and listening is fine; it’s how you read people. Faking friendship to extract things is the line. Curious and real."
       },
       {
         "id": "l14-8",
         "topic": "14",
         "order": 8,
         "front": "What is the bounce?",
-        "back": "Answer warmly but generally, then return the question: \"Still deciding. What's your team picking?\" If they dodge yours while pushing theirs, it's a probe."
+        "back": "Answer warmly but generally, then return the question: “Still deciding. What’s your team picking?” If they dodge yours while pushing theirs, it’s a probe."
       },
       {
         "id": "l19-1",
@@ -224,21 +224,21 @@
         "topic": "19",
         "order": 2,
         "front": "The proud one: how do you spot them, and how do you handle them?",
-        "back": "Can't laugh at himself, must win every argument, mentions rank or status. Never correct him in public; present your idea as building on his so he keeps face."
+        "back": "Can’t laugh at himself, must win every argument, mentions rank or status. Never correct him in public; present your idea as building on his so he keeps face."
       },
       {
         "id": "l19-3",
         "topic": "19",
         "order": 3,
         "front": "The insecure one: how do you spot them, and how do you handle them?",
-        "back": "Fishes for reassurance, reads rejection into small things (\"you didn't reply?\"), compares a lot. Never tease them; be clear and kind."
+        "back": "Fishes for reassurance, reads rejection into small things (“you didn’t reply?”), compares a lot. Never tease them; be clear and kind."
       },
       {
         "id": "l19-4",
         "topic": "19",
         "order": 4,
         "front": "The suspicious one: how do you spot them, and how do you handle them?",
-        "back": "\"What did you mean by that?\" Explains everyone's hidden motives. Don't join his complaints and don't argue; stay neutral and predictable."
+        "back": "“What did you mean by that?” Explains everyone’s hidden motives. Don’t join his complaints and don’t argue; stay neutral and predictable."
       },
       {
         "id": "l19-5",
@@ -252,41 +252,41 @@
         "topic": "19",
         "order": 6,
         "front": "The unbothered one: how do you spot them, and how do you handle them?",
-        "back": "Doesn't care about status, ignores hints. Subtle moves bounce off; be direct: what you need, and by when."
+        "back": "Doesn’t care about status, ignores hints. Subtle moves bounce off; be direct: what you need, and by when."
       },
       {
         "id": "l19-7",
         "topic": "19",
         "order": 7,
-        "front": "Your default rule until you've read someone?",
+        "front": "Your default rule until you’ve read someone?",
         "back": "Praise in public, correct in private, no jokes at their expense, nothing said behind their back."
       },
       {
         "id": "l19-8",
         "topic": "19",
         "order": 8,
-        "front": "How do you read someone's type without testing them yourself?",
-        "back": "Watch how they react when other people joke about them, correct them or ignore them. Watch, don't poke."
+        "front": "How do you read someone’s type without testing them yourself?",
+        "back": "Watch how they react when other people joke about them, correct them or ignore them. Watch, don’t poke."
       },
       {
         "id": "l40-1",
         "topic": "40",
         "order": 1,
         "front": "Law 40 in one line?",
-        "back": "When something is free, find out who's paying. If you can't find anyone, it's you."
+        "back": "When something is free, find out who’s paying. If you can’t find anyone, it’s you."
       },
       {
         "id": "l40-2",
         "topic": "40",
         "order": 2,
-        "front": "How is a \"perfect\" free tip channel made?",
-        "back": "Tell half the members \"up\" and half \"down\", keep the half that saw the right call, repeat. After 5 calls, 320 of 10,240 have seen 5 for 5 by pure chance. They get the VIP pitch."
+        "front": "How is a “perfect” free tip channel made?",
+        "back": "Tell half the members “up” and half “down”, keep the half that saw the right call, repeat. After 5 calls, 320 of 10,240 have seen 5 for 5 by pure chance. They get the VIP pitch."
       },
       {
         "id": "l40-3",
         "topic": "40",
         "order": 3,
-        "front": "Law 40 · What kinds of hidden price does \"free\" carry?",
+        "front": "Law 40 · What kinds of hidden price does “free” carry?",
         "back": "An obligation, your attention, your data, or your money later."
       },
       {
@@ -294,21 +294,21 @@
         "topic": "40",
         "order": 4,
         "front": "Law 40 · Why does Instagram cost you nothing?",
-        "back": "You're the product: advertisers buy your attention, so it's built to keep you scrolling. You pay in hours."
+        "back": "You’re the product: advertisers buy your attention, so it’s built to keep you scrolling. You pay in hours."
       },
       {
         "id": "l40-5",
         "topic": "40",
         "order": 5,
         "front": "Law 40 · A channel shows 15 winning trades in a row. What do you ask?",
-        "back": "What losing calls and other channels am I not being shown? Never trust a track record when you can't see the losers."
+        "back": "What losing calls and other channels am I not being shown? Never trust a track record when you can’t see the losers."
       },
       {
         "id": "l40-6",
         "topic": "40",
         "order": 6,
         "front": "Law 40 · Why pay your own way?",
-        "back": "Paying means owing nobody: no gratitude debt, no strings. It's the money version of Law 12."
+        "back": "Paying means owing nobody: no gratitude debt, no strings. It’s the money version of Law 12."
       },
       {
         "id": "l40-7",
@@ -322,7 +322,7 @@
         "topic": "40",
         "order": 8,
         "front": "A senior keeps buying you dinner before club elections. Your line?",
-        "back": "\"I've got this one.\" Pay your share and owe nothing, without insulting him. Decide your vote on merit."
+        "back": "“I’ve got this one.” Pay your share and owe nothing, without insulting him. Decide your vote on merit."
       }
     ],
     "items": [
@@ -331,16 +331,16 @@
         "t": "scenario",
         "d": 950,
         "scene": "Family wedding · Rajkot",
-        "text": "At a cousin's wedding, an uncle asks loudly, in front of six relatives: “So what's your CGPA? And what package will mechanical get you? My son got 32 LPA.” Everyone turns to look at you.",
+        "text": "At a cousin’s wedding, an uncle asks loudly, in front of six relatives: “So what’s your CGPA? And what package will mechanical get you? My son got 32 LPA.” Everyone turns to look at you.",
         "q": "Best move?",
         "opts": [
           "Give your exact CGPA and explain why mechanical packages are lower",
-          "“Doing well, and enjoying it. How's he finding the new job?”",
+          "“Doing well, and enjoying it. How’s he finding the new job?”",
           "“Your son should lend you some of that package, uncle.”",
           "Walk away without answering"
         ],
         "a": 1,
-        "why": "Short, warm, then the question goes back to him. Exact numbers invite comparison in front of everyone, and the sarcastic line would be repeated at family functions for years: words can't be taken back. Walking away turns it into a scene.",
+        "why": "Short, warm, then the question goes back to him. Exact numbers invite comparison in front of everyone, and the sarcastic line would be repeated at family functions for years: words can’t be taken back. Walking away turns it into a scene.",
         "topic": "4"
       },
       {
@@ -348,16 +348,16 @@
         "t": "scenario",
         "d": 1100,
         "scene": "Trading club meeting",
-        "text": "The club president presents a plan for a ₹5,000 live-money trading contest. He turns to you: “Jenil, thoughts?” You see one real risk: nobody has checked the college's rules on money contests.",
+        "text": "The club president presents a plan for a ₹5,000 live-money trading contest. He turns to you: “Jenil, thoughts?” You see one real risk: nobody has checked the college’s rules on money contests.",
         "q": "Best move?",
         "opts": [
           "Stay quiet. Law 4 says say less.",
           "Give a five-minute critique of every flaw you can think of",
-          "“One risk: we should check the college's rules on money contests first. I can look into it this week.”",
+          "“One risk: we should check the college’s rules on money contests first. I can look into it this week.”",
           "“Whatever you think is best.”"
         ],
         "a": 2,
-        "why": "Law 4 is a dial, not a vow of silence. When a senior asks you directly, silence or “whatever you think” looks insecure (that's the reversal). One clear point plus an offer to help is short and strong. A long critique buries your best point and puts him on the defensive.",
+        "why": "Law 4 is a dial, not a vow of silence. When a senior asks you directly, silence or “whatever you think” looks insecure (that’s the reversal). One clear point plus an offer to help is short and strong. A long critique buries your best point and puts him on the defensive.",
         "topic": "4"
       },
       {
@@ -382,11 +382,11 @@
         "t": "scenario",
         "d": 950,
         "scene": "WhatsApp · midnight",
-        "text": "K, a batchmate who often asks “are you upset with me?”, messages: “saw your story at the café. didn't know you guys were going 🙂”. It was a last-minute plan. You didn't leave him out on purpose.",
+        "text": "K, a batchmate who often asks “are you upset with me?”, messages: “saw your story at the café. didn’t know you guys were going 🙂”. It was a last-minute plan. You didn’t leave him out on purpose.",
         "q": "Best reply?",
         "opts": [
-          "“lol relax, it's not that deep”",
-          "“Last-minute plan, nothing personal. Coming next time? I'll add you to the group.”",
+          "“lol relax, it’s not that deep”",
+          "“Last-minute plan, nothing personal. Coming next time? I’ll add you to the group.”",
           "Leave him on seen",
           "Joke in the group chat about him being clingy"
         ],
@@ -399,7 +399,7 @@
         "t": "scenario",
         "d": 1050,
         "scene": "Hackathon · group call",
-        "text": "M, a senior who mentions his JEE rank a lot and hates being corrected, wrote the login code. It has a bug that breaks your backend. He's on a group call with three juniors.",
+        "text": "M, a senior who mentions his JEE rank a lot and hates being corrected, wrote the login code. It has a bug that breaks your backend. He’s on a group call with three juniors.",
         "q": "Best move?",
         "opts": [
           "Point out the bug on the call so it gets fixed fast",
@@ -408,7 +408,7 @@
           "Tell the juniors the bug is his"
         ],
         "a": 1,
-        "why": "Proud type: never correct him in public. A private message that frames it as a small addition lets him keep face, and the bug still gets fixed today. Rewriting his code behind his back, or blaming him to juniors, is what he'd remember.",
+        "why": "Proud type: never correct him in public. A private message that frames it as a small addition lets him keep face, and the bug still gets fixed today. Rewriting his code behind his back, or blaming him to juniors, is what he’d remember.",
         "topic": "19"
       },
       {
@@ -416,7 +416,7 @@
         "t": "scenario",
         "d": 1100,
         "scene": "Group project",
-        "text": "Anaya never argues in meetings and always says “it's fine.” Last week she calmly repeated, word for word, a comment you'd made about her slides two months ago. Today you find real errors in her section. It's due in two days.",
+        "text": "Anaya never argues in meetings and always says “it’s fine.” Last week she calmly repeated, word for word, a comment you’d made about her slides two months ago. Today you find real errors in her section. It’s due in two days.",
         "q": "Best move?",
         "opts": [
           "Point out the errors in the group chat with screenshots",
@@ -433,13 +433,13 @@
         "t": "scenario",
         "d": 1000,
         "scene": "Trading club",
-        "text": "Vikram, a final-year senior you met at the trading club, has bought you lunch three times this week and sent you his notes for two tough courses without being asked. Today over chai he mentions the club's treasurer election next month: “juniors' votes basically decide it.”",
-        "q": "What's most likely going on?",
+        "text": "Vikram, a final-year senior you met at the trading club, has bought you lunch three times this week and sent you his notes for two tough courses without being asked. Today over chai he mentions the club’s treasurer election next month: “juniors’ votes basically decide it.”",
+        "q": "What’s most likely going on?",
         "opts": [
-          "He's simply a generous senior who likes you",
-          "He's building goodwill to collect your vote",
+          "He’s simply a generous senior who likes you",
+          "He’s building goodwill to collect your vote",
           "He wants you as his trading partner",
-          "He's testing whether you can be trusted with money"
+          "He’s testing whether you can be trusted with money"
         ],
         "a": 1,
         "why": "Sudden generosity aimed at people who have what he needs (votes), then he raises the election himself: favours first, then the ask. He may like you too; it can be both. Your move: thank him, pay for the next chai, and decide your vote on merit.",
@@ -453,9 +453,9 @@
         "text": "Rahul, new on your floor, tells you on day 3: “Telling only you this: I had to repeat a semester last year.” Ten minutes later he asks how your algo picks its trades and what returns it makes.",
         "q": "Best move?",
         "opts": [
-          "Share your strategy. He trusted you with a secret, so it's only fair.",
+          "Share your strategy. He trusted you with a secret, so it’s only fair.",
           "Keep his secret, stay warm, and keep your strategy general: “Still testing it, honestly. What got you into trading?”",
-          "Tell him you don't trust him",
+          "Tell him you don’t trust him",
           "Tell someone else his secret to see if he notices"
         ],
         "a": 1,
@@ -471,12 +471,12 @@
         "q": "Best reply?",
         "opts": [
           "Give him the bike. He has a point.",
-          "“I really appreciate the food, and I'll treat you this weekend. The bike's still a no, I need it for work.”",
+          "“I really appreciate the food, and I’ll treat you this weekend. The bike’s still a no, I need it for work.”",
           "Transfer him the exact food money and stop talking to him",
-          "Apologise until he's okay with it"
+          "Apologise until he’s okay with it"
         ],
         "a": 1,
-        "why": "Linking past favours to this ask shows they were a down payment, not gifts. That's the no-test. Keep the two separate: grateful for the food, still no on the bike. Paying it back coldly or cutting him off turns a small test into a war.",
+        "why": "Linking past favours to this ask shows they were a down payment, not gifts. That’s the no-test. Keep the two separate: grateful for the food, still no on the bike. Paying it back coldly or cutting him off turns a small test into a war.",
         "topic": "12"
       },
       {
@@ -484,16 +484,16 @@
         "t": "scenario",
         "d": 1050,
         "scene": "Startup meetup · Ahmedabad",
-        "text": "Raghav, a friendly founder, spends twenty minutes with you. He laughs at your jokes and asks your algo's win rate, which broker API you use, and how you size positions. When you ask what his startup does, he says “fintech, still in stealth” and asks about your backtests.",
-        "q": "What's most likely going on?",
+        "text": "Raghav, a friendly founder, spends twenty minutes with you. He laughs at your jokes and asks your algo’s win rate, which broker API you use, and how you size positions. When you ask what his startup does, he says “fintech, still in stealth” and asks about your backtests.",
+        "q": "What’s most likely going on?",
         "opts": [
-          "He's shy about an early idea",
-          "He's collecting information for something of his own",
-          "He's about to offer you a job",
-          "He's just curious about trading"
+          "He’s shy about an early idea",
+          "He’s collecting information for something of his own",
+          "He’s about to offer you a job",
+          "He’s just curious about trading"
         ],
         "a": 1,
-        "why": "One-way flow: every question pulls out how your system works, and he dodges every question back. That's a probe, whatever his reason. Bounce it (“Still early. What problem are you solving?”) and don't send backtests to someone who won't say what he's building.",
+        "why": "One-way flow: every question pulls out how your system works, and he dodges every question back. That’s a probe, whatever his reason. Bounce it (“Still early. What problem are you solving?”) and don’t send backtests to someone who won’t say what he’s building.",
         "topic": "14"
       },
       {
@@ -501,10 +501,10 @@
         "t": "scenario",
         "d": 1000,
         "scene": "Hostel · 1 am",
-        "text": "A guy from another branch you met tonight asks which internships you applied to, what stipend you were offered, and who else from your class got shortlisted. Later he mentions he's applying to the same firm.",
+        "text": "A guy from another branch you met tonight asks which internships you applied to, what stipend you were offered, and who else from your class got shortlisted. Later he mentions he’s applying to the same firm.",
         "q": "He asks your stipend. Best reply?",
         "opts": [
-          "Tell him; he's just making conversation",
+          "Tell him; he’s just making conversation",
           "“Still waiting on the final offer, honestly. Where have you applied?”",
           "“Why do you want to know?”",
           "Say a higher number to look good"
@@ -521,13 +521,13 @@
         "text": "An uncle who runs a rival consultancy is unusually friendly at a function. Over tea he asks which big clients your father is handling these days and what he charges them.",
         "q": "Best reply?",
         "opts": [
-          "Tell him; he's family",
-          "“Papa handles all that, honestly I don't follow it. How's your business going?”",
-          "“I can't tell you, that's confidential.”",
-          "Guess, so you don't look clueless"
+          "Tell him; he’s family",
+          "“Papa handles all that, honestly I don’t follow it. How’s your business going?”",
+          "“I can’t tell you, that’s confidential.”",
+          "Guess, so you don’t look clueless"
         ],
         "a": 1,
-        "why": "Relaxed setting, friendly tone, questions that help him: Law 14. Pointing to your father is true, polite and gives nothing, and the question back keeps it warm. “That's confidential” is correct but announces that you see him as a threat, which a relative will remember.",
+        "why": "Relaxed setting, friendly tone, questions that help him: Law 14. Pointing to your father is true, polite and gives nothing, and the question back keeps it warm. “That’s confidential” is correct but announces that you see him as a threat, which a relative will remember.",
         "topic": "14"
       },
       {
@@ -536,7 +536,7 @@
         "d": 950,
         "scene": "Instagram DM",
         "text": "A trading influencer with a Lamborghini in every reel invites you to a FREE 3-day masterclass: “Learn my 90% win-rate strategy.” Day 3 includes a “special offer for attendees only.”",
-        "q": "What's the real product?",
+        "q": "What’s the real product?",
         "opts": [
           "The strategy taught in the three days",
           "Your phone number, plus a big course sold to you on day 3",
@@ -544,20 +544,20 @@
           "Networking with other traders"
         ],
         "a": 1,
-        "why": "When it's free, find who's paying. Events like this collect leads and sell the expensive course at the end. Also: anyone selling stock advice in India must be SEBI-registered. Check that before believing a single number.",
+        "why": "When it’s free, find who’s paying. Events like this collect leads and sell the expensive course at the end. Also: anyone selling stock advice in India must be SEBI-registered. Check that before believing a single number.",
         "topic": "40"
       },
       {
         "id": "sc-40-2",
         "t": "scenario",
         "d": 1100,
-        "scene": "Senior's room",
-        "text": "A senior is upgrading his laptop and offers you his old one for free. Then he adds: “Just help me with my startup's backend when you get time. Nothing big.”",
+        "scene": "Senior’s room",
+        "text": "A senior is upgrading his laptop and offers you his old one for free. Then he adds: “Just help me with my startup’s backend when you get time. Nothing big.”",
         "q": "Best move?",
         "opts": [
           "Take it. Free laptop.",
-          "“That's generous. Let me pay you a fair price for it, and I'm happy to help with the backend when I can.”",
-          "Refuse and tell him you see what he's doing",
+          "“That’s generous. Let me pay you a fair price for it, and I’m happy to help with the backend when I can.”",
+          "Refuse and tell him you see what he’s doing",
           "Take it and avoid him later"
         ],
         "a": 1,
@@ -598,11 +598,11 @@
           ],
           [
             "t",
-            "btw can you add my name to your mini-project? I'll help next time pakka"
+            "btw can you add my name to your mini-project? I’ll help next time pakka"
           ]
         ],
         "tell": 6,
-        "why": "Two favours you didn't ask for, then an ask much bigger than the favours: gift first, then the ask. Your line: “Thanks for the notes, really. The project's already submitted with our names though.”",
+        "why": "Two favours you didn’t ask for, then an ask much bigger than the favours: gift first, then the ask. Your line: “Thanks for the notes, really. The project’s already submitted with our names though.”",
         "topic": "12"
       },
       {
@@ -627,7 +627,7 @@
           ],
           [
             "t",
-            "Can you do my shop's GST filing this month? The CA is charging too much"
+            "Can you do my shop’s GST filing this month? The CA is charging too much"
           ]
         ],
         "tell": 3,
@@ -710,7 +710,7 @@
         "msgs": [
           [
             "t",
-            "FREE for members: tomorrow's jackpot stock 🚀"
+            "FREE for members: tomorrow’s jackpot stock 🚀"
           ],
           [
             "t",
@@ -722,7 +722,7 @@
           ]
         ],
         "tell": 2,
-        "why": "Free tips, then a VIP upsell with a fake deadline. The free tip is the second trap: they buy XYZ before telling thousands of members, then sell to all of you at 9:15. You're the product.",
+        "why": "Free tips, then a VIP upsell with a fake deadline. The free tip is the second trap: they buy XYZ before telling thousands of members, then sell to all of you at 9:15. You’re the product.",
         "topic": "40"
       },
       {
@@ -747,7 +747,7 @@
           ]
         ],
         "tell": 1,
-        "why": "The pass is free because you pay with your friends' sign-ups and your followers' attention. Fine if you want to go, but know the price.",
+        "why": "The pass is free because you pay with your friends’ sign-ups and your followers’ attention. Fine if you want to go, but know the price.",
         "topic": "40"
       },
       {
@@ -793,7 +793,7 @@
         "msgs": [
           [
             "m",
-            "so that's the plan, I think it can work"
+            "so that’s the plan, I think it can work"
           ],
           [
             "t",
@@ -805,7 +805,7 @@
           ],
           [
             "m",
-            "and I haven't tested it at scale"
+            "and I haven’t tested it at scale"
           ],
           [
             "m",
@@ -813,7 +813,7 @@
           ]
         ],
         "tell": 1,
-        "why": "One “ok” and you listed three weak spots nobody asked about. Her short reply wasn't a verdict; you treated the silence as one. Next time, after “ok”, ask “Anything you'd change?” and let her talk.",
+        "why": "One “ok” and you listed three weak spots nobody asked about. Her short reply wasn’t a verdict; you treated the silence as one. Next time, after “ok”, ask “Anything you’d change?” and let her talk.",
         "topic": "4"
       },
       {
@@ -838,7 +838,7 @@
           ],
           [
             "t",
-            "haha it's fine"
+            "haha it’s fine"
           ],
           [
             "d",
@@ -875,11 +875,11 @@
           ],
           [
             "t",
-            "it's fine if you are, just tell me"
+            "it’s fine if you are, just tell me"
           ]
         ],
         "tell": 1,
-        "why": "He reads rejection into a missed reply and asks for reassurance: insecure. Be clear and kind (“Not upset at all, just missed it. What's up?”), and never tease this type.",
+        "why": "He reads rejection into a missed reply and asks for reassurance: insecure. Be clear and kind (“Not upset at all, just missed it. What’s up?”), and never tease this type.",
         "topic": "19"
       },
       {
@@ -908,11 +908,11 @@
           ],
           [
             "t",
-            "We'll use my approach"
+            "We’ll use my approach"
           ]
         ],
         "tell": 2,
-        "why": "Drops his rank, has to win, can't accept your fix: proud. Don't fight him in public. Build on his idea: “Your structure plus my fix for the edge case?” He keeps face and the bug stays fixed.",
+        "why": "Drops his rank, has to win, can’t accept your fix: proud. Don’t fight him in public. Build on his idea: “Your structure plus my fix for the edge case?” He keeps face and the bug stays fixed.",
         "topic": "19"
       },
       {
@@ -945,7 +945,7 @@
           ]
         ],
         "tell": 1,
-        "why": "Reads a hidden motive into a compliment and thinks people are against him: suspicious. Stay neutral and predictable. Don't join his theories about the prof, and don't argue with them either.",
+        "why": "Reads a hidden motive into a compliment and thinks people are against him: suspicious. Stay neutral and predictable. Don’t join his theories about the prof, and don’t argue with them either.",
         "topic": "19"
       },
       {
@@ -953,10 +953,10 @@
         "t": "mystery",
         "d": 1100,
         "title": "The missing pen drive",
-        "text": "Your team's pen drive, holding the final code, sat on Desk 3 in the CAD lab. Meera says it was there when she sat down at 2:00. At 2:30 it was gone. The lab has one door, and a camera covers it. Between 2:00 and 2:30 the camera shows only Kabir from a rival team coming in (2:10) and going out (2:20). Meera stayed inside the whole time with headphones on.",
+        "text": "Your team’s pen drive, holding the final code, sat on Desk 3 in the CAD lab. Meera says it was there when she sat down at 2:00. At 2:30 it was gone. The lab has one door, and a camera covers it. Between 2:00 and 2:30 the camera shows only Kabir from a rival team coming in (2:10) and going out (2:20). Meera stayed inside the whole time with headphones on.",
         "clues": [
           "The lab PC log shows the pen drive was plugged into PC-7 at 2:24 and its files were copied.",
-          "PC-7 is the computer at Meera's seat.",
+          "PC-7 is the computer at Meera’s seat.",
           "Aarav was at the canteen from 1:55 to 2:40.",
           "Rohan says he was in the library; the register shows him signing in at 2:35."
         ],
@@ -969,14 +969,14 @@
         ],
         "a": 1,
         "hint": "One door, on camera. Who was inside the lab at 2:24?",
-        "why": "Only Kabir and Meera were in the lab, and Kabir left at 2:20. At 2:24 the drive was copied on Meera's own PC. Rohan's gap is the red herring: he never came through the only door."
+        "why": "Only Kabir and Meera were in the lab, and Kabir left at 2:20. At 2:24 the drive was copied on Meera’s own PC. Rohan’s gap is the red herring: he never came through the only door."
       },
       {
         "id": "mm-2",
         "t": "mystery",
         "d": 1050,
         "title": "The wedding envelope",
-        "text": "At a cousin's wedding, a gift envelope with ₹21,000 vanished from the gift table between 8:00 and 8:15 pm. The table stands a few steps from the stage, where the photographer was taking family group photos.",
+        "text": "At a cousin’s wedding, a gift envelope with ₹21,000 vanished from the gift table between 8:00 and 8:15 pm. The table stands a few steps from the stage, where the photographer was taking family group photos.",
         "clues": [
           "Photos taken at 8:05, 8:10 and 8:14 all show cousin Nikhil on stage.",
           "Paresh uncle is in the 8:05 and 8:14 photos, but missing from the 8:10 one.",
@@ -992,7 +992,7 @@
         ],
         "a": 1,
         "hint": "Who is missing from one of the photos?",
-        "why": "Nikhil is in every photo, Mahesh has ten witnesses, and Sunny couldn't leave the booth without the music stopping. Paresh uncle is the only one who disappears, in the 8:10 photo, and the table is a few steps from the stage."
+        "why": "Nikhil is in every photo, Mahesh has ten witnesses, and Sunny couldn’t leave the booth without the music stopping. Paresh uncle is the only one who disappears, in the 8:10 photo, and the table is a few steps from the stage."
       },
       {
         "id": "mm-3",
@@ -1003,7 +1003,7 @@
         "clues": [
           "Professor Desai never flips her office calendar. It still shows September.",
           "TA Sneha printed the papers at 6 pm. Her desk has a red mug she never lets anyone use.",
-          "TA Arjun's desk has a blue mug, and his calendar is up to date.",
+          "TA Arjun’s desk has a blue mug, and his calendar is up to date.",
           "Ramesh bhai, the peon, uses a basic keypad phone with no camera."
         ],
         "q": "Whose desk was the photo taken at?",
@@ -1015,19 +1015,19 @@
         ],
         "a": 2,
         "hint": "Match the mug colour and the calendar month.",
-        "why": "The photo needs a blue mug and a calendar on October. Desai's calendar shows September, Sneha's mug is red, and Ramesh bhai's phone has no camera. Only Arjun's desk matches. Sneha printing the papers is the red herring: opportunity isn't proof."
+        "why": "The photo needs a blue mug and a calendar on October. Desai’s calendar shows September, Sneha’s mug is red, and Ramesh bhai’s phone has no camera. Only Arjun’s desk matches. Sneha printing the papers is the red herring: opportunity isn’t proof."
       },
       {
         "id": "mm-4",
         "t": "mystery",
         "d": 1200,
         "title": "The midnight snack",
-        "text": "Someone finished the floor's shared snack stash at 1 am. Four roommates were awake, and each says one thing. Exactly one of them is lying, and the liar is the one who ate it.",
+        "text": "Someone finished the floor’s shared snack stash at 1 am. Four roommates were awake, and each says one thing. Exactly one of them is lying, and the liar is the one who ate it.",
         "clues": [
           "Dev: “Ishaan ate it.”",
           "Ishaan: “Dev is lying.”",
-          "Karan: “I didn't eat it.”",
-          "Yash: “It wasn't Ishaan.”"
+          "Karan: “I didn’t eat it.”",
+          "Yash: “It wasn’t Ishaan.”"
         ],
         "q": "Who ate the snacks?",
         "opts": [
@@ -1037,19 +1037,19 @@
           "Yash"
         ],
         "a": 0,
-        "hint": "Dev and Ishaan can't both be telling the truth. Try each as the liar.",
-        "why": "Dev and Ishaan contradict each other, so one of them is the liar. If Ishaan were lying, Dev's claim would be true, which makes Yash a liar too: two liars. So Dev is the liar, everyone else is truthful, and the liar ate it."
+        "hint": "Dev and Ishaan can’t both be telling the truth. Try each as the liar.",
+        "why": "Dev and Ishaan contradict each other, so one of them is the liar. If Ishaan were lying, Dev’s claim would be true, which makes Yash a liar too: two liars. So Dev is the liar, everyone else is truthful, and the liar ate it."
       },
       {
         "id": "mm-5",
         "t": "mystery",
         "d": 1100,
         "title": "The leaked screenshot",
-        "text": "At 11:42 pm someone screenshotted the friends' group chat and posted it on a public story. The screenshot's status bar shows three things: dark mode, a Jio signal, and 23% battery.",
+        "text": "At 11:42 pm someone screenshotted the friends’ group chat and posted it on a public story. The screenshot’s status bar shows three things: dark mode, a Jio signal, and 23% battery.",
         "clues": [
           "Dev uses an iPhone in light mode.",
-          "Priya's phone is in dark mode, on Airtel.",
-          "Sameer's phone (dark mode, Jio) sat on charge at 100% all night.",
+          "Priya’s phone is in dark mode, on Airtel.",
+          "Sameer’s phone (dark mode, Jio) sat on charge at 100% all night.",
           "At 11:30 Tanvi (dark mode, Jio) said she was on 25% and asked for a charger. Nobody had one."
         ],
         "q": "Who took the screenshot?",
@@ -1076,7 +1076,7 @@
         ],
         "a": 1,
         "hint": "Start with ₹100.",
-        "why": "₹100 → ₹110 → ₹99. The 10% fall is taken from a bigger number than the 10% rise was, so it's down 1%."
+        "why": "₹100 → ₹110 → ₹99. The 10% fall is taken from a bigger number than the 10% rise was, so it’s down 1%."
       },
       {
         "id": "tz-2",
@@ -1091,7 +1091,7 @@
         ],
         "a": 2,
         "hint": "Start with ₹100.",
-        "why": "₹100 → ₹50. Getting from ₹50 back to ₹100 means doubling: a 100% gain. That's why traders obsess over cutting losses."
+        "why": "₹100 → ₹50. Getting from ₹50 back to ₹100 means doubling: a 100% gain. That’s why traders obsess over cutting losses."
       },
       {
         "id": "tz-3",
@@ -1196,13 +1196,13 @@
         ],
         "a": 0,
         "hint": "Count pairs of people, not people.",
-        "why": "23 people make 253 pairs, and each pair has a small chance of matching. Together that's about a 50.7% chance of at least one shared birthday."
+        "why": "23 people make 253 pairs, and each pair has a small chance of matching. Together that’s about a 50.7% chance of at least one shared birthday."
       },
       {
         "id": "tz-10",
         "t": "teaser",
         "d": 1200,
-        "text": "A disease affects 1 in 100 people. A test is 99% accurate for sick and healthy people alike. You test positive. Roughly what's the chance you have it?",
+        "text": "A disease affects 1 in 100 people. A test is 99% accurate for sick and healthy people alike. You test positive. Roughly what’s the chance you have it?",
         "opts": [
           "99%",
           "90%",
@@ -1226,13 +1226,13 @@
         ],
         "a": 1,
         "hint": "Halve it five times.",
-        "why": "Each year half get lucky: 32 → 16 → 8 → 4 → 2 → 1. One “genius” with a perfect record, from pure chance. That's survivorship bias, and it's how tip channels are made (Law 40)."
+        "why": "Each year half get lucky: 32 → 16 → 8 → 4 → 2 → 1. One “genius” with a perfect record, from pure chance. That’s survivorship bias, and it’s how tip channels are made (Law 40)."
       },
       {
         "id": "tz-12",
         "t": "teaser",
         "d": 1150,
-        "text": "You roll a die and win that many rupees. You may reroll once, but then you must keep the second roll. Playing smart, what's your average win?",
+        "text": "You roll a die and win that many rupees. You may reroll once, but then you must keep the second roll. Playing smart, what’s your average win?",
         "opts": [
           "₹3.50",
           "₹4.00",
@@ -1247,7 +1247,7 @@
         "id": "tz-13",
         "t": "teaser",
         "d": 1050,
-        "text": "What's the angle between the hour and minute hands at 3:15?",
+        "text": "What’s the angle between the hour and minute hands at 3:15?",
         "opts": [
           "0°",
           "7.5°",
@@ -1256,7 +1256,7 @@
         ],
         "a": 1,
         "hint": "The hour hand moves too.",
-        "why": "The minute hand points at 3. The hour hand has moved a quarter of the way from 3 to 4, and a quarter of 30° is 7.5°. So they're 7.5° apart."
+        "why": "The minute hand points at 3. The hour hand has moved a quarter of the way from 3 to 4, and a quarter of 30° is 7.5°. So they’re 7.5° apart."
       }
     ]
   }

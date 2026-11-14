@@ -156,7 +156,7 @@ export const questsBodySchema = v.strictObject({ quests: v.pipe(v.array(questDef
 
 export const winddownMoveSchema = v.strictObject({
   id: v.pipe(v.string(), v.regex(/^[a-z0-9-]+$/)),
-  text: v.pipe(v.string(), v.minLength(1), v.maxLength(70), v.regex(/^[A-Za-z0-9 ,.'!?-]+$/)),
+  text: v.pipe(v.string(), v.minLength(1), v.maxLength(70), v.regex(/^[A-Za-z0-9 ,.'’!?-]+$/)), // P14: the curly apostrophe too (tomorrow’s)
   minutes: v.pipe(integer, v.minValue(2), v.maxValue(15)),
   kind: v.picklist(['read', 'write', 'body', 'tidy', 'prepare', 'quiet']),
 });
