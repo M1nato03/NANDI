@@ -77,8 +77,8 @@ export function CourtyardBanner() {
 function FriendCard({ area }: { area: AreaState }) {
   const objects = AREAS.find(item => item.id === area.id)!.objects;
   return <section className="card courtyard-card" aria-label={`${area.friend} card`}>
-    <div className="cast-inline"><Cast name={area.friend} pose={area.today ? 'cheer' : 'idle'} size={52} /><div><h2>{area.friend} · {area.label}</h2>
-      <p className="small">{practiceCount(area)} · stage&nbsp;{area.stage}&nbsp;of&nbsp;5{area.today ? ' · done today' : ''}</p></div></div>
+    <div className="cast-inline"><Cast name={area.friend} pose={area.today ? 'cheer' : 'idle'} size={52} /><div><h2>{area.friend}&nbsp;· {area.label}</h2>
+      <p className="small">{practiceCount(area)}&nbsp;· stage&nbsp;{area.stage}&nbsp;of&nbsp;5{area.today ? '\u00a0· done today' : ''}</p></div></div>
     <div className="courtyard-steps" aria-label={`Stage ${area.stage} of 5`}>{objects.map((object, index) => <span key={object} className={index < area.stage ? 'got' : ''} title={object} />)}</div>
     <p>{nextObjectLine(area)}</p>
     {area.stage > 0 && <p className="small">Here now: {objects.slice(0, area.stage).join(', ')}.</p>}
@@ -96,9 +96,9 @@ export function CourtyardScreen({ area: initial }: { area?: string } = {}) {
     <p className="courtyard-caption">{courtyardLine(data.state, data.phase)}</p>
     <p className="small">Each friend looks after one part of your day and grows with the days you practise it. Days off never take anything away.</p>
     <FriendCard area={area} />
-    <section className="card courtyard-card" aria-label="Neem tree"><h2>The neem tree</h2><p className="small">{data.state.activeDays} active {data.state.activeDays === 1 ? 'day' : 'days'} · stage&nbsp;{data.state.treeStage}&nbsp;of&nbsp;5</p>
+    <section className="card courtyard-card" aria-label="Neem tree"><h2>The neem tree</h2><p className="small">{data.state.activeDays} active {data.state.activeDays === 1 ? 'day' : 'days'}&nbsp;· stage&nbsp;{data.state.treeStage}&nbsp;of&nbsp;5</p>
       <p>{treeNext != null ? `${treeNext - data.state.activeDays} more active ${treeNext - data.state.activeDays === 1 ? 'day adds' : 'days add'} ${TREE_OBJECTS[data.state.treeStage]}.` : 'The tree is full grown, with lights in its branches.'}</p></section>
-    <div className="courtyard-friends-list">{data.state.areas.map(item => <button type="button" key={item.id} className={`secondary courtyard-chip${item.id === selected ? ' selected' : ''}`} aria-pressed={item.id === selected} onClick={() => setSelected(item.id)}>{item.friend}<small>{item.label} · {item.stage}/5</small></button>)}</div>
+    <div className="courtyard-friends-list">{data.state.areas.map(item => <button type="button" key={item.id} className={`secondary courtyard-chip${item.id === selected ? ' selected' : ''}`} aria-pressed={item.id === selected} onClick={() => setSelected(item.id)}>{item.friend}<small>{item.label}&nbsp;· {item.stage}/5</small></button>)}</div>
     <button type="button" className="card you-link" onClick={() => go('you/stories')}><strong>Storybooks</strong><span>Each week of your courtyard, told as a short story</span></button>
   </section>;
 }
