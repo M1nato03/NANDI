@@ -27,9 +27,12 @@ const native = registerPlugin<NightPausePlugin>('NightPause');
  * End-to-end tests describe what the phone's pause would report (spec 39), the same way focusGuard.ts does: a pending
  * app, the permissions, and a log of what NANDI asked the phone to do. Never set in the app itself.
  */
-const E2E_PAUSE = 'nandi.e2ePause';
+// b2 15 Nov: only the Playwright build (VITE_E2E=1) has the stand-in, as platform/updater.ts; production bundles drop it,
+// its key and all, so nothing in sessionStorage can steer the phone or the card.
+const E2E_PAUSE = import.meta.env.VITE_E2E === '1' ? 'nandi.e2ePause' : '';
 type FakePause = Partial<Status> & { did?: string[]; usage?: GuardEvent[]; inboxLinks?: Record<string, InboxLink> };
 function fake(): FakePause | null {
+  if (!E2E_PAUSE) return null;
   try { const raw = sessionStorage.getItem(E2E_PAUSE); return raw ? JSON.parse(raw) as FakePause : null; } catch { return null; }
 }
 function fakeDid(change: Partial<FakePause>, action: string): void {

@@ -24,9 +24,10 @@ type Plugin = {
 };
 const native = registerPlugin<Plugin>('NightPause');
 
-/** The e2e stand-in rides on the Pause card's (platform/nightPause): `phoneLog` is what the phone would send. */
-const E2E_PAUSE = 'nandi.e2ePause';
+/** The e2e stand-in rides on the Pause card's (platform/nightPause): `phoneLog` is what the phone would send. E2E builds only. */
+const E2E_PAUSE = import.meta.env.VITE_E2E === '1' ? 'nandi.e2ePause' : '';
 function fake(): { usageAllowed?: boolean; phoneLog?: Partial<ForegroundLog> } | null {
+  if (!E2E_PAUSE) return null;
   try { const raw = sessionStorage.getItem(E2E_PAUSE); return raw ? JSON.parse(raw) as { usageAllowed?: boolean; phoneLog?: Partial<ForegroundLog> } : null; } catch { return null; }
 }
 

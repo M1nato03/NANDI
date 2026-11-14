@@ -590,16 +590,16 @@ public class NightPausePlugin extends Plugin {
             .putString("suppressedPackage", packageName)
             .putLong("suppressUntil", System.currentTimeMillis() + Math.max(0, snoozeMs)).apply();
         // Spec 661: "Reply to someone" opens the app's message inbox where a checked link exists. The link opens only
-        // inside its target app (setPackage: never a browser or another app); if nothing there takes it, or the start
-        // fails, the app opens as today. A link never makes the open fail.
+        // inside its target app (setPackage: never a browser or another app); if nothing there takes it, or anything
+        // in the attempt throws (b2: any RuntimeException), the app opens as today. A link never makes the open fail.
         String uri = call.getString("uri", "");
         if (uri != null && !uri.isEmpty()) {
-            String target = call.getString("target", "");
-            Intent inbox = new Intent(Intent.ACTION_VIEW, Uri.parse(uri))
-                .setPackage(target == null || target.isEmpty() ? packageName : target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             try {
+                String target = call.getString("target", "");
+                Intent inbox = new Intent(Intent.ACTION_VIEW, Uri.parse(uri))
+                    .setPackage(target == null || target.isEmpty() ? packageName : target).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 if (inbox.resolveActivity(manager) != null) { getContext().startActivity(inbox); call.resolve(opened("inbox")); return; }
-            } catch (android.content.ActivityNotFoundException | SecurityException error) { /* the app opens as today */ }
+            } catch (RuntimeException error) { /* ActivityNotFoundException, SecurityException or any other: the app opens as today */ }
         }
         launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         try { getContext().startActivity(launch); call.resolve(opened("app")); }
