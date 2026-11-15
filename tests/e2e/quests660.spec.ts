@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { boardFor, doorsUsedByDay, NO_SAFETY, type BoardQuest } from '../../src/core/quests660/quests';
+import type { LedgerRow } from '../../src/data/types';
 import { textAt200 } from './helpers/text';
 
 // Spec 660 "Quests": the board in the courtyard card's sheet, the collapsed row, one quest start to finish, the
@@ -211,4 +214,66 @@ test('E12 at 200%: the quest card and its steps keep the move in view; only the 
   await stepInView(page);
   await page.getByRole('button', { name: 'What I feared happened' }).click();
   await feltInView(page);
+});
+
+const putFact = (page: Page, fact: LedgerRow) => page.evaluate(async row => {
+  const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
+  await new Promise<void>(resolve => { const tx = database.transaction('ledger', 'readwrite'); tx.objectStore('ledger').put(row); tx.oncomplete = () => resolve(); });
+  database.close();
+}, fact);
+/** The stored day cache's ids, sorted (the device-local `quests.boardDay` row). */
+const storedIds = (page: Page) => page.evaluate(async () => {
+  const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
+  const value = await new Promise<unknown>(resolve => { const request = database.transaction('settings').objectStore('settings').get('quests.boardDay'); request.onsuccess = () => resolve((request.result as { value?: unknown } | undefined)?.value); });
+  database.close();
+  return value as { day: string; ids: string[] } | undefined;
+}).then(row => row && { day: row.day, ids: [...row.ids].sort() });
+
+/**
+ * P19 FIX 1, a9's test (b2 ruled 15 Nov): once Welcome is done, today's board is stored and holds. A door used 3 days
+ * back, which would change a fresh board, does not re-deal it after a reload; a swap keeps the other two and is stored,
+ * so a reload does not bring the swapped quest back. This covers the hook's wiring: the effect, the write, and the live
+ * query running again after the swap.
+ */
+test('P19 FIX 1: the stored board holds through a new door and a reload; a swap keeps the other two and stays swapped', async ({ page }) => {
+  const day = '2026-11-20';
+  await page.clock.setFixedTime(new Date(`${day}T12:00:00`));
+  // A Kapi door (a puzzle board) on 17 Nov. Guard: with no cache it changes today's fresh board, so "the same" below
+  // means the cache held, not that the door made no difference.
+  const door: LedgerRow = { id: 'p19-door-kapi', dayKey: '2026-11-17', mode: 'mind', kind: 'board', refId: 'p19', inputs: {}, updatedAt: Date.parse('2026-11-17T09:00:00'), deleted: 0, deviceId: 'q-e2e' };
+  const quests = (JSON.parse(readFileSync('content/quests660/board.json', 'utf8')) as { quests: BoardQuest[] }).quests;
+  const fresh = (facts: LedgerRow[]) => boardFor({ day, quests, safety: NO_SAFETY, picked: [], used: doorsUsedByDay(facts) }).map(quest => quest.id).sort();
+  expect(fresh([door])).not.toEqual(fresh([]));
+  await open(page, 'courtyard', '.courtyard-card');
+  await putSettings(page, [['welcome.done', true], ['quests.safetyAsked', true]]);
+  await open(page, 'courtyard', '.courtyard-card');
+  const row = page.locator('.courtyard-card-next .courtyard-card-row[data-kind="quest"]');
+  await expect(row).toContainText(/has a quest/);
+  const line = (await row.textContent()) ?? '';
+  const board = page.getByTestId('quest-board');
+  const cards = board.locator('.quest-list').first().locator('.quest-card');
+  const ids = async () => { await expect(cards).toHaveCount(3); return (await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-quest') ?? ''))).sort(); };
+  await page.locator('.courtyard-card-handle').click();
+  const first = await ids();
+  // 1. The app drew the core's fresh board (no picks, no doors, safety off), and stored it.
+  expect(first).toEqual(fresh([]));
+  await expect.poll(() => storedIds(page)).toEqual({ day, ids: first });
+  // 2. The door, then a reload: the same quest on the row and the same 3 on the board.
+  await putFact(page, door);
+  await open(page, 'courtyard', '.courtyard-card');
+  await expect(row).toHaveText(line);
+  await page.locator('.courtyard-card-handle').click();
+  expect(await ids()).toEqual(first);
+  // 3. Swap one: the other two stay, and the new board is stored.
+  const swapped = (await cards.first().getAttribute('data-quest')) ?? '';
+  await cards.first().getByRole('button', { name: /^Swap/ }).click();
+  await expect(board.locator(`.quest-card[data-quest="${swapped}"]`)).toHaveCount(0);
+  const after = await ids();
+  expect(after.filter(id => first.includes(id))).toEqual(first.filter(id => id !== swapped));
+  await expect.poll(() => storedIds(page)).toEqual({ day, ids: after });
+  // 4. A reload: the swapped quest does not come back; the board holds.
+  await open(page, 'courtyard', '.courtyard-card');
+  await page.locator('.courtyard-card-handle').click();
+  expect(await ids()).toEqual(after);
+  expect(after).not.toContain(swapped);
 });
