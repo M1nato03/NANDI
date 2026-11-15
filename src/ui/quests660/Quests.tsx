@@ -73,6 +73,15 @@ export function useQuestBoard(filter: BoardFilter = {}, { browse = false }: { br
   }, [source, filter.minutes, filter.where]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
+/** P19 FIX 2 (b2 15 Nov): Plan's quest links need only today's quest facts, so no doors query and no deal. */
+export function useQuestFacts() {
+  return useLiveQuery(async () => {
+    const today = dayKey(Date.now());
+    const facts = (await db.ledger.where('mode').equals(QUEST_MODE).toArray()).filter(row => !row.deleted);
+    return { today, facts, doneToday: new Set(facts.filter(fact => fact.kind === QUEST_KIND.done && fact.dayKey === today).map(fact => fact.refId)) };
+  }, []);
+}
+
 /** The collapsed courtyard row: "Chiku has a quest · 5 min", and one tap opens the quest card. */
 export function QuestRow({ quest }: { quest: BoardQuest }) {
   const words = questRowLine(quest);
@@ -397,7 +406,7 @@ function QuestPhotos() {
  * opens the courtyard's Quests. Plan's weekly side quests are untouched.
  */
 export function PlanQuests() {
-  const data = useQuestBoard();
+  const data = useQuestFacts();
   if (!data) return null;
   const accepted = [...new Set(data.facts.filter(row => row.kind === QUEST_KIND.accept && row.dayKey === data.today && !data.doneToday.has(row.refId)).map(row => row.refId))]
     .map(id => findQuest(id, data.facts)).filter((quest): quest is BoardQuest => !!quest);
