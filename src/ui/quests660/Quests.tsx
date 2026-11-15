@@ -8,7 +8,7 @@ import { dayKey } from '../../core/time/dayKey';
 import { softToday } from '../../core/soft/soft';
 import {
   boardDayStale, boardFor, boardNeedsDeal, doorsUsedByDay, LEARNED, nextBoardDay, readBoardDay, shownBeforeOf, type BoardDay, type BoardInput, OUTCOMES, PREDICTIONS, QUEST_KIND, QUEST_MINUTES, QUEST_MODE, QUEST_WHERE, questJarMinutes, questStones, readSafety, realityCheck, realityLine,
-  SAFETY_ASKED_KEY, swappedOn, type BoardFilter, type BoardPack, type BoardQuest, type Learned, type Outcome, type Prediction, type QuestMinutes, type QuestSafety, type QuestWhere,
+  SAFETY_ASKED_KEY, SAFETY_KEY, swappedOn, type BoardFilter, type BoardPack, type BoardQuest, type Learned, type Outcome, type Prediction, type QuestMinutes, type QuestSafety, type QuestWhere,
 } from '../../core/quests660/quests';
 import { GOAL_FRIEND, questMeta, questRowLine } from '../../core/quests660/row';
 import { COURTYARD_KINDS, courtyardNightFrom } from '../../core/courtyard/courtyard';
@@ -74,13 +74,20 @@ export function useQuestBoard(filter: BoardFilter = {}, { browse = false }: { br
   }, [source, filter.minutes, filter.where]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
-/** P19 FIX 2 (b2 15 Nov): Plan's quest links need only today's quest facts, so no doors query and no deal. */
+/**
+ * P19 FIX 2 (b2 15 Nov): screens that show quest facts but not today's board (Plan's links, a quest's page, You › your
+ * quests) read only the quest facts: no settings, no doors query, no deal.
+ */
 export function useQuestFacts() {
   return useLiveQuery(async () => {
     const today = dayKey(Date.now());
     const facts = (await db.ledger.where('mode').equals(QUEST_MODE).toArray()).filter(row => !row.deleted);
-    return { today, facts, doneToday: new Set(facts.filter(fact => fact.kind === QUEST_KIND.done && fact.dayKey === today).map(fact => fact.refId)) };
+    return { today, facts, doneToday: new Set(facts.filter(fact => fact.kind === QUEST_KIND.done && fact.dayKey === today).map(fact => fact.refId)), stones: questStones(facts), check: realityCheck(facts) };
   }, []);
+}
+/** Settings › Quests needs only the three switches (one settings row). */
+export function useQuestSafety() {
+  return useLiveQuery(async () => ({ safety: readSafety((await db.settings.where('key').equals(SAFETY_KEY).toArray())) }), []);
 }
 
 /** The collapsed courtyard row: "Chiku has a quest · 5 min", and one tap opens the quest card. */
@@ -245,7 +252,7 @@ const Actions = ({ children }: { children: ReactNode }) => <div className="quest
  * the app can close) → what actually happened (+ "what I learned" if it went badly, an optional line) → the finish line.
  */
 export function QuestScreen({ questId }: { questId: string }) {
-  const data = useQuestBoard();
+  const data = useQuestFacts();
   const quest = data ? findQuest(questId, data.facts) : undefined;
   const [step, setStep] = useState<Step>('card');
   const [fear, setFear] = useState<number>();
@@ -352,7 +359,7 @@ export function QuestScreen({ questId }: { questId: string }) {
 
 /** You › your quests: the Reality Check (after 3 predicted quests), the stones, and the quests you finished. */
 export function YouQuests() {
-  const data = useQuestBoard();
+  const data = useQuestFacts();
   if (!data) return <section className="screen you-quests" aria-busy="true" />;
   const finished = data.facts.filter(row => row.kind === QUEST_KIND.done).sort((a, b) => b.dayKey.localeCompare(a.dayKey) || b.updatedAt - a.updatedAt);
   return <section className="screen you-quests"><p className="eyebrow">You</p><h1>Your quests</h1>
@@ -374,7 +381,7 @@ export function YouQuests() {
 
 /** Settings › Quests: the three switches (each with its plain line), all off on a fresh install. */
 export function QuestSettings() {
-  const data = useQuestBoard();
+  const data = useQuestSafety();
   // The switch moves at the tap; the saved setting follows (a live query is a tick behind).
   const [shown, setShown] = useState<QuestSafety | null>(null);
   if (!data) return <section className="screen quest-settings" aria-busy="true" />;
