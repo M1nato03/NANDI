@@ -50,4 +50,6 @@ test('shipped copy introduces no borrowed terms', () => {
     'content/lessons/lessons.charaka-holds-up.json:max',
     'content/lessons/lessons.charaka-holds-up.json:max',
   ]);
-});
+// b2 16 Nov: a CPU-bound parse of every file in src/ and content/ that grows with the content, so it gets its own 30 s
+// (gate-p19-bd3cbcf-r4 timed it out at 5014 ms under load).
+}, 30_000);
