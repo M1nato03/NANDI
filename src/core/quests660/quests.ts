@@ -95,13 +95,16 @@ const dayIndex = (day: string) => Math.round((Date.parse(`${day}T00:00:00Z`) - E
 const dayOf = (index: number) => new Date(EPOCH + index * 86_400_000).toISOString().slice(0, 10);
 
 /**
- * P19, 660 §2.3 in full (b2 15 Nov). A friend leans in by +1 when the person picked it (spec 52) and by up to +2 for
- * the days its door was used in the 14 days before (`doorsUsedByDay`); everyone starts at 1, so no friend drops out.
+ * P19, 660 §2.3 in full (b2 15 Nov, shape C). Each friend's base weight is its share of the pack (its lane size over
+ * the mean), so a person who picked nothing and used no doors gets the old deck's mix. On top: +0.5 when the person
+ * picked that friend (spec 52) and up to +1 for the days its door was used in the 14 days before (`doorsUsedByDay`).
+ * Each day every friend banks its share of the 3 places (3 x weight / total) and the 3 with the most banked show, each
+ * paying 1 back (a seeded nudge of up to `jitter` breaks near ties), so over time each shows in proportion to its weight.
  * A friend not on the board for `dueDays` comes first. The deal replays every day from one fixed start, so each day
  * agrees on what the days before it showed (a deal that restarts in blocks repeated quests and stretched the gaps:
- * see the P19 reachability run).
+ * see the P19 reachability run, idea-engine/p19).
  */
-export const BOARD_TUNING = { pickedWeight: 1, usedWeight: 2, usedDays: 14, dueDays: 4, noRepeatDays: 3 };
+export const BOARD_TUNING = { pickedWeight: 0.5, usedWeight: 1, usedDays: 14, dueDays: 4, noRepeatDays: 3, jitter: 0.5 };
 /** The deal's fixed first day (just before spec 660 shipped on 13 Nov). */
 const BOARD_START = '2026-11-01';
 
@@ -148,12 +151,15 @@ function laneOf(quests: readonly BoardQuest[], seed: string): Lane {
 interface Deal { boards: Map<number, BoardQuest[]>; order: QuestFriend[]; position: Map<QuestFriend, number>; lanes: Map<QuestFriend, Lane> }
 /**
  * The base boards (no soft day, filter or swaps) from `anchor` to `upTo`, and the friends' order and lane positions at
- * the start of `upTo`. Each day: the weighted friend order (a seeded draw, each friend's chance by its weight; due
- * friends first); the first 3 friends with quests each show their lane's next quest.
+ * the start of `upTo`. Each day: the friends in credit order (due friends first); the first 3 friends with quests each
+ * show their lane's next quest.
  */
 function deal(anchor: number, upTo: number, input: BoardInput): Deal {
   const picked = new Set(input.picked ?? []);
   const lanes = new Map(QUEST_FRIENDS.map(friend => [friend, laneOf(input.quests.filter(quest => quest.friend === friend && allowed(quest, input.safety)), `quests660:${friend}:${anchor}`)]));
+  // b2 15 Nov: nothing picked and no doors used keeps the old deck's mix, each friend by its share of the pack.
+  const mean = [...lanes.values()].reduce((sum, lane) => sum + lane.size, 0) / QUEST_FRIENDS.length;
+  const base = new Map(QUEST_FRIENDS.map(friend => [friend, mean ? lanes.get(friend)!.size / mean : 0]));
   const position = new Map(QUEST_FRIENDS.map(friend => [friend, 0]));
   const last = new Map(QUEST_FRIENDS.map(friend => [friend, anchor]));
   const boards = new Map<number, BoardQuest[]>();
@@ -166,11 +172,17 @@ function deal(anchor: number, upTo: number, input: BoardInput): Deal {
     if (at >= 0 && at <= upTo - from) for (const friend of friends) { const row = marks.get(friend); if (row) row[at] = 1; }
   }
   const used = new Map(QUEST_FRIENDS.map(friend => [friend, marks.get(friend)!.subarray(0, window).reduce((a, b) => a + b, 0)]));
-  const orderOn = (index: number) => {
-    const weight = (friend: QuestFriend) => 1 + (picked.has(friend) ? BOARD_TUNING.pickedWeight : 0) + BOARD_TUNING.usedWeight * used.get(friend)! / window;
-    // A seeded weighted draw: higher weight, earlier on average (Efraimidis-Spirakis keys).
-    const drawn = QUEST_FRIENDS.map(friend => ({ friend, key: Math.log(seededUnit(`quests660:${index}:${friend}`)) / weight(friend) }))
-      .sort((a, b) => b.key - a.key).map(row => row.friend);
+  const credit = new Map(QUEST_FRIENDS.map(friend => [friend, 0]));
+  /** Each friend's credit after `index`'s share is added (not kept until the day is dealt). */
+  const creditOn = () => {
+    const weight = (friend: QuestFriend) => lanes.get(friend)!.size ? base.get(friend)! + (picked.has(friend) ? BOARD_TUNING.pickedWeight : 0) + BOARD_TUNING.usedWeight * used.get(friend)! / window : 0;
+    const total = QUEST_FRIENDS.reduce((sum, friend) => sum + weight(friend), 0) || 1;
+    return new Map(QUEST_FRIENDS.map(friend => [friend, Math.min(2, credit.get(friend)! + 3 * weight(friend) / total)]));
+  };
+  const orderOn = (index: number, next: Map<QuestFriend, number>) => {
+    // The most banked first; a seeded nudge breaks near ties, so the rhythm isn't the same every week.
+    const key = (friend: QuestFriend) => next.get(friend)! + BOARD_TUNING.jitter * seededUnit(`quests660:${index}:${friend}`);
+    const drawn = [...QUEST_FRIENDS].sort((a, b) => key(b) - key(a));
     const due = (friend: QuestFriend) => index - last.get(friend)! >= BOARD_TUNING.dueDays;
     return [...drawn.filter(due), ...drawn.filter(friend => !due(friend))];
   };
@@ -180,7 +192,8 @@ function deal(anchor: number, upTo: number, input: BoardInput): Deal {
     for (const friend of QUEST_FRIENDS) { const row = marks.get(friend)!; used.set(friend, used.get(friend)! + row[index - from]! - row[index - from - window]!); }
   };
   for (let index = anchor; ; index++) {
-    const order = orderOn(index);
+    const next = creditOn();
+    const order = orderOn(index, next);
     if (index === upTo) return { boards, order, position: new Map(position), lanes };
     const today: BoardQuest[] = [];
     for (const friend of order) {
@@ -191,6 +204,7 @@ function deal(anchor: number, upTo: number, input: BoardInput): Deal {
       last.set(friend, index);
       if (today.length === 3) break;
     }
+    for (const friend of QUEST_FRIENDS) credit.set(friend, next.get(friend)! - (today.some(quest => quest.friend === friend) ? 1 : 0));
     boards.set(index, today);
     slide(index);
   }
