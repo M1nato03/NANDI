@@ -122,10 +122,13 @@ export function nextBoardDay(previous: BoardDay | null, today: string, ids: read
   const before = [...shownBeforeOf(previous, today)].sort(([a], [b]) => a.localeCompare(b)).map(([day, shown]) => ({ day, ids: [...shown] }));
   return { day: today, ids: [...ids], before };
 }
-/** Today's row holds an id the board can no longer show (swapped away, its safety switch now off, or gone from the pack). */
-export function boardDayStale(row: BoardDay, input: Pick<BoardInput, 'quests' | 'safety' | 'swapped'>): boolean {
+/**
+ * Today's row holds an id the board can no longer show: swapped away, its safety switch now off, gone from the pack, or
+ * (b2 15 Nov) not gentle on a soft day, so a soft day's board is stored too and holds like any other.
+ */
+export function boardDayStale(row: BoardDay, input: Pick<BoardInput, 'quests' | 'safety' | 'swapped' | 'soft'>): boolean {
   const swapped = new Set(input.swapped ?? []);
-  return row.ids.some(id => { const quest = input.quests.find(row => row.id === id); return !quest || !allowed(quest, input.safety) || swapped.has(id); });
+  return row.ids.some(id => { const quest = input.quests.find(row => row.id === id); return !quest || !allowed(quest, input.safety) || swapped.has(id) || (!!input.soft && !quest.gentle); });
 }
 
 const eligible = (quest: BoardQuest, input: Pick<BoardInput, 'safety' | 'soft' | 'filter'>) => allowed(quest, input.safety) && (!input.soft || quest.gentle)

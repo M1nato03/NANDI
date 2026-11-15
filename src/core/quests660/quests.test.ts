@@ -261,6 +261,23 @@ describe('P19 FIX 1 (b2 15 Nov): today\'s board holds until tomorrow (the day ca
       for (const q of drawn.filter(q => q.gentle)) expect(ids(soft), day).toContain(q.id);
     }
   });
+  it('a soft day stores its own board (gentle only), so a late door fact leaves it as it was', () => {
+    let changed = 0;
+    for (const day of days('2026-11-20', 30)) {
+      const before = new Map(days('2026-11-01', 60).filter(key => key < day).map(key => [key, new Set<QuestFriend>(['Mor'])]));
+      const first = at(day, { used: before, soft: true });
+      expect(first.every(q => q.gentle), day).toBe(true);
+      // A plain cached board with a non-gentle quest is stale on a soft day; the soft one is not.
+      const plain = ids(at(day, { used: before }));
+      if (plain.some(id => !quests.find(q => q.id === id)!.gentle)) expect(boardDayStale({ day, ids: plain, before: [] }, { quests, safety: NO_SAFETY, soft: true }), day).toBe(true);
+      expect(boardDayStale({ day, ids: ids(first), before: [] }, { quests, safety: NO_SAFETY, soft: true }), day).toBe(false);
+      const after = new Map(before);
+      after.set(back(day, 3), new Set<QuestFriend>(['Mor', 'Kapi', 'Nandi']));
+      if (ids(at(day, { used: after, soft: true, drawn: ids(first) })).join() !== ids(first).join()) changed++;
+      expect(boardNeedsDeal({ day, quests, safety: NO_SAFETY, soft: true, drawn: ids(first) }), day).toBe(false);
+    }
+    expect(changed).toBe(0);
+  });
   it('with a full cache the board needs no deal (so no doors query); without one it does', () => {
     const day = '2026-11-24';
     expect(boardNeedsDeal({ day, quests, safety: NO_SAFETY })).toBe(true);

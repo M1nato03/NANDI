@@ -55,10 +55,11 @@ export function useQuestBoard(filter: BoardFilter = {}, { browse = false }: { br
     // The cache is written once Welcome is done (so day 1 leans to the picks), when today's row is absent or holds an id
     // the board can no longer show (swapped away, a safety switch off, gone from the pack). A swap's new quest joins it.
     const welcomeDone = settings.some(setting => setting.key === WELCOME_DONE_KEY && !setting.deleted);
-    const store = welcomeDone && (!plain.drawn || (!!row && boardDayStale(row, plain)));
-    const needDoors = browse || boardNeedsDeal({ ...plain, soft }) || (store && boardNeedsDeal(plain));
+    // b2 15 Nov: on a soft day the stored board is the soft one (gentle only), so it holds through the day as well.
+    const store = welcomeDone && (!plain.drawn || (!!row && boardDayStale(row, { ...plain, soft })));
+    const needDoors = browse || boardNeedsDeal({ ...plain, soft }) || (store && boardNeedsDeal({ ...plain, soft }));
     const used = doorsUsedByDay(needDoors ? await db.ledger.where('kind').anyOf(COURTYARD_KINDS).toArray() : [], courtyardNightFrom(settings));
-    const save = store ? nextBoardDay(row, today, boardFor({ ...plain, used }).map(quest => quest.id)) : null;
+    const save = store ? nextBoardDay(row, today, boardFor({ ...plain, soft, used }).map(quest => quest.id)) : null;
     const doneToday = new Set(live.filter(fact => fact.kind === QUEST_KIND.done && fact.dayKey === today).map(fact => fact.refId));
     const asked = settings.some(setting => setting.key === SAFETY_ASKED_KEY && !setting.deleted && setting.value === true);
     return { today, facts: live, safety, soft, input: { ...plain, soft, used }, doneToday, asked, own: ownQuests(live), stones: questStones(live), check: realityCheck(live), picks, save };
