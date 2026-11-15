@@ -69,6 +69,15 @@ describe('safety: asked once, all off by default (Jenil 8 Nov)', () => {
   });
 });
 
+describe('P19 XS (b2 15 Nov): every lane is long enough for the no-repeat rule', () => {
+  it('with every safety switch off each friend still has 6 or more quests (the smallest today is 7)', () => {
+    // The lap rule (a lap never opens with one of the last lap's 3) needs 6 quests a friend.
+    const sizes = Object.fromEntries(QUEST_FRIENDS.map(friend => [friend, quests.filter(q => q.friend === friend && allowed(q, NO_SAFETY)).length]));
+    for (const friend of QUEST_FRIENDS) expect(sizes[friend], friend).toBeGreaterThanOrEqual(6);
+    expect(Math.min(...Object.values(sizes))).toBe(7);
+  });
+});
+
 describe('the board: today\'s 3', () => {
   const at = (day: string, extra: Partial<Parameters<typeof boardFor>[0]> = {}) => boardFor({ day, quests, safety: NO_SAFETY, ...extra });
   it('3 quests from 3 different friends, the same for the same day', () => {
