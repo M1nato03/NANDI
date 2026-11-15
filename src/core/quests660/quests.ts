@@ -85,6 +85,47 @@ export interface BoardInput {
   picked?: readonly QuestFriend[];
   /** P19: whose doors were used on each day (`doorsUsedByDay`); only days from `BOARD_HISTORY_FROM` are read. */
   used?: ReadonlyMap<string, ReadonlySet<QuestFriend>>;
+  /** FIX 1 (b2 15 Nov): today's board as first drawn on this phone (the day cache), so nothing re-deals it today. */
+  drawn?: readonly string[];
+  /** FIX 1: quests with an accept or done fact today; each keeps its friend's place. */
+  touched?: readonly string[];
+  /** FIX 1 (8): what this phone showed on each of the last 3 days (the day cache); used for "not shown in 3 days". */
+  shownBefore?: ReadonlyMap<string, readonly string[]>;
+}
+
+/**
+ * FIX 1 (b2 15 Nov, a9's nine points): today's board, once drawn on this phone, holds until tomorrow. The row keeps
+ * today's ids and the last 3 days' (for the no-repeat rule). It describes this phone, so it is device-local: never in a
+ * backup, kept through a restore, and losing it loses nothing (the board is drawn again).
+ */
+export const BOARD_DAY_KEY = 'quests.boardDay';
+export interface BoardDay { day: string; ids: string[]; before: { day: string; ids: string[] }[] }
+const isIds = (value: unknown): value is string[] => Array.isArray(value) && value.every(id => typeof id === 'string');
+const keyDay = (value: unknown): value is string => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
+/** The stored row, if it is well formed and not dated after `today` (a clock set back reads it as absent). */
+export function readBoardDay(settings: readonly SettingRow[], today: string): BoardDay | null {
+  const value = settings.find(row => row.key === BOARD_DAY_KEY && !row.deleted)?.value as Partial<BoardDay> | undefined;
+  if (!value || typeof value !== 'object' || !keyDay(value.day) || !isIds(value.ids) || value.day > today) return null;
+  const before = Array.isArray(value.before) ? value.before.filter((row): row is { day: string; ids: string[] } => !!row && keyDay(row.day) && isIds(row.ids)) : [];
+  return { day: value.day, ids: value.ids, before };
+}
+/** What this phone showed on the 3 days before `today`, from the row (its own day rolls in once it is past). */
+export function shownBeforeOf(row: BoardDay | null, today: string): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  if (!row) return out;
+  const from = dayOf(dayIndex(today) - BOARD_TUNING.noRepeatDays);
+  for (const entry of [...row.before, { day: row.day, ids: row.ids }]) if (entry.day >= from && entry.day < today) out.set(entry.day, entry.ids);
+  return out;
+}
+/** The row to store when today's board is (re)drawn: today's ids, and the 3 days before that this phone showed. */
+export function nextBoardDay(previous: BoardDay | null, today: string, ids: readonly string[]): BoardDay {
+  const before = [...shownBeforeOf(previous, today)].sort(([a], [b]) => a.localeCompare(b)).map(([day, shown]) => ({ day, ids: [...shown] }));
+  return { day: today, ids: [...ids], before };
+}
+/** Today's row holds an id the board can no longer show (swapped away, its safety switch now off, or gone from the pack). */
+export function boardDayStale(row: BoardDay, input: Pick<BoardInput, 'quests' | 'safety' | 'swapped'>): boolean {
+  const swapped = new Set(input.swapped ?? []);
+  return row.ids.some(id => { const quest = input.quests.find(row => row.id === id); return !quest || !allowed(quest, input.safety) || swapped.has(id); });
 }
 
 const eligible = (quest: BoardQuest, input: Pick<BoardInput, 'safety' | 'soft' | 'filter'>) => allowed(quest, input.safety) && (!input.soft || quest.gentle)
@@ -234,37 +275,77 @@ function sharedDeal(anchor: number, upTo: number, input: BoardInput): Deal {
   return fresh;
 }
 
+/** How many places today's view can fill: one per friend with a quest it can show, up to 3. */
+const placesFor = (input: BoardInput) => Math.min(3, new Set(input.quests.filter(quest => eligible(quest, input)).map(quest => quest.friend)).size);
+
+/**
+ * FIX 1, a9's order: today's cached ids that still pass (not swapped, allowed, gentle on a soft day, matching the
+ * filter), with a quest taken on or done today in its friend's place; then the other quests taken on or done today.
+ * Never two from one friend. No deal is needed for this part.
+ */
+function boardHead(input: BoardInput): BoardQuest[] {
+  const swapped = new Set(input.swapped ?? []);
+  const byId = (id: string) => input.quests.find(quest => quest.id === id);
+  const shows = (quest: BoardQuest | undefined): quest is BoardQuest => !!quest && eligible(quest, input) && !swapped.has(quest.id);
+  const touched = (input.touched ?? []).map(byId).filter(shows);
+  const head: { quest: BoardQuest; touched: boolean }[] = [];
+  const has = (friend: QuestFriend) => head.some(row => row.quest.friend === friend);
+  for (const id of input.drawn ?? []) {
+    const cached = byId(id);
+    if (!cached || has(cached.friend)) continue;
+    const mine = touched.find(quest => quest.friend === cached.friend);
+    if (mine) head.push({ quest: mine, touched: true });
+    else if (shows(cached)) head.push({ quest: cached, touched: false });
+  }
+  for (const quest of touched) if (!has(quest.friend)) head.push({ quest, touched: true });
+  // More than 3: what was taken on or done today keeps its place; cached ones give way from the end.
+  while (head.length > 3) { const at = head.map(row => row.touched).lastIndexOf(false); head.splice(at >= 0 ? at : head.length - 1, 1); }
+  return head.map(row => row.quest);
+}
+
+/** True when today's view needs the deal (and so the doors): the day cache and today's quests don't fill it. */
+export const boardNeedsDeal = (input: BoardInput) => input.quests.some(quest => allowed(quest, input.safety)) && boardHead(input).length < placesFor(input);
+
 /**
  * Today's 3 quests, from 3 different friends. Every friend walks its own lane of quests, so the whole pack comes round
- * (a9's reachability bar); the friends a person picked and whose doors they use come up more often (P19). No quest on
- * the last 3 boards comes back while there are enough others. Today's view then applies a soft day (gentle only), the
- * time/where filter and today's swaps, looking along each friend's lane. Pure, so every day agrees on the days before it.
+ * (a9's reachability bar); the friends a person picked and whose doors they use come up more often (P19). No quest
+ * shown on the last 3 days comes back while there are enough others (what this phone showed, where the day cache has
+ * it; the replay's idea of those days otherwise). Today's board, once drawn, holds until tomorrow (FIX 1: `drawn`), and
+ * a quest taken on or done today keeps its friend's place (`touched`). Today's view then applies a soft day (gentle
+ * only), the time/where filter and today's swaps, filling any open place along each friend's lane.
  */
 export function boardFor(input: BoardInput): BoardQuest[] {
   if (!input.quests.some(quest => allowed(quest, input.safety))) return [];
+  const head = boardHead(input);
+  const places = placesFor(input);
+  if (head.length >= places) return head;
   const target = dayIndex(input.day);
   // A clock set before the start deals from that day instead (a board is still shown).
   const today = sharedDeal(Math.min(dayIndex(BOARD_START), target), target, input);
   const recent = new Set<string>();
-  for (let back = 1; back <= BOARD_TUNING.noRepeatDays; back++) for (const quest of today.boards.get(target - back) ?? []) recent.add(quest.id);
+  for (let back = 1; back <= BOARD_TUNING.noRepeatDays; back++) {
+    const shown = input.shownBefore?.get(dayOf(target - back)) ?? today.boards.get(target - back)?.map(quest => quest.id) ?? [];
+    for (const id of shown) recent.add(id);
+  }
   const swapped = input.swapped ?? [];
   const view = (quest: BoardQuest) => eligible(quest, input);
-  const friends = today.order.filter(friend => { const lane = today.lanes.get(friend)!; return Array.from({ length: lane.size }, (_, i) => lane.at(i)).some(view); }).length;
+  const taken = new Set(head.map(quest => quest.id));
   // Hold back recent quests while that still leaves 3 friends; a swapped one stays out unless nothing else is left.
-  for (const exclude of [new Set([...recent, ...swapped]), new Set(swapped), new Set<string>()]) {
-    const picks: BoardQuest[] = [];
+  for (const exclude of [new Set([...recent, ...swapped, ...taken]), new Set([...swapped, ...taken]), taken]) {
+    const picks = [...head];
     for (const friend of today.order) {
+      if (picks.length === 3) break;
+      if (picks.some(quest => quest.friend === friend)) continue;
       const lane = today.lanes.get(friend)!;
       const start = today.position.get(friend)!;
       for (let step = 0; step < lane.size; step++) {
         const quest = lane.at(start + step);
         if (view(quest) && !exclude.has(quest.id)) { picks.push(quest); break; }
       }
-      if (picks.length === 3) break;
     }
-    if (picks.length === Math.min(3, friends)) return picks;
+    if (picks.length === places) return picks;
   }
-  return [];
+  return head;
 }
 
 /** The ids swapped away on `day` (from the ledger). */

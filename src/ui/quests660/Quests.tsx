@@ -1,4 +1,5 @@
 import { readPicks } from '../../core/welcome';
+import { WELCOME_DONE_KEY } from '../welcome/Welcome';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import pack from '../../../content/quests660/board.json';
@@ -6,12 +7,12 @@ import { db } from '../../data/db';
 import { dayKey } from '../../core/time/dayKey';
 import { softToday } from '../../core/soft/soft';
 import {
-  boardFor, doorsUsedByDay, LEARNED, OUTCOMES, PREDICTIONS, QUEST_KIND, QUEST_MINUTES, QUEST_MODE, QUEST_WHERE, questJarMinutes, questStones, readSafety, realityCheck, realityLine,
+  boardDayStale, boardFor, boardNeedsDeal, doorsUsedByDay, LEARNED, nextBoardDay, readBoardDay, shownBeforeOf, type BoardDay, type BoardInput, OUTCOMES, PREDICTIONS, QUEST_KIND, QUEST_MINUTES, QUEST_MODE, QUEST_WHERE, questJarMinutes, questStones, readSafety, realityCheck, realityLine,
   SAFETY_ASKED_KEY, swappedOn, type BoardFilter, type BoardPack, type BoardQuest, type Learned, type Outcome, type Prediction, type QuestMinutes, type QuestSafety, type QuestWhere,
 } from '../../core/quests660/quests';
 import { GOAL_FRIEND, questMeta, questRowLine } from '../../core/quests660/row';
 import { COURTYARD_KINDS, courtyardNightFrom } from '../../core/courtyard/courtyard';
-import { acceptQuest, addQuestPhoto, deleteAllQuestPhotos, deleteQuestPhoto, finishQuest, fitWithin, ownQuests, questPhotoUsage, saveSafety, skipQuest, swapQuest, writeOwnQuest } from '../../data/repos/quests660';
+import { acceptQuest, addQuestPhoto, saveBoardDay, deleteAllQuestPhotos, deleteQuestPhoto, finishQuest, fitWithin, ownQuests, questPhotoUsage, saveSafety, skipQuest, swapQuest, writeOwnQuest } from '../../data/repos/quests660';
 import { QUEST_PHOTOS_LINE } from '../../data/backup';
 import { Cast } from '../cast/Cast';
 import { HomeCardRow } from '../courtyard/HomeCard';
@@ -29,30 +30,46 @@ export function findQuest(id: string, facts: readonly import('../../data/types')
   return PACK.quests.find(quest => quest.id === id) ?? ownQuests(facts).find(quest => quest.id === id);
 }
 
-/** The board's data, live: today's 3 (after safety, a soft day, swaps and the filter), what is done today, the stones. */
-export function useQuestBoard(filter: BoardFilter = {}) {
+/**
+ * The board's data, live: today's 3 (after safety, a soft day, swaps and the filter), what is done today, the stones.
+ * FIX 1 (b2 15 Nov): today's board, once drawn on this phone, holds until tomorrow (the device-local day cache). With the
+ * cache, the plain board needs neither the doors query nor the deal. The board's own sheet (`browse`) can swap and
+ * filter, which can need the deal, so it reads the doors up front and the filter applies at once, as before.
+ */
+export function useQuestBoard(filter: BoardFilter = {}, { browse = false }: { browse?: boolean } = {}) {
   const source = useLiveQuery(async () => {
     const today = dayKey(Date.now());
-    return {
-      today, facts: await db.ledger.where('mode').equals(QUEST_MODE).toArray(), todays: await db.ledger.where('dayKey').equals(today).toArray(), settings: await db.settings.toArray(),
-      // P19: the doors used in the days before (the same query as the courtyard's, so one read can serve both).
-      doors: await db.ledger.where('kind').anyOf(COURTYARD_KINDS).toArray(),
-    };
-  }, []);
-  return useMemo(() => {
-    if (!source) return undefined;
-    const { today, facts, todays, settings, doors } = source;
+    const facts = await db.ledger.where('mode').equals(QUEST_MODE).toArray();
+    const todays = await db.ledger.where('dayKey').equals(today).toArray();
+    const settings = await db.settings.toArray();
+    const live = facts.filter(row => !row.deleted);
     const safety = readSafety(settings);
     const soft = softToday(todays, today).state !== null;
-    const live = facts.filter(row => !row.deleted);
     const picks = readPicks(settings);
     // P19 (660 §2.3): the friends of the person's picks and the doors they used lean in; "Everything" picks no one.
     const picked = picks.size === 'all' ? [] : picks.goals.map(goal => GOAL_FRIEND[goal]);
-    const used = doorsUsedByDay(doors, courtyardNightFrom(settings));
-    const board = boardFor({ day: today, quests: PACK.quests, safety, soft, swapped: swappedOn(live, today), filter, picked, used });
-    const doneToday = new Set(live.filter(row => row.kind === QUEST_KIND.done && row.dayKey === today).map(row => row.refId));
-    const asked = settings.some(row => row.key === SAFETY_ASKED_KEY && !row.deleted && row.value === true);
-    return { today, facts: live, safety, soft, board, doneToday, asked, own: ownQuests(live), stones: questStones(live), check: realityCheck(live), picks };
+    const row = readBoardDay(settings, today);
+    const swapped = swappedOn(live, today);
+    const touched = [...new Set(live.filter(fact => fact.dayKey === today && (fact.kind === QUEST_KIND.accept || fact.kind === QUEST_KIND.done)).map(fact => fact.refId))];
+    const plain: BoardInput = { day: today, quests: PACK.quests, safety, swapped, picked, touched, drawn: row?.day === today ? row.ids : undefined, shownBefore: shownBeforeOf(row, today) };
+    // The cache is written once Welcome is done (so day 1 leans to the picks), when today's row is absent or holds an id
+    // the board can no longer show (swapped away, a safety switch off, gone from the pack). A swap's new quest joins it.
+    const welcomeDone = settings.some(setting => setting.key === WELCOME_DONE_KEY && !setting.deleted);
+    const store = welcomeDone && (!plain.drawn || (!!row && boardDayStale(row, plain)));
+    const needDoors = browse || boardNeedsDeal({ ...plain, soft }) || (store && boardNeedsDeal(plain));
+    const used = doorsUsedByDay(needDoors ? await db.ledger.where('kind').anyOf(COURTYARD_KINDS).toArray() : [], courtyardNightFrom(settings));
+    const save = store ? nextBoardDay(row, today, boardFor({ ...plain, used }).map(quest => quest.id)) : null;
+    const doneToday = new Set(live.filter(fact => fact.kind === QUEST_KIND.done && fact.dayKey === today).map(fact => fact.refId));
+    const asked = settings.some(setting => setting.key === SAFETY_ASKED_KEY && !setting.deleted && setting.value === true);
+    return { today, facts: live, safety, soft, input: { ...plain, soft, used }, doneToday, asked, own: ownQuests(live), stones: questStones(live), check: realityCheck(live), picks, save };
+  }, [browse]);
+  // Written outside render, once: the same row from two screens is one write (saveBoardDay compares first).
+  const save = source?.save ? JSON.stringify(source.save) : '';
+  useEffect(() => { if (save) void saveBoardDay(db, JSON.parse(save) as BoardDay).catch(error => recordError('promise', error)); }, [save]);
+  return useMemo(() => {
+    if (!source) return undefined;
+    const { input, ...rest } = source;
+    return { ...rest, board: boardFor({ ...input, filter }) };
   }, [source, filter.minutes, filter.where]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
@@ -153,7 +170,7 @@ function Tracks({ facts }: { facts: readonly import('../../data/types').LedgerRo
 export function QuestBoard({ initialMinutes }: { initialMinutes?: QuestMinutes }) {
   const [minutes, setMinutes] = useState<QuestMinutes | undefined>(initialMinutes);
   const [where, setWhere] = useState<QuestWhere | undefined>();
-  const data = useQuestBoard({ minutes, where });
+  const data = useQuestBoard({ minutes, where }, { browse: true });
   if (!data) return <section className="quest-board" data-testid="quest-board" aria-busy="true" />;
   const filtered = minutes !== undefined || where !== undefined;
   return <section className="quest-board" data-testid="quest-board" aria-labelledby="quest-board-title">

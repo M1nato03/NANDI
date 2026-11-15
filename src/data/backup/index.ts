@@ -317,7 +317,9 @@ const deviceLocalKeys = new Set(['deviceId', 'lastBackupAt', 'retired', 'offline
   // The chhutti lock self-test describes this phone, not the person (item 59).
   'plan.chhutti.lockTest',
   // Play's Usage access disclosure is shown once per phone (item 71), so a restore onto a new phone shows it again.
-  'night.usageDisclosureAt']);
+  'night.usageDisclosureAt',
+  // P19 FIX 1 (b2 15 Nov): the quest board this phone drew today and the 3 days before (BOARD_DAY_KEY).
+  'quests.boardDay']);
 /** When each set of economy fixes began on this phone. This phone's value wins; else the backup's is kept. */
 // b2 11 Nov (live bug): v10From (spec 571 §0.20, the rings) was missing, so restoring an older backup dropped this phone's
 // v10From and the next reconcile set it to today, rescoring the days between. Every economy.vNFrom belongs here; the

@@ -106,3 +106,20 @@ test('someone who already used NANDI never sees the first run', async ({ page })
   await expect(page.locator('.plan-screen')).toBeVisible();
   await expect(page.getByRole('dialog', { name: 'Welcome to NANDI' })).toHaveCount(0);
 });
+
+test('P19 FIX 1: the quest board is not stored while the first run is open; after it, the day cache leans to the picks', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-20T12:00:00'));
+  await page.goto('/?e2e&welcome');
+  const welcome = await hello(page);
+  await expect(welcome.getByRole('heading', { name: 'Pick two to start' })).toBeVisible();
+  // Home sits behind the first run; nothing about the board is stored before the picks exist (a9 point 6).
+  expect((await settingsOf(page, ['quests.boardDay', 'welcome.done']))).toEqual({ 'quests.boardDay': undefined, 'welcome.done': undefined });
+  await pick(welcome, 'Sharpen my mind');
+  await welcome.getByRole('button', { name: 'Try today’s puzzle' }).click();
+  await expect(welcome).toHaveCount(0);
+  await page.goto('/?e2e#courtyard');
+  await page.reload();
+  await expect(page.locator('.courtyard-card').first()).toBeVisible({ timeout: 15_000 });
+  await expect.poll(async () => (await settingsOf(page, ['quests.boardDay']))['quests.boardDay'], { timeout: 10_000 })
+    .toMatchObject({ day: '2026-11-20', ids: expect.arrayContaining([expect.any(String)]) });
+});

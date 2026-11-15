@@ -3,7 +3,7 @@ import pack from '../../../content/quests660/board.json';
 import type { LedgerRow } from '../../data/types';
 import { deriveJar, jarActs } from '../yatra/jar';
 import {
-  allowed, boardErrors, boardFor, doorsUsedByDay, NO_SAFETY, QUEST_FRIENDS, QUEST_KIND, QUEST_MODE, questDoneId, questStones, readSafety, realityCheck, realityLine,
+  allowed, BOARD_DAY_KEY, boardDayStale, boardErrors, boardFor, boardNeedsDeal, doorsUsedByDay, nextBoardDay, NO_SAFETY, readBoardDay, shownBeforeOf, QUEST_FRIENDS, QUEST_KIND, QUEST_MODE, questDoneId, questStones, readSafety, realityCheck, realityLine,
   type BoardPack, type BoardQuest, type QuestFriend, type QuestSafety,
 } from './quests';
 
@@ -178,6 +178,100 @@ describe('P19 (660 §2.3 in full): picks and the doors used lean in', () => {
     expect([...used.entries()].map(([day, friends]) => [day, [...friends].sort()])).toEqual([
       ['2026-11-20', ['Mor', 'Nandi']], ['2026-11-21', ['Kachhua', 'Kapi']], ['2026-11-22', ['Chiku', 'Moti']],
     ]);
+  });
+});
+
+describe('P19 FIX 1 (b2 15 Nov): today\'s board holds until tomorrow (the day cache)', () => {
+  const at = (day: string, extra: Partial<Parameters<typeof boardFor>[0]> = {}) => boardFor({ day, quests, safety: NO_SAFETY, ...extra });
+  const ids = (list: BoardQuest[]) => list.map(q => q.id);
+  const back = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) - n * 86_400_000).toISOString().slice(0, 10);
+  const friendsOf = (list: BoardQuest[]) => new Set(list.map(q => q.friend)).size;
+  it('a door fact for 5 days back arriving after the first draw: today\'s board changed on 0 of 60 days', () => {
+    let changed = 0;
+    for (const day of days('2026-11-20', 60)) {
+      const before = new Map(days('2026-11-01', 80).filter(key => key < day).map(key => [key, new Set<QuestFriend>(['Mor'])]));
+      const first = ids(at(day, { used: before }));
+      const after = new Map(before);
+      after.set(back(day, 5), new Set<QuestFriend>(['Mor', 'Kapi']));
+      if (ids(at(day, { used: after, drawn: first })).join() !== first.join()) changed++;
+    }
+    expect(changed).toBe(0);
+  });
+  it('a pick made today leans from tomorrow: today\'s drawn board stays as it was', () => {
+    for (const day of days('2026-11-20', 20)) {
+      const first = ids(at(day));
+      expect(ids(at(day, { picked: ['Kapi', 'Moti'], drawn: first })), day).toEqual(first);
+    }
+  });
+  it('update day (no cache): a quest taken on today keeps its friend\'s place on the board, and it still pays', () => {
+    const day = '2026-11-20';
+    const fresh = at(day);
+    const taken = quests.find(q => !fresh.some(f => f.id === q.id) && fresh.some(f => f.friend === q.friend) && allowed(q, NO_SAFETY) && q.minutes === 15)!;
+    const board = at(day, { touched: [taken.id] });
+    expect(ids(board)).toContain(taken.id);
+    expect(board).toHaveLength(3);
+    expect(friendsOf(board)).toBe(3);
+    const accept = fact({ id: `quest660-accept:${taken.id}:${day}`, kind: QUEST_KIND.accept, refId: taken.id, dayKey: day, inputs: { minutes: 15 } });
+    expect(jarActs([accept, done(taken.id, day, { minutes: 15 }, 2)], [], undefined, day).map(act => [act.kind, act.minutes])).toEqual([['quest', 5]]);
+  });
+  it('with a cache: a quest taken on today (a same-day restore) takes its friend\'s place from the cached one', () => {
+    const day = '2026-11-21';
+    const drawn = at(day);
+    const other = quests.find(q => q.friend === drawn[1]!.friend && q.id !== drawn[1]!.id && allowed(q, NO_SAFETY))!;
+    const board = at(day, { drawn: ids(drawn), touched: [other.id] });
+    expect(ids(board)).toEqual([drawn[0]!.id, other.id, drawn[2]!.id]);
+  });
+  it('a swapped cached quest leaves, the other two stay, and the place is filled from another friend\'s lane', () => {
+    const day = '2026-11-22';
+    const drawn = at(day);
+    const board = at(day, { drawn: ids(drawn), swapped: [drawn[0]!.id] });
+    expect(ids(board)).not.toContain(drawn[0]!.id);
+    expect(ids(board).slice(0, 2)).toEqual([drawn[1]!.id, drawn[2]!.id]);
+    expect(board).toHaveLength(3);
+    expect(friendsOf(board)).toBe(3);
+  });
+  it('a stale cached id (gone from the pack, or its safety switch off) is dropped and the place filled', () => {
+    const day = '2026-11-23';
+    const drawn = ids(at(day));
+    const gone = at(day, { drawn: ['no-such-quest', drawn[1]!, drawn[2]!] });
+    expect(gone).toHaveLength(3);
+    expect(ids(gone).slice(0, 2)).toEqual([drawn[1], drawn[2]]);
+    const stranger = quests.find(q => q.safety.strangers)!;
+    const switchedOff = at(day, { drawn: [stranger.id, drawn[1]!, drawn[2]!] });
+    expect(ids(switchedOff)).not.toContain(stranger.id);
+    expect(switchedOff).toHaveLength(3);
+    expect(boardDayStale({ day, ids: [stranger.id, drawn[1]!, drawn[2]!], before: [] }, { quests, safety: NO_SAFETY })).toBe(true);
+    expect(boardDayStale({ day, ids: drawn, before: [] }, { quests, safety: NO_SAFETY })).toBe(false);
+    expect(boardDayStale({ day, ids: drawn, before: [] }, { quests, safety: NO_SAFETY, swapped: [drawn[0]!] })).toBe(true);
+  });
+  it('a soft day keeps the cached gentle quests and fills the rest with gentle ones', () => {
+    for (const day of days('2026-11-20', 20)) {
+      const drawn = at(day);
+      const soft = at(day, { drawn: ids(drawn), soft: true });
+      expect(soft.every(q => q.gentle), day).toBe(true);
+      for (const q of drawn.filter(q => q.gentle)) expect(ids(soft), day).toContain(q.id);
+    }
+  });
+  it('with a full cache the board needs no deal (so no doors query); without one it does', () => {
+    const day = '2026-11-24';
+    expect(boardNeedsDeal({ day, quests, safety: NO_SAFETY })).toBe(true);
+    expect(boardNeedsDeal({ day, quests, safety: NO_SAFETY, drawn: ids(at(day)) })).toBe(false);
+    expect(boardNeedsDeal({ day, quests, safety: NO_SAFETY, drawn: ids(at(day)), swapped: [ids(at(day))[0]!] })).toBe(true);
+  });
+  it('(8) "not shown in the last 3 days" uses what this phone showed', () => {
+    const day = '2026-11-25';
+    const fresh = ids(at(day));
+    const board = ids(at(day, { shownBefore: new Map([[back(day, 1), fresh]]) }));
+    for (const id of fresh) expect(board).not.toContain(id);
+    expect(board).toHaveLength(3);
+  });
+  it('the row: a row dated after today reads as absent; yesterday\'s board rolls into the 3 days before', () => {
+    const setting = (value: unknown) => [{ key: BOARD_DAY_KEY, value, updatedAt: 1, deleted: 0 as const, deviceId: 'd' }];
+    expect(readBoardDay(setting({ day: '2026-11-26', ids: ['a'], before: [] }), '2026-11-25')).toBeNull();
+    expect(readBoardDay(setting({ day: 'x', ids: ['a'] }), '2026-11-25')).toBeNull();
+    const row = readBoardDay(setting({ day: '2026-11-24', ids: ['a', 'b', 'c'], before: [{ day: '2026-11-20', ids: ['old'] }, { day: '2026-11-23', ids: ['d'] }] }), '2026-11-25')!;
+    expect([...shownBeforeOf(row, '2026-11-25')]).toEqual([['2026-11-23', ['d']], ['2026-11-24', ['a', 'b', 'c']]]);
+    expect(nextBoardDay(row, '2026-11-25', ['e', 'f', 'g'])).toEqual({ day: '2026-11-25', ids: ['e', 'f', 'g'], before: [{ day: '2026-11-23', ids: ['d'] }, { day: '2026-11-24', ids: ['a', 'b', 'c'] }] });
   });
 });
 

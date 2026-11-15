@@ -1,6 +1,6 @@
 import { trackWrite } from '../../core/pendingWrites';
 import { dayKey } from '../../core/time';
-import { QUEST_KIND, QUEST_MODE, questDoneId, SAFETY_ASKED_KEY, SAFETY_KEY, type BoardQuest, type Learned, type Outcome, type Prediction, type QuestMinutes, type QuestSafety, type QuestWhere } from '../../core/quests660/quests';
+import { BOARD_DAY_KEY, QUEST_KIND, QUEST_MODE, questDoneId, SAFETY_ASKED_KEY, SAFETY_KEY, type BoardDay, type BoardQuest, type Learned, type Outcome, type Prediction, type QuestMinutes, type QuestSafety, type QuestWhere } from '../../core/quests660/quests';
 import { getOrCreateDeviceId } from '../device';
 import type { NandiDb } from '../db';
 import type { LedgerRow, QuestPhotoRow } from '../types';
@@ -19,6 +19,19 @@ async function putFact(db: NandiDb, row: Omit<LedgerRow, 'updatedAt' | 'deleted'
   const fact: LedgerRow = { ...row, mode: QUEST_MODE, updatedAt: now, deleted: 0, deviceId };
   await db.ledger.put(fact);
   return fact;
+}
+
+/**
+ * FIX 1 (b2 15 Nov): store today's board for this phone (device-local, never in a backup). The same row twice is one
+ * write, so two screens drawing at once change nothing, and the live query does not re-run on its own write.
+ */
+export async function saveBoardDay(db: NandiDb, row: BoardDay, now = Date.now()): Promise<void> {
+  await trackWrite(() => db.transaction('rw', db.settings, async () => {
+    const current = await db.settings.get(BOARD_DAY_KEY);
+    if (current && !current.deleted && JSON.stringify(current.value) === JSON.stringify(row)) return;
+    const deviceId = await getOrCreateDeviceId(db, now);
+    await db.settings.put({ key: BOARD_DAY_KEY, value: row, updatedAt: now, deleted: 0, deviceId });
+  }));
 }
 
 /** The person takes a quest on (from the board, the Pause card or Plan's "+ quest"). */

@@ -4,8 +4,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { createDb, type NandiDb } from '../db';
 import { exportBackup, importBackup, QUEST_PHOTO_TABLE } from '../backup';
 import { jarActs } from '../../core/yatra/jar';
-import { QUEST_KIND, QUEST_MODE, questDoneId, questStones, readSafety, realityCheck, SAFETY_ASKED_KEY } from '../../core/quests660/quests';
-import { acceptQuest, addQuestPhoto, deleteAllQuestPhotos, deleteQuestEntry, finishQuest, fitWithin, ownQuests, QUEST_PHOTO, questPhotoUsage, saveSafety, skipQuest, swapQuest, writeOwnQuest } from './quests660';
+import { BOARD_DAY_KEY, QUEST_KIND, QUEST_MODE, questDoneId, questStones, readSafety, realityCheck, SAFETY_ASKED_KEY } from '../../core/quests660/quests';
+import { acceptQuest, addQuestPhoto, saveBoardDay, deleteAllQuestPhotos, deleteQuestEntry, finishQuest, fitWithin, ownQuests, QUEST_PHOTO, questPhotoUsage, saveSafety, skipQuest, swapQuest, writeOwnQuest } from './quests660';
 
 let serial = 0;
 const opened: NandiDb[] = [];
@@ -165,5 +165,28 @@ describe('spec 660 §2.4: quest photos stay on this phone', () => {
     await importBackup(db, file);
     expect((await db.questPhotos.toArray()).map(photo => photo.questFactId)).toEqual([kept]);
     expect((await questPhotoUsage(db)).bytes).toBe(500);
+  });
+});
+
+describe('P19 FIX 1: the day cache row', () => {
+  it('is written once: the same row again changes nothing; a new day replaces it with yesterday among the days before', async () => {
+    const db = freshDb();
+    const row = { day: DAY, ids: ['mor-bag-reset', 'kapi-five-red', 'moti-skill-swap'], before: [] };
+    await saveBoardDay(db, row, NOON);
+    await saveBoardDay(db, row, NOON + 5000);
+    expect(await db.settings.get(BOARD_DAY_KEY)).toMatchObject({ value: row, updatedAt: NOON });
+    const next = { day: '2026-11-14', ids: ['a', 'b', 'c'], before: [{ day: DAY, ids: row.ids }] };
+    await saveBoardDay(db, next, NOON + 86_400_000);
+    expect((await db.settings.get(BOARD_DAY_KEY))?.value).toEqual(next);
+  });
+  it('is device-local: left out of an export, and a restore keeps this phone\'s', async () => {
+    const db = freshDb();
+    await db.settings.put({ key: 'deviceId', value: 'device-a', ...stamp });
+    const mine = { day: DAY, ids: ['mor-bag-reset', 'kapi-five-red', 'moti-skill-swap'], before: [] };
+    await saveBoardDay(db, mine, NOON);
+    const file = await exportBackup(db, new Date(NOON));
+    expect(JSON.stringify(file)).not.toContain(BOARD_DAY_KEY);
+    await importBackup(db, file);
+    expect((await db.settings.get(BOARD_DAY_KEY))?.value).toEqual(mine);
   });
 });
