@@ -30,3 +30,9 @@ export function seededShuffle<T>(values: readonly T[], key: string): T[] {
   }
   return out;
 }
+
+/** One stable number in (0, 1) per key: the same key always gives the same number (P19's weighted friend order). */
+export function seededUnit(key: string): number {
+  const value = mulberry32(seedOf(key))();
+  return value > 0 ? value : 2 ** -33;
+}

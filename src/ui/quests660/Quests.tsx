@@ -6,10 +6,11 @@ import { db } from '../../data/db';
 import { dayKey } from '../../core/time/dayKey';
 import { softToday } from '../../core/soft/soft';
 import {
-  boardFor, LEARNED, OUTCOMES, PREDICTIONS, QUEST_KIND, QUEST_MINUTES, QUEST_MODE, QUEST_WHERE, questJarMinutes, questStones, readSafety, realityCheck, realityLine,
+  boardFor, doorsUsedByDay, LEARNED, OUTCOMES, PREDICTIONS, QUEST_KIND, QUEST_MINUTES, QUEST_MODE, QUEST_WHERE, questJarMinutes, questStones, readSafety, realityCheck, realityLine,
   SAFETY_ASKED_KEY, swappedOn, type BoardFilter, type BoardPack, type BoardQuest, type Learned, type Outcome, type Prediction, type QuestMinutes, type QuestSafety, type QuestWhere,
 } from '../../core/quests660/quests';
-import { questMeta, questRowLine } from '../../core/quests660/row';
+import { GOAL_FRIEND, questMeta, questRowLine } from '../../core/quests660/row';
+import { COURTYARD_KINDS, courtyardNightFrom } from '../../core/courtyard/courtyard';
 import { acceptQuest, addQuestPhoto, deleteAllQuestPhotos, deleteQuestPhoto, finishQuest, fitWithin, ownQuests, questPhotoUsage, saveSafety, skipQuest, swapQuest, writeOwnQuest } from '../../data/repos/quests660';
 import { QUEST_PHOTOS_LINE } from '../../data/backup';
 import { Cast } from '../cast/Cast';
@@ -32,18 +33,26 @@ export function findQuest(id: string, facts: readonly import('../../data/types')
 export function useQuestBoard(filter: BoardFilter = {}) {
   const source = useLiveQuery(async () => {
     const today = dayKey(Date.now());
-    return { today, facts: await db.ledger.where('mode').equals(QUEST_MODE).toArray(), todays: await db.ledger.where('dayKey').equals(today).toArray(), settings: await db.settings.toArray() };
+    return {
+      today, facts: await db.ledger.where('mode').equals(QUEST_MODE).toArray(), todays: await db.ledger.where('dayKey').equals(today).toArray(), settings: await db.settings.toArray(),
+      // P19: the doors used in the days before (the same query as the courtyard's, so one read can serve both).
+      doors: await db.ledger.where('kind').anyOf(COURTYARD_KINDS).toArray(),
+    };
   }, []);
   return useMemo(() => {
     if (!source) return undefined;
-    const { today, facts, todays, settings } = source;
+    const { today, facts, todays, settings, doors } = source;
     const safety = readSafety(settings);
     const soft = softToday(todays, today).state !== null;
     const live = facts.filter(row => !row.deleted);
-    const board = boardFor({ day: today, quests: PACK.quests, safety, soft, swapped: swappedOn(live, today), filter });
+    const picks = readPicks(settings);
+    // P19 (660 §2.3): the friends of the person's picks and the doors they used lean in; "Everything" picks no one.
+    const picked = picks.size === 'all' ? [] : picks.goals.map(goal => GOAL_FRIEND[goal]);
+    const used = doorsUsedByDay(doors, courtyardNightFrom(settings));
+    const board = boardFor({ day: today, quests: PACK.quests, safety, soft, swapped: swappedOn(live, today), filter, picked, used });
     const doneToday = new Set(live.filter(row => row.kind === QUEST_KIND.done && row.dayKey === today).map(row => row.refId));
     const asked = settings.some(row => row.key === SAFETY_ASKED_KEY && !row.deleted && row.value === true);
-    return { today, facts: live, safety, soft, board, doneToday, asked, own: ownQuests(live), stones: questStones(live), check: realityCheck(live), picks: readPicks(settings) };
+    return { today, facts: live, safety, soft, board, doneToday, asked, own: ownQuests(live), stones: questStones(live), check: realityCheck(live), picks };
   }, [source, filter.minutes, filter.where]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 

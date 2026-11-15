@@ -1,5 +1,6 @@
 import type { LedgerRow, SettingRow } from '../../data/types';
-import { seededShuffle } from '../learn/engine/shuffle';
+import { seededShuffle, seededUnit } from '../learn/engine/shuffle';
+import { AREAS, areaOf } from '../courtyard/courtyard';
 
 /**
  * Spec 660 "Quests": one-sitting real-world quests from the courtyard friends (jenil-a9's 66, all approved by Jenil
@@ -80,63 +81,176 @@ export interface BoardInput {
   /** Quests swapped away today (never back the same day). */
   swapped?: readonly string[];
   filter?: BoardFilter;
+  /** P19: the friends of the person's picks (spec 52's goals; none for "Everything"). */
+  picked?: readonly QuestFriend[];
+  /** P19: whose doors were used on each day (`doorsUsedByDay`); only days from `BOARD_HISTORY_FROM` are read. */
+  used?: ReadonlyMap<string, ReadonlySet<QuestFriend>>;
 }
 
 const eligible = (quest: BoardQuest, input: Pick<BoardInput, 'safety' | 'soft' | 'filter'>) => allowed(quest, input.safety) && (!input.soft || quest.gentle)
   && (input.filter?.minutes === undefined || quest.minutes === input.filter.minutes) && (input.filter?.where === undefined || quest.where.includes(input.filter.where));
 
-/** Up to 3 from `order`, each from a different friend, skipping `exclude`, after the ones already `taken`. */
-function pick(order: readonly BoardQuest[], exclude: ReadonlySet<string>, taken: BoardQuest[] = []): BoardQuest[] {
-  const out = [...taken];
-  for (const quest of order) {
-    if (out.length === 3) break;
-    if (exclude.has(quest.id) || out.some(other => other.id === quest.id || other.friend === quest.friend)) continue;
-    out.push(quest);
+const EPOCH = Date.parse('2026-01-01T00:00:00Z');
+const dayIndex = (day: string) => Math.round((Date.parse(`${day}T00:00:00Z`) - EPOCH) / 86_400_000);
+const dayOf = (index: number) => new Date(EPOCH + index * 86_400_000).toISOString().slice(0, 10);
+
+/**
+ * P19, 660 §2.3 in full (b2 15 Nov). A friend leans in by +1 when the person picked it (spec 52) and by up to +2 for
+ * the days its door was used in the 14 days before (`doorsUsedByDay`); everyone starts at 1, so no friend drops out.
+ * A friend not on the board for `dueDays` comes first. The deal replays every day from one fixed start, so each day
+ * agrees on what the days before it showed (a deal that restarts in blocks repeated quests and stretched the gaps:
+ * see the P19 reachability run).
+ */
+export const BOARD_TUNING = { pickedWeight: 1, usedWeight: 2, usedDays: 14, dueDays: 4, noRepeatDays: 3 };
+/** The deal's fixed first day (just before spec 660 shipped on 13 Nov). */
+const BOARD_START = '2026-11-01';
+
+/** Which friends' doors were used on each day: the courtyard's own practice facts (a session, a task done, a board, a chapter…). */
+export function doorsUsedByDay(facts: readonly LedgerRow[], nightFrom?: string): Map<string, Set<QuestFriend>> {
+  const out = new Map<string, Set<QuestFriend>>();
+  for (const fact of facts) {
+    const area = areaOf(fact, nightFrom);
+    if (!area) continue;
+    const friend = AREAS.find(row => row.id === area)!.friend;
+    const day = out.get(fact.dayKey) ?? new Set<QuestFriend>();
+    day.add(friend);
+    out.set(fact.dayKey, day);
   }
   return out;
 }
 
-const EPOCH = Date.parse('2026-01-01T00:00:00Z');
-const dayIndex = (day: string) => Math.round((Date.parse(`${day}T00:00:00Z`) - EPOCH) / 86_400_000);
-const NO_REPEAT_DAYS = 3;
+/** The first day whose doors matter to any board. */
+export const BOARD_HISTORY_FROM = dayOf(dayIndex(BOARD_START) - BOARD_TUNING.usedDays);
+
+interface Lane { size: number; at: (position: number) => BoardQuest }
+/**
+ * One friend's quests in a seeded order per lap, so every one comes round once a lap. A lap never opens with one of the
+ * previous lap's last 3, so a friend shown on four days running never repeats a quest inside 3 days.
+ */
+function laneOf(quests: readonly BoardQuest[], seed: string): Lane {
+  const laps: BoardQuest[][] = [];
+  const lap = (k: number): BoardQuest[] => {
+    for (let next = laps.length; next <= k; next++) {
+      let order = seededShuffle(quests, `${seed}:${next}`);
+      const before = laps[next - 1];
+      if (before && quests.length >= 6) {
+        const tail = new Set(before.slice(-3).map(quest => quest.id));
+        const rest = order.filter(quest => !tail.has(quest.id));
+        order = [...rest.slice(0, 3), ...order.filter(quest => tail.has(quest.id)), ...rest.slice(3)];
+      }
+      laps.push(order);
+    }
+    return laps[k]!;
+  };
+  return { size: quests.length, at: position => lap(Math.floor(position / quests.length))[position % quests.length]! };
+}
+
+interface Deal { boards: Map<number, BoardQuest[]>; order: QuestFriend[]; position: Map<QuestFriend, number>; lanes: Map<QuestFriend, Lane> }
+/**
+ * The base boards (no soft day, filter or swaps) from `anchor` to `upTo`, and the friends' order and lane positions at
+ * the start of `upTo`. Each day: the weighted friend order (a seeded draw, each friend's chance by its weight; due
+ * friends first); the first 3 friends with quests each show their lane's next quest.
+ */
+function deal(anchor: number, upTo: number, input: BoardInput): Deal {
+  const picked = new Set(input.picked ?? []);
+  const lanes = new Map(QUEST_FRIENDS.map(friend => [friend, laneOf(input.quests.filter(quest => quest.friend === friend && allowed(quest, input.safety)), `quests660:${friend}:${anchor}`)]));
+  const position = new Map(QUEST_FRIENDS.map(friend => [friend, 0]));
+  const last = new Map(QUEST_FRIENDS.map(friend => [friend, anchor]));
+  const boards = new Map<number, BoardQuest[]>();
+  // Door days as marks from `anchor - usedDays`, and a running count of each friend's marks in the 14 days before the day.
+  const window = BOARD_TUNING.usedDays;
+  const from = anchor - window;
+  const marks = new Map(QUEST_FRIENDS.map(friend => [friend, new Uint8Array(upTo - from + 1)]));
+  for (const [day, friends] of input.used ?? []) {
+    const at = dayIndex(day) - from;
+    if (at >= 0 && at <= upTo - from) for (const friend of friends) { const row = marks.get(friend); if (row) row[at] = 1; }
+  }
+  const used = new Map(QUEST_FRIENDS.map(friend => [friend, marks.get(friend)!.subarray(0, window).reduce((a, b) => a + b, 0)]));
+  const orderOn = (index: number) => {
+    const weight = (friend: QuestFriend) => 1 + (picked.has(friend) ? BOARD_TUNING.pickedWeight : 0) + BOARD_TUNING.usedWeight * used.get(friend)! / window;
+    // A seeded weighted draw: higher weight, earlier on average (Efraimidis-Spirakis keys).
+    const drawn = QUEST_FRIENDS.map(friend => ({ friend, key: Math.log(seededUnit(`quests660:${index}:${friend}`)) / weight(friend) }))
+      .sort((a, b) => b.key - a.key).map(row => row.friend);
+    const due = (friend: QuestFriend) => index - last.get(friend)! >= BOARD_TUNING.dueDays;
+    return [...drawn.filter(due), ...drawn.filter(friend => !due(friend))];
+  };
+  // After dealing `index`, the window moves on one day: `index` comes in and the day 14 before it goes out (today's own
+  // doors never change today's board).
+  const slide = (index: number) => {
+    for (const friend of QUEST_FRIENDS) { const row = marks.get(friend)!; used.set(friend, used.get(friend)! + row[index - from]! - row[index - from - window]!); }
+  };
+  for (let index = anchor; ; index++) {
+    const order = orderOn(index);
+    if (index === upTo) return { boards, order, position: new Map(position), lanes };
+    const today: BoardQuest[] = [];
+    for (const friend of order) {
+      const lane = lanes.get(friend)!;
+      if (!lane.size) continue;
+      today.push(lane.at(position.get(friend)!));
+      position.set(friend, position.get(friend)! + 1);
+      last.set(friend, index);
+      if (today.length === 3) break;
+    }
+    boards.set(index, today);
+    slide(index);
+  }
+}
+
+/** The door days that a deal from `from` to `to` reads, as one string (today's own doors are never read). */
+function usedSignature(used: BoardInput['used'], from: number, to: number): string {
+  const rows: string[] = [];
+  for (const [day, friends] of used ?? []) {
+    const index = dayIndex(day);
+    if (index >= from && index < to && friends.size) rows.push(`${index}:${[...friends].sort().join('')}`);
+  }
+  return rows.sort().join(';');
+}
+const deals = new WeakMap<readonly BoardQuest[], Map<string, Deal>>();
+/** The same deal for every board on a screen (Home's row, the sheet, a quest page): the deal is the costly part. */
+function sharedDeal(anchor: number, upTo: number, input: BoardInput): Deal {
+  const key = [anchor, upTo, input.safety.strangers, input.safety.transit, input.safety.afterDark, [...input.picked ?? []].sort().join(','),
+    usedSignature(input.used, anchor - BOARD_TUNING.usedDays, upTo)].join('|');
+  let byKey = deals.get(input.quests);
+  if (!byKey) { byKey = new Map(); deals.set(input.quests, byKey); }
+  const hit = byKey.get(key);
+  if (hit) return hit;
+  const fresh = deal(anchor, upTo, input);
+  if (byKey.size >= 8) byKey.clear();
+  byKey.set(key, fresh);
+  return fresh;
+}
 
 /**
- * Today's 3 quests. The allowed quests (safety switches) are dealt as a seeded deck, one deck per cycle of ~n/3 days, 3
- * from different friends a day, so the board works through the whole pack before a quest comes round again. No quest
- * shown on the last 3 days comes back while there are enough others. Today's view then applies a soft day (gentle only),
- * the time/where filter and today's swaps, drawing first from what is left of the deck. Pure and anchored to a fixed
- * cycle start, so every day agrees on what the days before it showed.
+ * Today's 3 quests, from 3 different friends. Every friend walks its own lane of quests, so the whole pack comes round
+ * (a9's reachability bar); the friends a person picked and whose doors they use come up more often (P19). No quest on
+ * the last 3 boards comes back while there are enough others. Today's view then applies a soft day (gentle only), the
+ * time/where filter and today's swaps, looking along each friend's lane. Pure, so every day agrees on the days before it.
  */
 export function boardFor(input: BoardInput): BoardQuest[] {
-  const all = input.quests.filter(quest => allowed(quest, input.safety));
-  if (!all.length) return [];
-  const cycleDays = Math.max(1, Math.floor(all.length / 3));
+  if (!input.quests.some(quest => allowed(quest, input.safety))) return [];
   const target = dayIndex(input.day);
-  const cycleOf = (index: number) => Math.floor(index / cycleDays);
-  const deckFor = (cycle: number) => seededShuffle(all, `quests660:${cycle}`);
-  const shown: string[][] = [];
-  let cycle = cycleOf(target) - 1;
-  let deck = deckFor(cycle);
-  for (let index = cycle * cycleDays; index < target; index++) {
-    if (cycleOf(index) !== cycle) { cycle = cycleOf(index); deck = deckFor(cycle); }
-    const recent = new Set(shown.slice(-NO_REPEAT_DAYS).flat());
-    let picks = pick(deck, recent);
-    if (picks.length < 3) picks = pick(deckFor(cycle), recent, picks);
-    deck = deck.filter(quest => !picks.some(p => p.id === quest.id));
-    shown.push(picks.map(quest => quest.id));
-  }
-  if (cycleOf(target) !== cycle) deck = deckFor(cycleOf(target));
-  const view = (quest: BoardQuest) => eligible(quest, input);
-  const order = [...deck, ...deckFor(cycleOf(target)).filter(quest => !deck.includes(quest))].filter(view);
-  const recent = shown.slice(-NO_REPEAT_DAYS).flat();
+  // A clock set before the start deals from that day instead (a board is still shown).
+  const today = sharedDeal(Math.min(dayIndex(BOARD_START), target), target, input);
+  const recent = new Set<string>();
+  for (let back = 1; back <= BOARD_TUNING.noRepeatDays; back++) for (const quest of today.boards.get(target - back) ?? []) recent.add(quest.id);
   const swapped = input.swapped ?? [];
+  const view = (quest: BoardQuest) => eligible(quest, input);
+  const friends = today.order.filter(friend => { const lane = today.lanes.get(friend)!; return Array.from({ length: lane.size }, (_, i) => lane.at(i)).some(view); }).length;
   // Hold back recent quests while that still leaves 3 friends; a swapped one stays out unless nothing else is left.
-  const friends = new Set(order.map(quest => quest.friend)).size;
-  for (const exclude of [[...recent, ...swapped], swapped, []]) {
-    const picks = pick(order, new Set(exclude));
+  for (const exclude of [new Set([...recent, ...swapped]), new Set(swapped), new Set<string>()]) {
+    const picks: BoardQuest[] = [];
+    for (const friend of today.order) {
+      const lane = today.lanes.get(friend)!;
+      const start = today.position.get(friend)!;
+      for (let step = 0; step < lane.size; step++) {
+        const quest = lane.at(start + step);
+        if (view(quest) && !exclude.has(quest.id)) { picks.push(quest); break; }
+      }
+      if (picks.length === 3) break;
+    }
     if (picks.length === Math.min(3, friends)) return picks;
   }
-  return pick(order, new Set());
+  return [];
 }
 
 /** The ids swapped away on `day` (from the ledger). */

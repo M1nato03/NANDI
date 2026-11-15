@@ -3,8 +3,8 @@ import pack from '../../../content/quests660/board.json';
 import type { LedgerRow } from '../../data/types';
 import { deriveJar, jarActs } from '../yatra/jar';
 import {
-  allowed, boardErrors, boardFor, NO_SAFETY, QUEST_FRIENDS, QUEST_KIND, QUEST_MODE, questDoneId, questStones, readSafety, realityCheck, realityLine,
-  type BoardPack, type BoardQuest, type QuestSafety,
+  allowed, boardErrors, boardFor, doorsUsedByDay, NO_SAFETY, QUEST_FRIENDS, QUEST_KIND, QUEST_MODE, questDoneId, questStones, readSafety, realityCheck, realityLine,
+  type BoardPack, type BoardQuest, type QuestFriend, type QuestSafety,
 } from './quests';
 
 const board = pack as BoardPack;
@@ -104,6 +104,80 @@ describe('the board: today\'s 3', () => {
       expect(picks.length).toBeGreaterThan(0);
       expect(picks.every(q => q.minutes === 5 && q.where.includes('home'))).toBe(true);
     }
+  });
+});
+
+describe('P19 (660 §2.3 in full): picks and the doors used lean in', () => {
+  const at = (day: string, extra: Partial<Parameters<typeof boardFor>[0]> = {}) => boardFor({ day, quests, safety: NO_SAFETY, ...extra });
+  const usedEvery = (friends: QuestFriend[], from = '2026-10-01', count = 200) => new Map(days(from, count).map(day => [day, new Set(friends)]));
+  const showings = (list: BoardQuest[][]) => Object.fromEntries(QUEST_FRIENDS.map(friend => [friend, list.flat().filter(q => q.friend === friend).length]));
+  it('picked friends come up more often, and every allowed quest still shows within 120 days', () => {
+    const plain = showings(days('2026-11-16', 120).map(day => at(day)));
+    const list = days('2026-11-16', 120).map(day => at(day, { picked: ['Mor', 'Chiku'] }));
+    const leaned = showings(list);
+    for (const friend of ['Mor', 'Chiku'] as const) expect(leaned[friend], friend).toBeGreaterThan(plain[friend]! + 10);
+    for (const friend of ['Moti', 'Kapi', 'Nandi', 'Kachhua'] as const) expect(leaned[friend], friend).toBeLessThan(leaned.Mor!);
+    expect(new Set(list.flat().map(q => q.id)).size).toBe(62);
+  });
+  it('a friend whose door is used daily comes up more; nobody drops out', () => {
+    const plain = showings(days('2026-11-16', 120).map(day => at(day)));
+    const list = days('2026-11-16', 120).map(day => at(day, { used: usedEvery(['Kapi']) }));
+    const leaned = showings(list);
+    expect(leaned.Kapi).toBeGreaterThan(plain.Kapi! + 10);
+    for (const friend of QUEST_FRIENDS) expect(leaned[friend], friend).toBeGreaterThan(20);
+    expect(new Set(list.flat().map(q => q.id)).size).toBe(62);
+  });
+  it('a door used today never changes today\'s board (only the 14 days before count)', () => {
+    for (const day of days('2026-11-16', 30)) {
+      const before = new Map(days('2026-10-01', 200).filter(key => key < day).map(key => [key, new Set<QuestFriend>(['Nandi'])]));
+      const withToday = new Map(before);
+      withToday.set(day, new Set<QuestFriend>(['Kapi', 'Moti', 'Mor']));
+      expect(at(day, { used: withToday }).map(q => q.id), day).toEqual(at(day, { used: before }).map(q => q.id));
+    }
+  });
+  it('the board for a day is fixed: doors used on later days never change it, so every day agrees on the days before it', () => {
+    const later = new Map(days('2026-12-10', 40).map(key => [key, new Set<QuestFriend>(['Nandi', 'Kapi'])]));
+    for (const day of days('2026-11-20', 20)) expect(at(day, { used: later }).map(q => q.id), day).toEqual(at(day).map(q => q.id));
+    // Somewhere in 30 days, Kapi used yesterday changes a board (the weight is real).
+    const changed = days('2026-11-20', 30).some(key => {
+      const yesterday = new Date(Date.parse(`${key}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+      return at(key, { used: new Map([[yesterday, new Set<QuestFriend>(['Kapi'])]]) }).map(q => q.id).join() !== at(key).map(q => q.id).join();
+    });
+    expect(changed).toBe(true);
+  });
+  it('with picks and doors: 3 friends a day and no quest repeats within 3 days', () => {
+    const list = days('2026-11-16', 120).map(day => at(day, { picked: ['Kapi'], used: usedEvery(['Kapi', 'Moti']) }).map(q => q.id));
+    for (let i = 0; i < list.length; i++) {
+      expect(new Set(list[i]!.map(id => quests.find(q => q.id === id)!.friend)).size).toBe(3);
+      for (let back = 1; back <= 3 && back <= i; back++) for (const id of list[i]!) expect(list[i - back], `day ${i} ${id}`).not.toContain(id);
+    }
+  });
+  it('one board per set of inputs: switching picks and back gives the first board again (the shared deal is keyed by them)', () => {
+    const day = '2026-12-01';
+    const first = at(day, { picked: ['Mor'] }).map(q => q.id);
+    const other = at(day, { picked: ['Kachhua'], used: usedEvery(['Kachhua']) }).map(q => q.id);
+    expect(at(day, { picked: ['Mor'] }).map(q => q.id)).toEqual(first);
+    expect(at(day, { used: usedEvery(['Kachhua']), picked: ['Kachhua'] }).map(q => q.id)).toEqual(other);
+  });
+  it('a clock set before the board began still gets 3 quests', () => {
+    expect(at('2026-06-01')).toHaveLength(3);
+    expect(at('2026-10-31')).toHaveLength(3);
+  });
+  it('doorsUsedByDay: each courtyard fact gives its friend for that day; a deleted or plain fact gives none', () => {
+    const row = (over: Partial<LedgerRow> & { inputs?: Record<string, unknown> }) => fact({ inputs: {}, ...over });
+    const used = doorsUsedByDay([
+      row({ id: 'a', mode: 'train', kind: 'session', dayKey: '2026-11-20' }),
+      row({ id: 'b', mode: 'tasks', kind: 'done', dayKey: '2026-11-20' }),
+      row({ id: 'c', mode: 'night', kind: 'lightsout', dayKey: '2026-11-21', inputs: { metTarget: true } }),
+      row({ id: 'd', mode: 'mind', kind: 'board', dayKey: '2026-11-21' }),
+      row({ id: 'e', mode: 'mind', kind: 'card', dayKey: '2026-11-22' }),
+      row({ id: 'f', mode: 'mind', kind: 'learn-drop', dayKey: '2026-11-22' }),
+      row({ id: 'g', mode: 'mind', kind: 'board', dayKey: '2026-11-23', deleted: 1 }),
+      row({ id: 'h', mode: QUEST_MODE, kind: QUEST_KIND.done, dayKey: '2026-11-23' }),
+    ]);
+    expect([...used.entries()].map(([day, friends]) => [day, [...friends].sort()])).toEqual([
+      ['2026-11-20', ['Mor', 'Nandi']], ['2026-11-21', ['Kachhua', 'Kapi']], ['2026-11-22', ['Chiku', 'Moti']],
+    ]);
   });
 });
 
