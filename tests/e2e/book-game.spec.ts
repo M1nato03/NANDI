@@ -128,6 +128,13 @@ test('no chapter done: the book card says 0/12, the game and a month deep link s
 test('one chapter (any one) opens Jan-Mar in order; Mar has labelled phrases and a Check first sheet; Apr waits with its line; nothing paid', async ({ page }) => {
   await page.goto('/?e2e#courtyard');
   await chapters(page, 'babylon-3');
+  // a9 XS item 3 (b2 17 Nov): the card says what a tap does and carries the app's arrow; it is still the one tap.
+  await open(page, `grow/read/book/${BOOK}`, '.read-book-page');
+  const card = page.getByTestId('book-game-card');
+  await expect(card).toContainText('0/12 · Play January');
+  await expect(card.locator('.eyebrow')).toHaveText('A money game');
+  await expect(card.locator('.book-game-card-arrow')).toHaveText('›');
+  await expect(card.locator('button, a')).toHaveCount(0);
   await open(page);
   await page.getByRole('button', { name: 'Goa with friends' }).click();
   // a9's E12: all three goals are in view before any scroll.

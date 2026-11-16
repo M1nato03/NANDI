@@ -65,7 +65,10 @@
 /* a9: the footer band reaches the tab bar, so nothing peeks between them. */
 .book-game-actions { position: sticky; bottom: var(--tabbar-h, calc(64px + env(safe-area-inset-bottom))); z-index: 3; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px -16px 0; padding: 10px 16px; background: var(--bg); box-shadow: 0 -8px 16px -12px rgba(0,0,0,.25); }
 .book-game-actions > button { flex: 1 1 8rem; }
-.book-game-card { display: grid; gap: 2px; width: 100%; margin: 12px 0; background: var(--surface-1); color: var(--ink); text-align: left; }
+/* a9 XS item 3: the arrow at the right, centred on the text, as Read's "Today's idea" card (readToday.css). */
+.book-game-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; width: 100%; margin: 12px 0; background: var(--surface-1); color: var(--ink); text-align: left; }
+.book-game-card > :not(.book-game-card-arrow) { grid-column: 1; }
+.book-game-card-arrow { grid-column: 2; grid-row: 1 / span 3; color: var(--ink-2); font-size: 1.25rem; line-height: 1; }
 .book-game-card strong { color: var(--ink); font-size: 1.125rem; }
 .book-game-card .eyebrow { color: var(--accent-ink); }
 .book-game-card .small { color: var(--ink-2); }

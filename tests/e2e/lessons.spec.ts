@@ -50,6 +50,14 @@ for (const scheme of ['light', 'dark'] as const) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await lesson.getByRole('button', { name: 'Done' }).click();
 
+    // a9 XS 1 (b2 17 Nov): the card says which lesson was done today, not "Complete for today.", and the other course's
+    // lesson stays on offer (one lesson per course per day, spec 04).
+    await page.goto('/?e2e#grow/read/courses');
+    await page.getByText('Courses', { exact: true }).click();
+    await expect(page.locator('.mind-old-lesson')).toContainText(/Done today: .+\./);
+    await expect(page.locator('.mind-old-lesson')).not.toContainText('Complete for today');
+    await expect(page.getByRole('button', { name: /^Start .+ lesson$/ })).toHaveCount(1);
+
     // Spec 571: the people-reading deck and reviews are on Remember.
     await openRemember(page);
     // The people-reading deck is opt-in; turning it on adds its cards to the reviews.

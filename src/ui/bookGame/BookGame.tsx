@@ -314,14 +314,18 @@ function ArkadPortrait() {
   </svg>;
 }
 
-/** The book page's one card for its game: "Play it · Your first year", n/12 and the next month (or why not yet). */
+/**
+ * The book page's one card for its game: "A money game · Your first year", n/12 and "Play {month}" (or why not yet),
+ * with the app's trailing arrow for a card that opens something (a9 XS item 3, b2 17 Nov: Jenil couldn't find the play
+ * option once the eyebrow had scrolled off). The whole card stays the one tap.
+ */
 export function BookGameCard({ bookId }: { bookId: string }) {
   const game = BOOK_GAMES[bookId];
   const data = useGame(bookId);
   if (!game || !data) return null;
   const chapters = chaptersDone(game, data.done), played = playedMonths(data.state), progress = yearProgress(chapters, played);
-  const line = played.size >= 12 ? 'Year complete' : progress.next !== null ? `Next: ${FULL[progress.next]}` : chapters === 0 ? 'Finish a chapter to open January' : 'Finish the next chapter to open more months';
+  const line = played.size >= 12 ? 'Year complete' : progress.next !== null ? `Play ${FULL[progress.next]}` : chapters === 0 ? 'Finish a chapter to open January' : 'Finish the next chapter to open more months';
   return <button type="button" className="card book-game-card" data-testid="book-game-card" onClick={() => go(`grow/read/game/${bookId}`)}>
-    <span className="eyebrow">Play it</span><strong>{game.title}</strong><span className="small">{played.size}/12 · {line}</span></button>;
+    <span className="eyebrow">A money game</span><strong>{game.title}</strong><span className="small">{played.size}/12 · {line}</span><span className="book-game-card-arrow" aria-hidden="true">›</span></button>;
 }
 
