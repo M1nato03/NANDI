@@ -29,11 +29,28 @@ test('reduced motion: no friend moves anywhere, only the pose', async ({ page })
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.setFixedTime(new Date('2026-11-03T12:00:00'));
   // Spec 571: Read now opens through Grow.
-  for (const route of ['you/cast', 'grow/read', 'plan']) {
+  // b2 16 Nov (CI 43759816077): a route is read only once it is on screen. While a lazy route loads, React keeps the
+  // screen before it in the DOM, hidden (display: none !important); a hash-only goto returns at once, so the old read
+  // saw the hidden cast screen on grow/read and plan, and once read nodes the swap had just detached (all "").
+  // So: the route's own landmark, no hidden screen, its friends drawn, then every node read in one evaluate.
+  const routes = [
+    ['you/cast', page.getByRole('heading', { name: 'Meet the cast' })],
+    ['grow/read', page.getByRole('region', { name: "Chiku's stage" })],
+    ['plan', page.getByRole('region', { name: "Mor's stage" })],
+  ] as const;
+  for (const [route, landmark] of routes) {
     await page.goto(`/?e2e#${route}`);
+    await expect(landmark, route).toBeVisible();
+    await expect(page.locator('#main [style*="display: none"]'), route).toHaveCount(0);
+    await expect(page.locator('#main .cast-svg').first(), route).toBeAttached();
     if (route === 'you/cast') await page.getByRole('button', { name: 'Mor cheer: play' }).click();
-    const names = await page.locator('.cast-svg, .cast-svg *').evaluateAll(nodes => nodes.map(node => getComputedStyle(node).animationName).filter(name => name !== 'none'));
-    expect(names, route).toEqual([]);
+    const seen = await page.evaluate(() => ({
+      friends: document.querySelectorAll('#main .cast-svg').length,
+      moving: [...document.querySelectorAll('.cast-svg, .cast-svg *')].map(node => getComputedStyle(node).animationName).filter(name => name !== 'none'),
+    }));
+    // A route with no friend on it would pass with nothing checked.
+    expect(seen.friends, route).toBeGreaterThan(0);
+    expect(seen.moving, route).toEqual([]);
   }
 });
 
