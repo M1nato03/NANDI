@@ -42,7 +42,15 @@ test('reduced motion: no friend moves anywhere, only the pose', async ({ page })
     await page.goto(`/?e2e#${route}`);
     await expect(landmark, route).toBeVisible();
     await expect(page.locator('#main [style*="display: none"]'), route).toHaveCount(0);
-    await expect(page.locator('#main .cast-svg').first(), route).toBeAttached();
+    // b2 16 Nov: the friends come in after the landmark (plan's trail read 5 of its 11 at the first one), so wait until
+    // the count holds: two reads about 300 ms apart give the same number, above 0.
+    let last = -1;
+    await expect.poll(async () => {
+      const now = await page.locator('#main .cast-svg').count();
+      const held = now > 0 && now === last;
+      last = now;
+      return held;
+    }, { message: `${route}: the friends drawn hold steady`, intervals: [300] }).toBe(true);
     if (route === 'you/cast') await page.getByRole('button', { name: 'Mor cheer: play' }).click();
     const seen = await page.evaluate(() => ({
       friends: document.querySelectorAll('#main .cast-svg').length,
