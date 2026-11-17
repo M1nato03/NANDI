@@ -1,22 +1,70 @@
 /// <reference lib="dom" />
-import { expect, test } from '@playwright/test';
+import { expect, test, type BrowserContext, type Page, type TestInfo } from '@playwright/test';
 import { openGames, openRemember, todaysBoard, BOARD_DONE } from './helpers/mind';
 
+/**
+ * This page's service worker: 'controlling' (activated and in control of the page), 'active:<state>' (active but not
+ * both), 'waiting', 'installing', or 'none' (no registration, or one with no worker yet).
+ */
+const swState = (page: Page) => page.evaluate(async () => {
+  const registration = await navigator.serviceWorker.getRegistration();
+  const controller = Boolean(navigator.serviceWorker.controller);
+  if (registration?.active) return registration.active.state === 'activated' && controller ? 'controlling' : `active:${registration.active.state}${controller ? '' : ', no controller'}`;
+  return registration?.waiting ? 'waiting' : registration?.installing ? 'installing' : 'none';
+});
+/** Waits up to 30 s for an activated worker in control and returns the state reached (never serviceWorker.ready). */
+async function swSettle(page: Page): Promise<string> {
+  let state = 'none';
+  await expect.poll(async () => (state = await swState(page)), { timeout: 30_000 }).toBe('controlling').catch(() => undefined);
+  return state;
+}
+/** Opens the first course lesson and answers its guess, up to the test's first reload. */
+async function startLesson(page: Page, scheme: 'light' | 'dark', testInfo: TestInfo) {
+  await page.clock.setFixedTime(new Date('2026-10-11T12:00:00'));
+  await page.emulateMedia({ colorScheme: scheme });
+  await page.goto('/?e2e#grow/read/courses'); // spec 33: Courses sit in Read's Library
+  await page.getByText('Courses', { exact: true }).click();
+  await page.getByRole('button', { name: 'Start lesson', exact: true }).click();
+  const lesson = page.locator('.mind-lesson');
+  await expect(lesson.getByLabel('guess screen')).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath(`lesson-guess-${scheme}.png`), fullPage: true });
+  await lesson.locator('.mind-lesson-options button').first().click();
+  await expect(lesson).toHaveAttribute('data-save-state', 'saved');
+  await expect(lesson.getByText('Saved', { exact: true })).toBeVisible();
+}
+/** A spare phone opened by the recovery below, closed after its test, pass or fail. */
+const spares: BrowserContext[] = [];
+test.afterEach(async () => { await Promise.all(spares.splice(0).map(context => context.close())); });
+
 for (const scheme of ['light', 'dark'] as const) {
-  test(`course lesson, reviews, reload and stop in ${scheme}`, async ({ page }, testInfo) => {
+  test(`course lesson, reviews, reload and stop in ${scheme}`, async ({ page: first, browser }, testInfo) => {
     test.setTimeout(180_000);
-    await page.clock.setFixedTime(new Date('2026-10-11T12:00:00'));
-    await page.emulateMedia({ colorScheme: scheme });
-    await page.goto('/?e2e#grow/read/courses'); // spec 33: Courses sit in Read's Library
-    await page.getByText('Courses', { exact: true }).click();
-    await page.getByRole('button', { name: 'Start lesson', exact: true }).click();
+    let page = first;
+    await startLesson(page, scheme, testInfo);
+    // The offline reload below needs the service worker in control, so an activated worker must control the page
+    // before the first reload. In CI 44012946384 (17 Nov) sw.js was still pending when the test reloaded; it never
+    // answered and no second request came, so no worker took control for 60 s (the same wait failed in gate-hot
+    // 31 Oct and gate-p19 15 Nov).
+    let state = await swSettle(page);
+    if (state === 'installing' || state === 'none') {
+      // b2 17 Nov (policy): the worker's script never arrived, which is the test bed's, not the app's (phones don't
+      // register it at all). One fresh phone redoes every step up to the first reload and the test goes on there,
+      // noted as an 'sw-stall'; a second stall fails with both states. A worker that is waiting, or active without
+      // control, is never recovered: that is an app fault and fails below.
+      const stalled = state;
+      testInfo.annotations.push({ type: 'sw-stall', description: stalled });
+      const { baseURL, storageState, viewport, isMobile, hasTouch } = testInfo.project.use;
+      const spare = await browser.newContext({ baseURL, storageState, viewport, isMobile, hasTouch });
+      spares.push(spare);
+      page = await spare.newPage();
+      await startLesson(page, scheme, testInfo);
+      state = await swSettle(page);
+      if (state === 'installing' || state === 'none') throw new Error(`the service worker stalled twice: ${stalled}, then ${state}`);
+    }
+    expect(state, 'an activated service worker controls the page before the first reload').toBe('controlling');
     const lesson = page.locator('.mind-lesson');
-    await expect(lesson.getByLabel('guess screen')).toBeVisible();
-    await page.screenshot({ path: testInfo.outputPath(`lesson-guess-${scheme}.png`), fullPage: true });
-    await lesson.locator('.mind-lesson-options button').first().click();
-    await expect(lesson).toHaveAttribute('data-save-state', 'saved');
-    await expect(lesson.getByText('Saved', { exact: true })).toBeVisible();
-    await page.reload();
+    // b2 17 Nov: a reload under an active worker that never loads (seen once, 09:59) fails here in 30 s, by its own name.
+    await page.reload({ timeout: 30_000 });
     await expect(lesson.getByLabel('guess screen')).toBeVisible();
     await expect(lesson.locator('.mind-lesson-options button').first()).toBeVisible();
     await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 60_000 });
