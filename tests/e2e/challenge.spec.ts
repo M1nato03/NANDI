@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import { todaysBoard, BOARD_DONE } from './helpers/mind';
 
 type Hook = { board: () => { seed: number; solution: number[] }; solveKnownSolution: () => void };
@@ -6,6 +6,14 @@ const hook = (page: Page) => page.waitForFunction(() => Boolean((window as Windo
 const board = (page: Page) => page.evaluate(() => (window as Window & { __nandiMindTest?: Hook }).__nandiMindTest!.board());
 const solve = (page: Page) => page.evaluate(() => (window as Window & { __nandiMindTest?: Hook }).__nandiMindTest!.solveKnownSolution());
 const catchShares = (page: Page) => page.addInitScript(() => { Object.defineProperty(navigator, 'share', { configurable: true, value: async (data: ShareData) => { (window as Window & { shared?: ShareData }).shared = data; } }); });
+/** The friend's phone. Closed after its test (a9/b2 17 Nov): a context from browser.newContext() isn't the runner's own. */
+const opened: BrowserContext[] = [];
+test.afterEach(async () => { await Promise.all(opened.splice(0).map(context => context.close())); });
+async function friendPhone(browser: Browser): Promise<Page> {
+  const context = await browser.newContext({ viewport: { width: 360, height: 800 } });
+  opened.push(context);
+  return context.newPage();
+}
 const shared = (page: Page) => page.waitForFunction(() => (window as Window & { shared?: ShareData }).shared?.text).then(handle => handle.jsonValue() as Promise<string>);
 
 test('a solved daily board becomes a link that opens the same board for a friend', async ({ page, browser }) => {
@@ -25,7 +33,7 @@ test('a solved daily board becomes a link that opens the same board for a friend
   const hash = text.slice(text.indexOf('#'));
 
   // The friend, two days later: a fresh phone with no NANDI data, no account, and no first-run screens in the way.
-  const friend = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage();
+  const friend = await friendPhone(browser);
   await friend.clock.setFixedTime(new Date('2026-10-23T12:00:00'));
   await catchShares(friend);
   await friend.goto(`/?e2e&welcome${hash}`);
@@ -59,7 +67,7 @@ test("a friend opening today's link plays today's daily board and gets the Today
   const hash = text.slice(text.indexOf('#mind/'));
   expect(hash).toMatch(/^#mind\/challenge\/20261023\//);
 
-  const friend = await (await browser.newContext({ viewport: { width: 360, height: 800 } })).newPage();
+  const friend = await friendPhone(browser);
   await friend.clock.setFixedTime(new Date('2026-10-23T18:00:00'));
   await friend.goto(`/?e2e${hash}`);
   await expect(friend).toHaveURL(/#grow\/play\/challenge\/20261023\//);

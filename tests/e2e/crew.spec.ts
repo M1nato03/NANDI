@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page, type TestInfo } from '@playwright/test';
+import { expect, test, type Browser, type BrowserContext, type Page, type TestInfo } from '@playwright/test';
 
 // Spec 55: two browser contexts are two phones. Links travel as the text a person would paste into a chat; here each
 // phone's "share" lands in its own outbox (no share sheet on the web build, so the app copies it), and the other phone
@@ -11,6 +11,14 @@ async function openCard(page: Page) {
   await expect(handle).toHaveAttribute('aria-expanded', 'true');
 }
 
+/**
+ * Every phone a test opens is closed after it (a9/b2 17 Nov). A context made with browser.newContext() is not the
+ * runner's own, so it used to stay open and running until the worker ended, and a later test's failure could report
+ * one of these pages as its own.
+ */
+const opened: BrowserContext[] = [];
+test.afterEach(async () => { await Promise.all(opened.splice(0).map(context => context.close())); });
+
 const MADE = new Date('2026-11-01T10:00:00');
 const LATER = new Date('2026-11-05T12:00:00');
 
@@ -18,6 +26,7 @@ async function phone(browser: Browser, at: Date, info: TestInfo): Promise<Page> 
   // A second context does not inherit the project's options, so the same ones are passed on.
   const use = info.project.use;
   const context = await browser.newContext({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true, baseURL: use.baseURL, storageState: use.storageState });
+  opened.push(context);
   const page = await context.newPage();
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
