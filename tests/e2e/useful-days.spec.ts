@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { textAt200 } from './helpers/text';
+import { putRows, settingValue } from './helpers/db';
 
 // Spec 47b: useful days and a chosen week. One selector counts them for Home, You's week and the record; a day counts
 // once; the target is 4 until changed, and a change starts next Monday; an empty day is only empty. With L2 (the
@@ -9,24 +10,13 @@ type Fact = { id: string; dayKey: string; mode: string; kind: string; refId: str
 let count = 0;
 const done = (day: string): Fact => ({ id: `done:useful-${++count}`, dayKey: day, mode: 'tasks', kind: 'done', refId: `useful-${count}`,
   inputs: { plannedSize: 'M', wasPlanned: true }, updatedAt: new Date(`${day}T12:00:00`).getTime() + count, deleted: 0, deviceId: 'useful-e2e' });
+// The app boots first, so Dexie builds the schema; then we write; then the screen is reloaded to read it back.
+// helpers/db waits for the database rather than opening a bare one, which is what used to fail this file.
 async function seed(page: Page, facts: Fact[]) {
-  await page.evaluate(async rows => {
-    const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
-    await new Promise<void>(resolve => {
-      const transaction = database.transaction('ledger', 'readwrite');
-      for (const row of rows) transaction.objectStore('ledger').put(row);
-      transaction.oncomplete = () => resolve();
-    });
-    database.close();
-  }, facts);
+  await putRows(page, 'ledger', facts);
   await page.reload();
 }
-const setting = (page: Page, key: string) => page.evaluate(async name => {
-  const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
-  const row = await new Promise<{ value: unknown } | undefined>(resolve => { const request = database.transaction('settings').objectStore('settings').get(name); request.onsuccess = () => resolve(request.result); });
-  database.close();
-  return row?.value;
-}, key);
+const setting = (page: Page, key: string) => settingValue<unknown>(page, key);
 const season = (page: Page) => page.getByRole('region', { name: 'Your season' });
 const week = (page: Page) => season(page).getByRole('region', { name: 'This week' });
 const fits = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
