@@ -1,15 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 import { walkIdea } from './learn-helpers';
 import { openMore } from './helpers/plan';
+import { settingValue } from './helpers/db';
 
 
 
-const settingsOf = (page: Page, keys: string[]) => page.evaluate(async names => {
-  const open = indexedDB.open('nandi');
-  const db = await new Promise<IDBDatabase>(resolve => { open.onsuccess = () => resolve(open.result); });
-  const get = (key: string) => new Promise<unknown>(resolve => { const request = db.transaction('settings').objectStore('settings').get(key); request.onsuccess = () => resolve((request.result as { value?: unknown } | undefined)?.value); });
-  return Object.fromEntries(await Promise.all(names.map(async key => [key, await get(key)] as const)));
-}, keys);
+// helpers/db waits for the app's own database instead of opening a bare one; this site also never closed its
+// connection, and a held connection blocks Dexie's upgrade on the next boot.
+const settingsOf = async (page: Page, keys: string[]) =>
+  Object.fromEntries(await Promise.all(keys.map(async key => [key, await settingValue<unknown>(page, key)] as const)));
 
 async function hello(page: Page) {
   const welcome = page.getByRole('dialog', { name: 'Welcome to NANDI' });
