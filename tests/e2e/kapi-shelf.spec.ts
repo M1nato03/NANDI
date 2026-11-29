@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { waitForDb } from './helpers/db';
 
 // Spec 29 (amended 25 Oct): Kapi's shelf holds Mind's own boards. Each type starts with a do-it-yourself how-to the
 // first time, Check names a broken rule without red, and the shelf gives a daily board plus two more, then Kapi naps.
@@ -44,6 +45,7 @@ test('a first open starts with the how-to: one move per step, Kapi on the square
   // No timer while playing.
   await expect(page.locator('.mind-timer')).toHaveCount(0);
   // The seen mark is written as the board opens; wait for it before reloading (slow CI runners, 10-25).
+  await waitForDb(page, ['settings']);
   await expect.poll(() => page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     const row = await new Promise<{ value?: unknown } | undefined>(resolve => { const request = database.transaction('settings').objectStore('settings').get('mind.tutorialSeen:crowns'); request.onsuccess = () => resolve(request.result); });

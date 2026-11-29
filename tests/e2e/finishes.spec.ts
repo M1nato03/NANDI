@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { featuredSpec } from '../../src/core/puzzles/daily';
 import { finishLines } from '../../src/ui/shell/finish';
 import { openMore } from './helpers/plan';
+import { waitForDb } from './helpers/db';
 
 const day = '2026-10-20';
 
@@ -14,6 +15,7 @@ async function completeTask(page: Page, title: string) {
 
 async function seedOtherCoreItems(page: Page) {
   const featured = featuredSpec(day);
+  await waitForDb(page, ['sessions', 'learnDrops', 'puzzleRuns']);
   await page.evaluate(async ({ day, featured }) => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('nandi');

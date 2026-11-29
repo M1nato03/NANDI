@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openMore } from './helpers/plan';
+import { waitForDb } from './helpers/db';
 
 // Spec 45c: a real level rise opens the notebook level page in place of the season reveal: one dialog, a lantern and
 // the five friends, Continue only. It pays nothing, it keeps the page that raised it, and focus comes back to that page.
@@ -7,6 +8,7 @@ const NOON = new Date('2026-11-03T12:00:00');
 async function seedNearLevelTwo(page: Page) {
   await page.goto('/#plan');
   await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();
+  await waitForDb(page, ['ledger']);
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     await new Promise<void>(resolve => { const transaction = database.transaction('ledger', 'readwrite'); transaction.objectStore('ledger').put({ id: 'train-session:l2', mode: 'train', kind: 'session', refId: 'l2', dayKey: '2026-11-03', inputs: { xp: 95 }, updatedAt: Date.now(), deleted: 0, deviceId: 'e2e' }); transaction.oncomplete = () => resolve(); });

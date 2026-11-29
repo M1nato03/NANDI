@@ -1,7 +1,9 @@
 import type { Page } from '@playwright/test';
+import { waitForDb } from './helpers/db';
 
 /** Seed two aggregate categories in the week containing the given local date. */
 export async function seedRecapWeek(page: Page, day: string): Promise<void> {
+  await waitForDb(page, ['tasks', 'sessions']);
   await page.evaluate(async (date) => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = window.indexedDB.open('nandi');

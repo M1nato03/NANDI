@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openMore } from './helpers/plan';
+import { waitForDb } from './helpers/db';
 
 async function seedTasks(page: Page, minutes: number[]) {
+  await waitForDb(page, ['tasks']);
   await page.evaluate(async list => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);

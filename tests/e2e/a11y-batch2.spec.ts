@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { walkIdea } from './learn-helpers';
+import { waitForDb } from './helpers/db';
 
 // a11y batch 2 (audit D:\nandi-gate-logs\idea-engine\a11y\audit.md §C #5, #7, #9, #10).
 const NOON = new Date('2026-10-28T12:00:00');
@@ -13,6 +14,7 @@ const fits = (page: Page, selector: string) => page.locator(selector).evaluateAl
 }));
 
 async function seedTimedTask(page: Page, title: string) {
+  await waitForDb(page, ['tasks']);
   await page.evaluate(async ({ title, at }) => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     await new Promise<void>(resolve => {

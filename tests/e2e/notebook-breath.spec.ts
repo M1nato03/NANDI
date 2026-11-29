@@ -1,9 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
+import { waitForDb } from './helpers/db';
 
 // Spec 45a: the square breath before the first page of the day, and the same square in Calm.
 const MORNING = new Date('2026-10-31T09:00:00');
 
 async function put(page: Page, rows: [string, unknown][]) {
+  await waitForDb(page, ['settings']);
   await page.evaluate(async entries => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     await new Promise<void>(resolve => {
@@ -15,6 +17,7 @@ async function put(page: Page, rows: [string, unknown][]) {
   }, rows);
 }
 async function setting(page: Page, key: string) {
+  await waitForDb(page, ['settings']);
   return page.evaluate(async name => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     const row = await new Promise<{ value: unknown } | undefined>(resolve => { const request = database.transaction('settings').objectStore('settings').get(name); request.onsuccess = () => resolve(request.result as { value: unknown } | undefined); });
@@ -23,6 +26,7 @@ async function setting(page: Page, key: string) {
   }, key);
 }
 async function ledgerCount(page: Page) {
+  await waitForDb(page, ['ledger']);
   return page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     const count = await new Promise<number>(resolve => { const request = database.transaction('ledger').objectStore('ledger').count(); request.onsuccess = () => resolve(request.result); });
@@ -199,6 +203,7 @@ test('a backup round trip keeps the three settings, so the breath still shows on
   await page.goto('/?e2e#you');
   type Hook = Window & { __nandiTest?: { backupRoundTrip: () => Promise<unknown> } };
   await page.waitForFunction(() => !!(window as Hook).__nandiTest);
+  await waitForDb(page, ['ledger']);
   await page.evaluate(() => (window as Hook).__nandiTest!.backupRoundTrip());
   expect(await setting(page, 'notebook.breath.holds')).toBe(false);
   expect(await setting(page, 'notebook.breath.lastShownDay')).toBe('2026-10-31');

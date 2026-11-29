@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { textAt200 } from './helpers/text';
+import { waitForDb } from './helpers/db';
 
 // Spec 46b: the owner's phone minutes audit. It sits behind the owner PIN inside the owner panel (no route of its own),
 // lists the last 30 finished days with unknown reasons, warns before the CSV is made, and gives a fail-closed pass.
@@ -13,6 +14,7 @@ const CATALOG = ['com.google.android.youtube', 'com.snapchat.android', 'com.andr
 async function seed(page: Page, days: number) {
   await page.goto('/?e2e#you');
   await expect(page.getByText(/XP in all$/)).toBeVisible();
+  await waitForDb(page, ['settings', 'phoneUsageMinutes']);
   await page.evaluate(async ([days, ig, catalog, noon]) => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     const setId = `scroll-2026-11-01|${ig}`;
@@ -92,6 +94,7 @@ test('behind the owner PIN only: 30 finished days, newest first, with the unknow
   await expect(gap.getByText('Chrome · com.android.chrome')).toBeHidden();
   await quiet.locator('summary').click();
   await expect(gap.getByText('Chrome · com.android.chrome')).toBeVisible();
+  await waitForDb(page, ['settings']);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await audit.getByRole('button', { name: 'Back to owner numbers' }).click();
   await expect(page.getByRole('heading', { name: 'How NANDI is doing' })).toBeVisible();

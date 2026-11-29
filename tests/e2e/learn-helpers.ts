@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
+import { waitForDb } from './helpers/db';
 
 type Option = { id: string; text: string; correct: boolean };
 type Step = { id: string; hook: { stem: string; options: Option[] }; example: { spot: string }; guided: { stem: string; options: Option[] }[] };
@@ -77,6 +78,7 @@ export async function answerWrong(page: Page, topicId: string): Promise<boolean>
 
 /** Spec 33: books a learner has started count for idea checks and the night drop (the old topic picks). */
 export async function selectBooks(page: Page, topicIds: string[]) {
+  await waitForDb(page, ['settings']);
   await page.evaluate(async ids => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     await new Promise<void>((resolve, reject) => {

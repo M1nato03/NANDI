@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { textAt200 } from './helpers/text';
+import { waitForDb } from './helpers/db';
 
 // Spec 39 and 39b, the Pause card. The phone's side (Home, opening the app, the usage log) is the e2e stand-in
 // in platform/nightPause.ts: sessionStorage 'nandi.e2ePause' says what the phone reports and logs what NANDI asked.
@@ -72,6 +73,7 @@ test('Jenil 14 Nov: the card has three ways; "I did it" comes after Start, pays 
   await page.clock.install({ time: NOON });
   await setUp(page);
   const before = await totalXp(page);
+  await waitForDb(page, ['settings']);
   await page.evaluate(() => sessionStorage.setItem('nandi.e2ePause', '{}'));
   await phoneOpens(page);
   await expect(card(page).getByRole('heading')).toHaveText("If I open Instagram, I’ll do 10 squats first.");
@@ -194,6 +196,7 @@ test('an older setup with no 2-minute thing: the same three ways, and the picks 
   await page.clock.install({ time: NOON });
   await page.goto('/?e2e#plan');
   await expect(page.getByRole('button', { name: /^Pause card/ })).toBeVisible();
+  await waitForDb(page, ['settings']);
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     await new Promise<void>(resolve => {
@@ -282,6 +285,7 @@ test('spec 661: "Reply to someone" opens a mapped app on its inbox with the same
   await page.clock.install({ time: NOON });
   await setUp(page);
   // The checked map ships empty until Jenil's phone check; the stand-in seeds one link.
+  await waitForDb(page, ['settings']);
   await page.evaluate(() => sessionStorage.setItem('nandi.e2ePause', JSON.stringify({ inboxLinks: { 'com.instagram.android': { uri: 'instagram://direct-inbox' } } })));
   await phoneOpens(page);
   await card(page).getByRole('button', { name: 'Open Instagram anyway' }).click();
@@ -342,6 +346,7 @@ test('the old day pause is kept and asks once for a line; until then its card ke
   });
   await page.reload();
   await expect(page.getByRole('button', { name: /^Pause card/ })).toContainText('On ·');
+  await waitForDb(page, ['settings']);
   await page.evaluate(() => sessionStorage.setItem('nandi.e2ePause', '{}'));
   await phoneOpens(page);
   await expect(card(page).getByRole('heading')).toHaveText('Take 2 minutes first.');

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openIdeas, seedTaughtTopics } from './learn-helpers';
+import { waitForDb } from './helpers/db';
 
 // Spec 571: each Grow door keeps its friend's colour and stage.
 const shell = (page: import('@playwright/test').Page) => page.locator('.app-shell');
@@ -10,6 +11,7 @@ test('each Grow door carries its own area and stage; You stays neutral', async (
     await page.goto(`/?e2e#${route}`);
     await expect(shell(page)).toHaveAttribute('data-area', area);
     await expect(page.getByRole('region', { name: `${friend}'s stage` })).toBeVisible();
+    await waitForDb(page, ['learnConcepts']);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
   await page.goto('/?e2e#plan');

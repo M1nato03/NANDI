@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { textAt200 } from './helpers/text';
+import { waitForDb } from './helpers/db';
 
 // Spec 46a: the daily minutes record is written silently. The only thing a person sees is one quiet line in You →
 // Settings, with what is kept and an off switch that deletes the record (jenil-87, 31 Oct). The phone's side is the
@@ -31,6 +32,7 @@ const minutesRows = (page: Page) => page.evaluate(async () => {
 async function picked(page: Page, phone: Record<string, unknown>) {
   await page.goto('/?e2e#you');
   await expect(page.getByText(/XP in all$/)).toBeVisible();
+  await waitForDb(page, ['settings']);
   await page.evaluate(async ([apps, fake]) => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     await new Promise<void>(resolve => {

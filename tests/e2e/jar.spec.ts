@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { walkIdea } from './learn-helpers';
+import { waitForDb } from './helpers/db';
 
 // Spec 54: the jar is the Yatra trail filling from real things. A plan for a camp ahead, the finish line, the payout
 // card with Share, and "Trail done for today." at the 60-minute cap.
@@ -7,6 +8,7 @@ const NOON = new Date('2026-11-05T12:00:00');
 const TODAY = '2026-11-05';
 
 async function seed(page: Page, settings: [string, unknown][], ledger: Record<string, unknown>[] = []) {
+  await waitForDb(page, ['settings', 'ledger']);
   await page.evaluate(async ([rows, facts]) => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     await new Promise<void>(resolve => {

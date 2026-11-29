@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openMore } from './helpers/plan';
+import { waitForDb } from './helpers/db';
 
 // Item 83, carried into spec 27: moves are never refused. Shutdown's "Move to tomorrow" moves the task at once, the
 // detail sheet's "Another day…" moves to a picked day and says how the 4 am line works, and Pick one Must places
@@ -50,6 +51,7 @@ test('Pick one Must places the last choice today without asking for anything fir
   await page.goto('/#plan');
   await expect(page.getByRole('heading', { name: 'Plan', exact: true })).toBeVisible();
   // Yesterday's planned tasks, missed; the last one has moved before and has no first step.
+  await waitForDb(page, ['tasks']);
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     await new Promise<void>((resolve, reject) => {

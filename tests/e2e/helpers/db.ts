@@ -28,6 +28,7 @@ import type { Page } from '@playwright/test';
 const TIMEOUT_MS = 15_000;
 
 type Op =
+  | { kind: 'ready' }
   | { kind: 'put'; rows: Record<string, readonly unknown[]> }
   | { kind: 'get'; store: string; key: IDBValidKey }
   | { kind: 'getAll'; store: string }
@@ -80,6 +81,7 @@ async function run<T>(page: Page, stores: readonly string[], op: Op): Promise<T>
     }
 
     try {
+      if (operation.kind === 'ready') return undefined;    // the wait above was the whole job
       if (operation.kind === 'put') {
         const names = Object.keys(operation.rows);
         await new Promise<void>((resolve, reject) => {
@@ -110,6 +112,14 @@ async function run<T>(page: Page, stores: readonly string[], op: Op): Promise<T>
   }, input as unknown);
   return result as T;
 }
+
+/**
+ * Waits until the app's own database exists with these stores, and closes again. Put it before code that opens the
+ * database by hand: once the database is there, a later open ATTACHES to it instead of creating the empty version 1
+ * that throws NotFoundError and blocks Dexie. The typed calls below are the better end state, file by file; this is
+ * the one line that closes the race everywhere tonight (b2's route (b), 29 Nov).
+ */
+export const waitForDb = (page: Page, stores: readonly string[]) => run<void>(page, stores, { kind: 'ready' });
 
 /** Writes rows into one store. `await putRows(page, 'ledger', facts)` then `page.reload()`. */
 export const putRows = (page: Page, store: string, rows: readonly unknown[]) =>

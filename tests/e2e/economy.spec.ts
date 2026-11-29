@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openMore } from './helpers/plan';
+import { waitForDb } from './helpers/db';
 
 type Fact = { id: string; dayKey: string; mode: string; kind: string; refId: string; inputs: Record<string, unknown>; updatedAt: number; deleted: 0; deviceId: string };
 let count = 0;
@@ -16,6 +17,7 @@ const dayFacts = (day: string): Fact[] => [
 ];
 /** A card back and a theme bought on an older build: their accepted purchase facts and the applied theme setting. */
 async function seedOwned(page: Page) {
+  await waitForDb(page, ['ledger', 'settings']);
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     await new Promise<void>((resolve, reject) => {
@@ -30,6 +32,7 @@ async function seedOwned(page: Page) {
   await page.reload();
 }
 async function seed(page: Page, facts: Fact[]) {
+  await waitForDb(page, ['ledger']);
   await page.evaluate(async rows => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);

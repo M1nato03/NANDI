@@ -1,10 +1,12 @@
 import { expect, test } from '@playwright/test';
+import { waitForDb } from './helpers/db';
 
 test('You shows the six-stat hexagon once there is a week of use, and not before', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-10-21T12:00:00'));
   await page.goto('/#you');
   await expect(page.getByRole('heading', { name: 'You', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Your six stats' })).toHaveCount(0);
+  await waitForDb(page, ['ledger']);
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);

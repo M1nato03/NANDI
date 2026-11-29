@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { textAt200 } from './helpers/text';
 import { openMore } from './helpers/plan';
+import { waitForDb } from './helpers/db';
 
 type Fact = { id: string; dayKey: string; mode: string; kind: string; refId: string; inputs: Record<string, unknown>; updatedAt: number; deleted: 0; deviceId: string };
 let count = 0;
@@ -10,6 +11,7 @@ const fact = (day: string, mode: string, kind: string, inputs: Record<string, un
 });
 const daysBefore = (day: string, n: number) => Array.from({ length: n }, (_, i) => new Date(Date.parse(`${day}T12:00:00Z`) - i * 86_400_000).toISOString().slice(0, 10));
 async function seed(page: Page, facts: Fact[]) {
+  await waitForDb(page, ['ledger']);
   await page.evaluate(async rows => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);

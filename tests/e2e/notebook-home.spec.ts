@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { textAt200 } from './helpers/text';
+import { waitForDb } from './helpers/db';
 
 // Spec 45b, moved by spec 571 stage 2: Home is the Courtyard (layout B) with the §0.2 rows in one bottom card: exactly
 // one next move (collapsed), in the order focus, Book check, Train day, task, Read; swiped up, the useful days
@@ -9,6 +10,7 @@ const meta = { updatedAt: 1, deleted: 0, deviceId: 'e2e' };
 const move = (page: Page) => page.locator('.next-move-go');
 
 async function put(page: Page, store: string, rows: Record<string, unknown>[]) {
+  await waitForDb(page, ['settings']);
   await page.evaluate(async ({ store, rows }) => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     await new Promise<void>((resolve, reject) => { const transaction = database.transaction(store, 'readwrite'); for (const row of rows) transaction.objectStore(store).put(row); transaction.oncomplete = () => resolve(); transaction.onerror = () => reject(transaction.error); });

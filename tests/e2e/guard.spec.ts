@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openMore } from './helpers/plan';
+import { waitForDb } from './helpers/db';
 
 async function readLog(page: Page, dayKey: string) {
+  await waitForDb(page, ['dailyLog']);
   return page.evaluate(async key => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);
@@ -53,6 +55,7 @@ test('time on screen is written as app minutes, and a running focus timer is lef
   expect((await readLog(page, '2026-10-22'))?.appMinutes ?? 0).toBe(0);
   await page.clock.runFor(3 * 60_000);
   await expect.poll(async () => (await readLog(page, '2026-10-22'))?.appMinutes).toBe(5);
+  await waitForDb(page, ['focus']);
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);

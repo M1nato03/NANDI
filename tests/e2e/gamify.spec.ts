@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { openIdeas, seedTaughtTopics } from './learn-helpers';
+import { waitForDb } from './helpers/db';
 
 type Fact = { id: string; dayKey: string; mode: string; kind: string; refId: string; inputs: Record<string, unknown>; updatedAt: number; deleted: 0; deviceId: string };
 const day = '2026-10-20';
@@ -13,6 +14,7 @@ const fact = (kind: string, refId: string, mode: string, inputs: Record<string, 
   ({ id: `${kind}:${refId}`, dayKey: day, mode, kind, refId, inputs, updatedAt: noon + index, deleted: 0, deviceId: 'gamify-e2e' });
 
 async function seed(page: Page, rows: Fact[]) {
+  await waitForDb(page, ['ledger']);
   await page.evaluate(async facts => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);
@@ -86,6 +88,7 @@ test('seeded daily quests complete; badges ended (spec 660 §3.1b): no new tier,
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.screenshot({ path: testInfo.outputPath('badges-dark-360.png'), fullPage: true });
   }
+  await waitForDb(page, ['learnConcepts']);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { waitForDb } from './helpers/db';
 
 // Spec 660 §3.2 (jenil-0b 12 Nov): the season ladder went, and the season-result moment with it (spec 47c). No page
 // opens when a season ends; each finished season stays readable in You › history, with its dates and useful days
@@ -6,6 +7,7 @@ import { expect, test, type Page } from '@playwright/test';
 const MONDAY = new Date('2026-12-07T10:00:00');
 type Row = Record<string, unknown>;
 async function put(page: Page, store: 'settings' | 'ledger', rows: Row[]) {
+  await waitForDb(page, ['settings']);
   await page.evaluate(async ({ store, rows }) => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     await new Promise<void>(resolve => {

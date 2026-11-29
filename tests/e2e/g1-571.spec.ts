@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { seedTaughtTopics } from './learn-helpers';
 import { seedRecapWeek } from './recap-seed';
+import { waitForDb } from './helpers/db';
 
 // Not covered here: groups 1-5 belong to stage 2; rows 202-249 are proposed.
 // Rows 84-85, 89-90, 95, 98-100, 104, 111, 119,
@@ -24,6 +25,7 @@ const fact = (kind: string, refId: string, dayKey: string, mode: string, inputs:
   updatedAt: new Date(`${dayKey}T12:00:00`).getTime(), deleted: 0, deviceId: 'g1-e2e',
 });
 async function seedFacts(page: Page, rows: Fact[]) {
+  await waitForDb(page, ['ledger']);
   await page.evaluate(async facts => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);
@@ -61,6 +63,7 @@ test('G1 group 6: Grow Read', async ({ page }) => {
   // row 83: Chapter reader
   await expect(page.locator('.read-chapter-head')).toBeVisible();
   await seedTaughtTopics(page, ['psychology', 'money-markets']);
+  await waitForDb(page, ['learnConcepts']);
   await page.evaluate(async at => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error);

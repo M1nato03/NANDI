@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { waitForDb } from './helpers/db';
 
 // Spec 34 slice 3: the trek by day and the sky by night, on Hampta Pass (content/yatra/hampta-pass.json).
 const NOON = new Date('2026-10-28T12:00:00');
@@ -9,6 +10,7 @@ const row = (kind: Kind, n: number, day = '2026-10-28') => {
   return { id: `yatra-e2e-${kind}-${n}-${day}`, dayKey: day, mode, kind: k, refId: `r${n}`, inputs: kind === 'train' ? { xp: 60, workingSets: 6 } : {}, updatedAt: new Date(`${day}T09:00:00`).getTime() + n * 60_000, deleted: 0, deviceId: 'e2e' };
 };
 async function seed(page: Page, facts: ReturnType<typeof row>[], startDay = '2026-10-28', jarFrom?: string) {
+  await waitForDb(page, ['ledger', 'settings']);
   await page.evaluate(async ({ facts, startDay, jarFrom }) => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     await new Promise<void>((resolve, reject) => {

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { seedTaughtTopics } from './learn-helpers';
+import { waitForDb } from './helpers/db';
 
 const money = JSON.parse(readFileSync('content/topics/topic.money-markets.json', 'utf8')) as { body: { modules: { concepts: { id: string }[] }[] } };
 const conceptId = money.body.modules[0]!.concepts[0]!.id;
@@ -33,6 +34,7 @@ test('after bedtime the night drop has only due reviews, then stops calmly when 
   await page.clock.setFixedTime(new Date(now));
   await page.goto('/?e2e#grow/read');
   await page.waitForFunction(() => !!window.__nandiTest);
+  await waitForDb(page, ['learnDrops']);
   await page.evaluate(async ({ id, due }) => window.__nandiTest!.seedLearnNight(id, due), { id: conceptId, due: now - 1 });
   await seedTaughtTopics(page, ['money-markets']);
   await openNightDrop(page);

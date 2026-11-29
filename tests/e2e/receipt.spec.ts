@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { seedRecapWeek } from './recap-seed';
+import { waitForDb } from './helpers/db';
 
 // Spec 53: the week as a receipt. Home offers it from Sunday 18:00 through Monday; Share and Save image both run;
 // after shutdown it hides; the image is story size and its layout fits with the real fonts.
@@ -47,6 +48,7 @@ async function openCard(page: Page) {
 }
 
 async function setting(page: Page, key: string, value: unknown) {
+  await waitForDb(page, ['settings']);
   await page.evaluate(async ([name, saved]) => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     await new Promise<void>(resolve => { const transaction = database.transaction('settings', 'readwrite'); transaction.objectStore('settings').put({ key: name, value: saved, updatedAt: 1, deleted: 0, deviceId: 'receipt' }); transaction.oncomplete = () => resolve(); });
@@ -130,6 +132,7 @@ test('with the real fonts nothing on the receipt is clipped or overlaps: a full,
   for (const week of weeks) {
     // Checked with the open-week subline too, the longest one.
     for (const now of [undefined, new Date('2026-11-05T12:00:00').getTime()]) {
+      await waitForDb(page, ['ledger']);
       expect(await page.evaluate(([data, at]) => window.__nandiReceiptTest!.problems(data, at), [week, now] as const)).toEqual([]);
     }
   }

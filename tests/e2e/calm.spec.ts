@@ -1,5 +1,6 @@
 import { writeFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
+import { waitForDb } from './helpers/db';
 
 // Spec 35 Calm v1.1: longer sits, three ways to sit, bells, sounds, the wall clock and the dim screen.
 const NOON = new Date('2026-10-28T12:00:00');
@@ -54,6 +55,7 @@ test('the setup fits one 360x800 screen: the stage, three rows and Start, with n
   await expect(page.getByRole('button', { name: 'Ocean waves', exact: true })).toHaveAttribute('aria-pressed', 'true');
   // K3: a chip shows chosen at once and its save follows; wait for the saved row before the reload reads it back
   // (gate-sat-0aed748: under load the reload beat the write and the sound came back as None).
+  await waitForDb(page, ['settings']);
   await expect.poll(() => page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     const row = await new Promise<{ value?: { sound?: string; minutes?: unknown } } | undefined>(resolve => { const request = database.transaction('settings').objectStore('settings').get('calm.prefs'); request.onsuccess = () => resolve(request.result); });

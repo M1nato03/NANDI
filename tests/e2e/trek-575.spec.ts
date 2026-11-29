@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { waitForDb } from './helpers/db';
 
 // Spec 575 §6 gate 4 (taps from the Yatra tab): a landmark names itself on tap; finishing a trail shows "Next: …" and
 // the next trail's first place; walking already carried past the end shows the M1 line, once.
@@ -19,6 +20,7 @@ const trail = (id: string, name: string, places: number) => {
 /** Legacy walk (no jarFrom): three sessions a day reach one place a day. */
 const days = (count: number, extra = 0) => [...Array.from({ length: count * 3 }, (_, i) => row(i % 3 === 0 ? 'mind' : 'train', i, day(Math.floor(i / 3)))), ...Array.from({ length: extra }, (_, i) => row('calm', 100 + i, day(count)))];
 async function seed(page: Page, facts: ReturnType<typeof row>[]) {
+  await waitForDb(page, ['ledger', 'settings']);
   await page.evaluate(async facts => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     await new Promise<void>((resolve, reject) => {

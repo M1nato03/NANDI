@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { textAt200 } from './helpers/text';
+import { waitForDb } from './helpers/db';
 
 // Spec 40 "Your first year" (the Babylon book game), a9's gate checklist §1-§4.
 test.use({ viewport: { width: 360, height: 800 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
@@ -7,6 +8,7 @@ const BOOK = 'richest-man-in-babylon';
 const NOON = new Date('2026-11-12T12:00:00');
 
 async function chapters(page: Page, ...modules: string[]) {
+  await waitForDb(page, ['ledger']);
   await page.evaluate(async ({ book, modules }) => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     await new Promise<void>((resolve, reject) => {
@@ -171,6 +173,7 @@ test('one chapter (any one) opens Jan-Mar in order; Mar has labelled phrases and
   await expect(page.locator('.book-game-result[data-month="feb"]')).toContainText('· played');
   await expect(page.locator('.book-game-result[data-month="feb"]')).toContainText('BILLS CHECKED');
   // The XP flag is off: no book-game fact was written.
+  await waitForDb(page, ['ledger']);
   const facts = await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     const rows = await new Promise<{ kind: string }[]>((resolve, reject) => { const request = database.transaction('ledger').objectStore('ledger').getAll(); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });

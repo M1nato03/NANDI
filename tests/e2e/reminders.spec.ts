@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openMore } from './helpers/plan';
+import { waitForDb } from './helpers/db';
 
 // Spec 660 §3.4 (jenil-0b F4): Plan's undated Reminders fold into Mor's list as Later items. Each open reminder becomes
 // one Later task (fixed id, so it is made once); finishing one lights nothing and pays nothing, as reminders never did.
@@ -7,6 +8,7 @@ import { openMore } from './helpers/plan';
 test('old reminders become Later tasks once, pay nothing when done, and the originals can be deleted in Settings', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-10-20T12:00:00') });
   await page.goto('/?e2e#plan');
+  await waitForDb(page, ['settings']);
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     await new Promise<void>(resolve => {

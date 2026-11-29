@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { textAt200 } from './helpers/text';
+import { waitForDb } from './helpers/db';
 
 // Spec 45c: the Pause card is a paper slip. Jenil 14 Nov: three ways on it, a filled "Start the 2 minutes", "Open <app>
 // anyway" and a small "Not now" (to NANDI's Courtyard); "I did it" comes in the 2 minutes. Ledger outcomes and pay are
@@ -22,6 +23,7 @@ const totalXp = async (page: Page) => {
 async function cardOn(page: Page) {
   await page.goto('/?e2e#you');
   await expect(page.getByText(/XP in all$/)).toBeVisible();
+  await waitForDb(page, ['settings']);
   await page.evaluate(async () => {
     const database = await new Promise<IDBDatabase>(resolve => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); });
     await new Promise<void>(resolve => {

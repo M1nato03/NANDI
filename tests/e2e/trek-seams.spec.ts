@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { waitForDb } from './helpers/db';
 
 // P30 (a9/b2 14 Nov): at a phone's 2.625 px ratio, ridge-meadow's far tile edge fell mid-pixel and its light wall showed
 // through as a 1-px line (sandakphu leg 5). The ridge over the wall now runs past the tile's edges. This measures the
@@ -11,6 +12,7 @@ const row = (kind: 'train' | 'mind', n: number, dayKey: string) => ({ id: `seam-
 /** The legacy walk: three sessions reach one place a day; `legs` whole days, then one session today. */
 const walk = (legs: number) => [...Array.from({ length: legs * 3 }, (_, i) => row(i % 3 === 0 ? 'mind' : 'train', i, dayOf(Math.floor(i / 3)))), row('train', 999, dayOf(legs))];
 async function seed(page: Page, facts: ReturnType<typeof row>[]) {
+  await waitForDb(page, ['ledger', 'settings']);
   await page.evaluate(async ({ facts, start }) => {
     const database = await new Promise<IDBDatabase>((resolve, reject) => { const request = indexedDB.open('nandi'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
     await new Promise<void>((resolve, reject) => {
