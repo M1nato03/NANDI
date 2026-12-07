@@ -32,6 +32,7 @@ jobs:
         with:
           name: dist
           path: dist/
+          include-hidden-files: true
       - name: Check deploy token
         id: deploy_guard
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
